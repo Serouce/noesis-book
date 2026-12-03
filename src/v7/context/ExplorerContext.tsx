@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { ActId } from '../../v9/utils/hashRouter';
+import { useI18n } from '../../i18n/I18nContext';
 
 export type MaryBet = 'learns_new' | 'knows_all' | null;
 export type SplitBrainCard = 'snow' | 'clock' | 'music' | null;
@@ -305,6 +306,7 @@ function writePersistedState(state: ExplorerState): void {
 const ExplorerContext = createContext<ExplorerContextValue | null>(null);
 
 export function ExplorerProvider({ children }: { children: ReactNode }) {
+  const { t, tf } = useI18n();
   const [state, setState] = useState<ExplorerState>(loadInitialState);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -599,10 +601,11 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
     if (completedCount < 3) {
       return {
         author: 'seth',
-        stampTitle: 'НЕЗАПОЛНЕННЫЙ ПРОТОКОЛ',
-        stampSubtitle: `Пройдено ${completedCount} из ${totalExperiments} глав`,
-        commentary:
+        stampTitle: t('НЕЗАПОЛНЕННЫЙ ПРОТОКОЛ'),
+        stampSubtitle: tf('Пройдено {done} из {total} глав', { done: completedCount, total: totalExperiments }),
+        commentary: t(
           'Вы прошли меньше трёх ключевых этапов. Чтобы редакция смогла проверить ваши интуиции на противоречие, сделайте ставки в Комнате Мэри (Акт II), в пари COGITATE (Акт III) и в Акте IV.',
+        ),
         isContradiction: false,
         isIncomplete: true,
       };
@@ -614,10 +617,11 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
     if (state.maryBet === 'learns_new' && choseSilicon) {
       return {
         author: 'dennett',
-        stampTitle: 'ШПИЛЬКА Д. ДЕННЕТА',
-        stampSubtitle: 'Полемическая заметка на полях',
-        commentary:
+        stampTitle: t('ШПИЛЬКА Д. ДЕННЕТА'),
+        stampSubtitle: t('Полемическая заметка на полях'),
+        commentary: t(
           'Любопытный союз! В Акте II вы решили, что физика не объясняет красный цвет Мэри — а в Акте IV допустили субъективный опыт у кремниевой системы. Сам Чалмерс защищает обе позиции сразу, но мне всё равно кажется, что вы незаметно сдали квалиа вычислительной архитектуре.',
+        ),
         isContradiction: false,
         isPolemic: true,
       };
@@ -626,26 +630,30 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
     if (state.maryBet === 'knows_all' && state.ribbonChecked && state.ribbonBoundaryIndex >= 4) {
       return {
         author: 'chalmers',
-        stampTitle: 'БИОЛОГИЧЕСКИЙ ШОВИНИЗМ',
-        stampSubtitle: 'Замечание Д. Чалмерса',
-        commentary:
+        stampTitle: t('БИОЛОГИЧЕСКИЙ ШОВИНИЗМ'),
+        stampSubtitle: t('Замечание Д. Чалмерса'),
+        commentary: t(
           'Любопытный парадокс: вы отмахнулись от загадки Мэри как от «просто обработки данных», но красной закладкой в Акте IV отсекли пчёл и осьминогов, оставив сознание узкому клубу с человеческой корой.',
+        ),
         isContradiction: true,
       };
     }
 
     const missingAnchors: string[] = [];
-    if (state.maryBet === null) missingAnchors.push('Комната Мэри (Акт II)');
-    if (state.cogitateBet === null) missingAnchors.push('пари COGITATE (Акт III)');
-    if (!state.ribbonChecked) missingAnchors.push('красная закладка NY 2024 (Акт IV)');
-    if (state.aiVerdict === null) missingAnchors.push('позиция по ИИ (Акт IV)');
+    if (state.maryBet === null) missingAnchors.push(t('Комната Мэри (Акт II)'));
+    if (state.cogitateBet === null) missingAnchors.push(t('пари COGITATE (Акт III)'));
+    if (!state.ribbonChecked) missingAnchors.push(t('красная закладка NY 2024 (Акт IV)'));
+    if (state.aiVerdict === null) missingAnchors.push(t('позиция по ИИ (Акт IV)'));
 
     if (missingAnchors.length > 0) {
       return {
         author: 'seth',
-        stampTitle: 'ЧАСТИЧНЫЙ ПРОТОКОЛ',
-        stampSubtitle: `Не хватает опоры: ${missingAnchors.length} из 4`,
-        commentary: `Чтобы честно сверить вашу философию на непротиворечивость, не хватает ставки в разделах: ${missingAnchors.join(', ')}. Сейчас явных противоречий нет, но часть ключевых вопросов осталась без ответа.`,
+        stampTitle: t('ЧАСТИЧНЫЙ ПРОТОКОЛ'),
+        stampSubtitle: tf('Не хватает опоры: {n} из 4', { n: missingAnchors.length }),
+        commentary: tf(
+          'Чтобы честно сверить вашу философию на непротиворечивость, не хватает ставки в разделах: {list}. Сейчас явных противоречий нет, но часть ключевых вопросов осталась без ответа.',
+          { list: missingAnchors.join(', ') },
+        ),
         isContradiction: false,
         isIncomplete: true,
       };
@@ -654,20 +662,22 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
     if (state.cogitateBet === 'iit' || state.cogitateBet === 'gnwt') {
       return {
         author: 'seth',
-        stampTitle: 'АЗАРТНЫЙ НАТУРАЛИСТ',
-        stampSubtitle: 'Пометка А. Сета',
-        commentary:
+        stampTitle: t('АЗАРТНЫЙ НАТУРАЛИСТ'),
+        stampSubtitle: t('Пометка А. Сета'),
+        commentary: t(
           'Вы ответили на все ключевые ставки без логических разрывов, но в COGITATE смело поставили на одну теорию — и разделили судьбу её авторов в апреле 2025-го. Мозг оказался сложнее обеих схем.',
+        ),
         isContradiction: false,
       };
     }
 
     return {
       author: 'seth',
-      stampTitle: 'СТРОГАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ',
-      stampSubtitle: 'Редкий штамп редакции NOESIS',
-      commentary:
+      stampTitle: t('СТРОГАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ'),
+      stampSubtitle: t('Редкий штамп редакции NOESIS'),
+      commentary: t(
         'Ваши ответы в Комнате Мэри, пари COGITATE и в разборе ИИ не поспорили друг с другом. Остался последний экзамен — переверните хлопковую карточку и проверьте собственный мозг.',
+      ),
       isContradiction: false,
     };
   }, [
@@ -678,6 +688,8 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
     state.ribbonChecked,
     state.ribbonBoundaryIndex,
     state.aiVerdict,
+    t,
+    tf,
   ]);
 
   const value = useMemo<ExplorerContextValue>(

@@ -8,6 +8,9 @@ import { LabHonestyBadge } from '../../v9/components/NoesisInstrumentFrame';
 import { NoesisBrainStage3D } from '../../v10/webgl/NoesisBrainStage3D';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr, trf } from '../../i18n/translate';
+
 interface Chapter6IcuJournalProps {
   onDarkInView: (inView: boolean) => void;
   onNextChapter: () => void;
@@ -39,7 +42,7 @@ interface PciAnalogyCase {
   above: boolean;
 }
 
-const PCI_ANALOGIES: PciAnalogyCase[] = [
+const _RAW_PCI_ANALOGIES: PciAnalogyCase[] = [
   {
     id: 'pillow',
     title: '1. Удар по подушке',
@@ -76,7 +79,7 @@ const PCI_ANALOGIES: PciAnalogyCase[] = [
   },
 ];
 
-const PATIENTS: PatientCase[] = [
+const _RAW_PATIENTS: PatientCase[] = [
   {
     id: 'p1',
     code: 'ПАЦИЕНТ № 01',
@@ -141,6 +144,10 @@ export function Chapter6IcuJournal({
   onDarkInView,
   onNextChapter: _onNextChapter,
 }: Chapter6IcuJournalProps) {
+  const { lang } = useI18n();
+  void lang;
+  const PCI_ANALOGIES = localizeDeep(_RAW_PCI_ANALOGIES);
+  const PATIENTS = localizeDeep(_RAW_PATIENTS);
   const { state, setIcuDiagnosis, icuStats } = useExplorer();
   const sectionRef = useRef<HTMLElement | null>(null);
   // Start 3-pole prelude from silence -> bell -> orchestra (natural beginner ramp!)
@@ -302,31 +309,32 @@ export function Chapter6IcuJournal({
       ref={sectionRef}
       data-hud-theme="dark"
       className="relative bg-[#0B0D11] text-[#FAF9F5] pt-14 pb-20 md:pt-18 md:pb-24 overflow-hidden scroll-mt-0"
-      aria-label="Глава 07 — Тихий свет в реанимации"
+      aria-label={tr("Глава 07 — Тихий свет в реанимации")}
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20">
         {/* Dark Folio Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#FAF9F5]/14 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8E98A8]">
-          <span className="text-[#34D399] font-semibold">АКТ IV · ГРАНИЦЫ РАЗУМА · ГЛАВА 07</span>
-          <span>ДЕЖУРСТВО В РЕАНИМАЦИИ · NEJM 2024 · стр. 108</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#FAF9F5]/14 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B2BDD0]">
+          <span className="text-[#34D399] font-semibold">{tr('АКТ IV · ГРАНИЦЫ РАЗУМА · ГЛАВА 07')}</span>
+          <span>{tr('ДЕЖУРСТВО В РЕАНИМАЦИИ · NEJM 2024 · стр. 108')}</span>
         </div>
 
         {/* Clinical Opening */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(30px,4vw,52px)] leading-[1.06] tracking-[-0.03em]">
-              <span className="font-display font-bold block text-[#FAF9F5]">Постучать по мозгу</span>
+              <span className="font-display font-bold block text-[#FAF9F5]">{tr('Постучать по мозгу')}</span>
               <span className="font-serif-display italic font-normal text-[#C8D0DC] block mt-1">
-                и услышать эхо разума.
-              </span>
+                {tr('и услышать эхо разума.')}</span>
             </h2>
           </div>
-          <div className="lg:col-span-5 text-[15px] leading-[1.62] text-[#A8B2C1]">
+          <div className="lg:col-span-5 text-[15px] leading-[1.62] text-[#B8C2D2]">
             <p>
               {ruTypo(
-                'В августе 2024 года журнал NEJM потряс медицину: у ',
+                tr('В августе 2024 года журнал NEJM потряс медицину: у '),
               )}
-              <strong className="text-[#34D399]">25% неподвижных пациентов в коме</strong> (60 из 241) сохраняется скрытое сознание — они слышат врачей, но не могут подать знак. Как их найти?
+              <strong className="text-[#34D399]">{tr('25% неподвижных пациентов в коме')}</strong>
+              {lang === 'zh' ? '' : ' '}
+              {tr('(60 из 241) сохраняется скрытое сознание — они слышат врачей, но не могут подать знак. Как их найти?')}
             </p>
           </div>
         </div>
@@ -336,14 +344,12 @@ export function Chapter6IcuJournal({
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#FACC15] font-semibold">
-                КАК РАБОТАЕТ ИНДЕКС PCI* И ОТКУДА ВЗЯЛОСЬ ЧИСЛО 0.31 (15 СЕК)
-              </div>
+                {tr('КАК РАБОТАЕТ ИНДЕКС PCI* И ОТКУДА ВЗЯЛОСЬ ЧИСЛО 0.31 (15 СЕК)')}</div>
               <p className="text-[14px] leading-[1.6] text-[#C8D0DC] mt-1.5 max-w-3xl">
                 {ruTypo(
-                  'Врач подносит к голове магнитную катушку (ТМС — безболезненный щелчок), а датчики ЭЭГ записывают эхо. Затем компьютер сжимает запись как ZIP-архив (алгоритм Лемпеля — Зива) и выдаёт число от 0 до 1 — ',
+                  tr('Врач подносит к голове магнитную катушку (ТМС — безболезненный щелчок), а датчики ЭЭГ записывают эхо. Затем компьютер сжимает запись как ZIP-архив (алгоритм Лемпеля — Зива) и выдаёт число от 0 до 1 — '),
                 )}
-                <code className="text-[#FACC15]">PCI*</code>. Команда Марчелло Массимини проверила прибор на 150 людях в сознании и под наркозом: ровно на отметке <strong className="text-[#FACC15]">0.31</strong> прошла почти безошибочная граница.
-              </p>
+                <code className="text-[#FACC15]">PCI*</code>{tr('. Команда Марчелло Массимини проверила прибор на 150 людях в сознании и под наркозом: ровно на отметке')} <strong className="text-[#FACC15]">0.31</strong> {tr('прошла почти безошибочная граница.')}</p>
             </div>
           </div>
 
@@ -363,7 +369,7 @@ export function Chapter6IcuJournal({
                     }`}
                   >
                     <div className="font-display font-bold text-[13.5px]">{item.title}</div>
-                    <div className={`font-mono-tech text-[10px] mt-1 ${active ? 'text-[#4B4A46]' : 'text-[#B5BECD]'}`}>
+                    <div className={`font-mono-tech text-[10.5px] mt-1 ${active ? 'text-[#4B4A46]' : 'text-[#C6CFE0]'}`}>
                       {item.stateLabel}
                     </div>
                     <div
@@ -385,10 +391,10 @@ export function Chapter6IcuJournal({
             </div>
 
             <div className="lg:col-span-5 rounded-xl bg-[#0D1015] border border-[#FAF9F5]/10 p-4 space-y-2.5">
-              <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.11em]">
+              <div className="flex items-center justify-between font-mono-tech text-[10.5px] uppercase tracking-[0.11em]">
                 <span className="text-[#FACC15]">{analogy.zipRatio}</span>
-                <span className={analogy.above ? 'text-[#34D399] font-semibold' : 'text-[#94A3B8]'}>
-                  {analogy.above ? 'ВЫШЕ ПОРОГА 0.31 · СОЗНАНИЕ' : 'НИЖЕ ПОРОГА 0.31 · ТИШИНА'}
+                <span className={analogy.above ? 'text-[#34D399] font-semibold' : 'text-[#B8C4D6]'}>
+                  {analogy.above ? tr('ВЫШЕ ПОРОГА 0.31 · СОЗНАНИЕ') : tr('НИЖЕ ПОРОГА 0.31 · ТИШИНА')}
                 </span>
               </div>
               <svg viewBox="0 0 200 42" className="w-full h-10 block">
@@ -410,9 +416,8 @@ export function Chapter6IcuJournal({
         {/* HANDS-ON ICU SHIFT: 3 ANONYMOUS PATIENTS */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#8E98A8] mr-1">
-              ВАШЕ ДЕЖУРСТВО:
-            </span>
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#B4C0D2] mr-1">
+              {tr('ВАШЕ ДЕЖУРСТВО:')}</span>
             {PATIENTS.map((p) => {
               const active = p.id === activeId;
               const verdict = state.icuDiagnoses[p.id];
@@ -442,7 +447,7 @@ export function Chapter6IcuJournal({
           <div className="flex flex-wrap items-center gap-2.5">
             <LabHonestyBadge badge="reconstruction" dark />
             <div className="px-4 py-2 rounded-full bg-[#181C23] border border-[#FAF9F5]/12 font-mono-tech text-[11px] text-[#C8D0DC]">
-              <span>ТОЧНОСТЬ ДЕЖУРСТВА: </span>
+              <span>{tr('ТОЧНОСТЬ ДЕЖУРСТВА:')} </span>
               <span className="text-[#34D399] font-semibold">
                 {icuStats.correct} / {icuStats.total}
               </span>
@@ -455,17 +460,17 @@ export function Chapter6IcuJournal({
           {/* Left 4 cols: Patient Chart (Visual P0-2 Fix: 2 crisp stacked lines — ZERO text clipping!) */}
           <div className="lg:col-span-4 rounded-[22px] bg-[#181C23] border border-[#FAF9F5]/10 p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <div className="space-y-1 font-mono-tech text-[10.5px]">
-                <div className="text-[#C8D0DC] font-medium">{patient.bedTitle}</div>
+              <div className="space-y-1 font-mono-tech text-[11px]">
+                <div className="text-[#DCE3EE] font-medium">{patient.bedTitle}</div>
                 <div
-                  className="text-[10px] uppercase tracking-[0.11em] font-semibold"
-                  style={{ color: isDiagnosed ? activeWaveColor : isZapped ? '#E5C67A' : '#64748B' }}
+                  className="text-[10.5px] uppercase tracking-[0.11em] font-semibold"
+                  style={{ color: isDiagnosed ? activeWaveColor : isZapped ? '#E5C67A' : '#9AA7BA' }}
                 >
                   {isDiagnosed
-                    ? `РАСКРЫТО: PCI* = ${patient.pci.toFixed(2)}`
+                    ? trf('РАСКРЫТО: PCI* = {pci}', { pci: patient.pci.toFixed(2) })
                     : isZapped
-                      ? '● ЭХО СНЯТО · СЛЕПОЙ ТЕСТ'
-                      : '○ НЕТ ЗАМЕРА'}
+                      ? tr('● ЭХО СНЯТО · СЛЕПОЙ ТЕСТ')
+                      : tr('○ НЕТ ЗАМЕРА')}
                 </div>
               </div>
               <p className="text-[13px] leading-[1.52] text-[#A8B2C1]">{ruTypo(patient.clinicalChart)}</p>
@@ -479,7 +484,7 @@ export function Chapter6IcuJournal({
                 focusMode={isDiagnosed ? (patient.spread > 0.5 ? 1 : 0) : patient.spread > 0.5 ? 3 : 2}
                 pulseKey={isZapped ? pulseKey + (patient.id === 'p1' ? 10 : patient.id === 'p2' ? 20 : 30) : 0}
                 className="w-full h-full"
-                caption="МРТ · СТИМУЛ Pz (ТЕМЯ)"
+                caption={tr("МРТ · СТИМУЛ Pz (ТЕМЯ)")}
               />
             </div>
 
@@ -489,19 +494,19 @@ export function Chapter6IcuJournal({
               className="v6-pill w-full py-2.5 px-4 rounded-full bg-[#FC4109] hover:bg-[#E53906] text-[#FAF9F5] font-sans-ui text-[13.5px] font-medium inline-flex items-center justify-center gap-2 shadow-[0_12px_30px_rgba(252,65,9,0.28)] cursor-pointer"
             >
               <Zap className="w-4 h-4 fill-current" />
-              <span>{isZapped ? 'Повторить магнитный импульс' : 'Шаг 1 · Подать магнитный импульс (ZAP)'}</span>
+              <span>{isZapped ? tr('Повторить магнитный импульс') : tr('Шаг 1 · Подать магнитный импульс (ZAP)')}</span>
             </button>
           </div>
 
           {/* Right 8 cols: 5-Channel EEG + Visual ZIP Compression Check + Blind Diagnosis -> Reveal PCI* */}
           <div className="lg:col-span-8 rounded-[22px] bg-[#181C23] border border-[#FAF9F5]/10 p-5 flex flex-col justify-between gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px]">
-              <span className="text-[#C8D0DC]">
+              <span className="text-[#DCE3EE]">
                 {isZapped
-                  ? '5-КАНАЛЬНАЯ ЭЭГ (Fz лоб · Pz темя · T4 висок) · 0 → 300 МС'
-                  : 'НАЖМИТЕ «ШАГ 1 · ПОДАТЬ ИМПУЛЬС», ЧТОБЫ СНЯТЬ ЭХО КОРЫ'}
+                  ? tr('5-КАНАЛЬНАЯ ЭЭГ (Fz лоб · Pz темя · T4 висок) · 0 → 300 МС')
+                  : tr('НАЖМИТЕ «ШАГ 1 · ПОДАТЬ ИМПУЛЬС», ЧТОБЫ СНЯТЬ ЭХО КОРЫ')}
               </span>
-              <span className="text-[#FACC15]">ПОРОГ МАССИМИНИ: PCI* = 0.31</span>
+              <span className="text-[#FACC15]">{tr('ПОРОГ МАССИМИНИ: PCI* = 0.31')}</span>
             </div>
 
             <div className="relative rounded-2xl bg-[#0D1015] border border-[#FAF9F5]/8 p-2.5 overflow-hidden">
@@ -526,8 +531,7 @@ export function Chapter6IcuJournal({
 
                 <line x1={zapX} y1="8" x2={zapX} y2="242" stroke="#FC4109" strokeWidth="1.5" strokeDasharray="4 4" />
                 <text x={zapX + 6} y="20" fill="#FC4109" fontSize="10" fontFamily="JetBrains Mono Variable, monospace">
-                  ZAP · 0 мс
-                </text>
+                  {tr('ZAP · 0 мс')}</text>
 
                 {['Fz', 'Cz', 'Pz', 'O1', 'T4'].map((lbl, ch) => (
                   <text
@@ -565,7 +569,7 @@ export function Chapter6IcuJournal({
                     fontSize="13"
                     fontFamily="JetBrains Mono Variable, monospace"
                   >
-                    ОЖИДАНИЕ МАГНИТНОГО ИМПУЛЬСА…
+                    {tr('ОЖИДАНИЕ МАГНИТНОГО ИМПУЛЬСА…')}
                   </text>
                 )}
               </svg>
@@ -577,8 +581,7 @@ export function Chapter6IcuJournal({
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.11em] text-[#9AA3B2]">
-                      ОЦЕНКА СЛОЖНОСТИ ЭХА (ЧИСЛО PCI* СКРЫТО ДО ВАШЕГО ВЕРДИКТА)
-                    </span>
+                      {tr('ОЦЕНКА СЛОЖНОСТИ ЭХА (ЧИСЛО PCI* СКРЫТО ДО ВАШЕГО ВЕРДИКТА)')}</span>
                     <button
                       type="button"
                       disabled={!isZapped}
@@ -592,16 +595,16 @@ export function Chapter6IcuJournal({
                       }`}
                     >
                       <FileArchive className="w-3.5 h-3.5" />
-                      <span>{isZipped ? 'ZIP-тест выполнен' : 'Проверить сжатие ZIP'}</span>
+                      <span>{isZipped ? tr('ZIP-тест выполнен') : tr('Проверить сжатие ZIP')}</span>
                     </button>
                   </div>
 
                   {isZipped ? (
                     <div className="space-y-2 animate-[beatRise_220ms_ease]">
                       <div className="flex items-center justify-between font-mono-tech text-[11px]">
-                        <span className="text-[#C8D0DC]">Объём записи после ZIP-сжатия:</span>
+                        <span className="text-[#C8D0DC]">{tr('Объём записи после ZIP-сжатия:')}</span>
                         <span className="text-[#E5C67A] font-semibold">
-                          осталось {patient.zipRetainedPct}% сигнала
+                          {trf('осталось {pct}% сигнала', { pct: patient.zipRetainedPct })}
                         </span>
                       </div>
                       {/* Neutral segmented compression bar (no green/red answer leak!) */}
@@ -612,21 +615,22 @@ export function Chapter6IcuJournal({
                         />
                       </div>
                       <p className="text-[12.5px] text-[#9AA3B2]">
-                        {ruTypo(patient.echoPatternHint)} Сделайте вывод сами по форме волн и шкале сжатия выше.
+                        {ruTypo(patient.echoPatternHint)}{' '}
+                        {tr('Сделайте вывод сами по форме волн и шкале сжатия выше.')}
                       </p>
                     </div>
                   ) : (
                     <p className="text-[12.5px] text-[#7D8796]">
                       {isZapped
-                        ? 'Изучите 5 каналов ЭЭГ выше: эхо замерло локально («подушка») или разлетелось сложным перезвоном («оркестр»)? При желании нажмите «Проверить сжатие ZIP».'
-                        : 'Сначала подайте магнитный импульс (ZAP), чтобы увидеть 5-канальное эхо.'}
+                        ? tr('Изучите 5 каналов ЭЭГ выше: эхо замерло локально («подушка») или разлетелось сложным перезвоном («оркестр»)? При желании нажмите «Проверить сжатие ZIP».')
+                        : tr('Сначала подайте магнитный импульс (ZAP), чтобы увидеть 5-канальное эхо.')}
                     </p>
                   )}
                 </div>
               ) : (
                 <div>
                   <div className="flex items-center justify-between font-mono-tech text-[11px] mb-2">
-                    <span className="text-[#9AA3B2]">РАСКРЫТЫЙ ИНДЕКС PCI* (ПОРОГ МАССИМИНИ 0.31)</span>
+                    <span className="text-[#9AA3B2]">{tr('РАСКРЫТЫЙ ИНДЕКС PCI* (ПОРОГ МАССИМИНИ 0.31)')}</span>
                     <span className="text-base font-semibold" style={{ color: activeWaveColor }}>
                       PCI* = {patient.pci.toFixed(2)} {isAbove ? '> 0.31' : '< 0.31'}
                     </span>
@@ -652,11 +656,13 @@ export function Chapter6IcuJournal({
             {/* Step 2: Physician's Diagnosis Decision */}
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2 font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#9AA3B2]">
-                <span>ШАГ 2 · ВАШ КЛИНИЧЕСКИЙ ДИАГНОЗ ДЛЯ {patient.genitive}:</span>
+                <span>
+                  {trf('ШАГ 2 · ВАШ КЛИНИЧЕСКИЙ ДИАГНОЗ ДЛЯ {patient}:', { patient: patient.genitive })}
+                </span>
                 {!isZapped && (
                   <span className="inline-flex items-center gap-1 text-[#FACC15]">
                     <Lock className="w-3 h-3" />
-                    <span>Сначала подайте импульс</span>
+                    <span>{tr('Сначала подайте импульс')}</span>
                   </span>
                 )}
               </div>
@@ -674,7 +680,7 @@ export function Chapter6IcuJournal({
                         : 'bg-[#FAF9F5]/6 hover:bg-[#FAF9F5]/12 text-[#FAF9F5] border-[#FAF9F5]/16 cursor-pointer'
                   }`}
                 >
-                  Глубокая кома (нет сознания)
+                  {tr('Глубокая кома (нет сознания)')}
                 </button>
                 <button
                   type="button"
@@ -688,7 +694,7 @@ export function Chapter6IcuJournal({
                         : 'bg-[#FAF9F5]/6 hover:bg-[#FAF9F5]/12 text-[#FAF9F5] border-[#FAF9F5]/16 cursor-pointer'
                   }`}
                 >
-                  Скрытое сознание (пациент слышит!)
+                  {tr('Скрытое сознание (пациент слышит!)')}
                 </button>
               </div>
 
@@ -707,7 +713,7 @@ export function Chapter6IcuJournal({
                   )}
                   <div>
                     <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.11em] font-semibold mb-1">
-                      {userVerdict === truth ? 'ДИАГНОЗ ПОДТВЕРЖДЁН ПРОТОКОЛОМ' : 'КЛИНИЧЕСКАЯ ОШИБКА — СВЕРЬТЕ С ПОРОГОМ 0.31'}
+                      {userVerdict === truth ? tr('ДИАГНОЗ ПОДТВЕРЖДЁН ПРОТОКОЛОМ') : tr('КЛИНИЧЕСКАЯ ОШИБКА — СВЕРЬТЕ С ПОРОГОМ 0.31')}
                     </div>
                     <p>{ruTypo(patient.revealFact)}</p>
                   </div>
@@ -721,8 +727,8 @@ export function Chapter6IcuJournal({
         <div className="mt-10 pt-6 border-t border-[#FAF9F5]/14 flex flex-wrap items-center justify-between gap-6">
           <DossierTrigger
             dossier="icu-cmd-2024"
-            label="Командный тест Оуэна («Теннис vs Дом») и данные NEJM авг. 2024 (60/241)"
-            meta="Архивное досье IV.1 · Уровень 2"
+            label={tr("Командный тест Оуэна («Теннис vs Дом») и данные NEJM авг. 2024 (60/241)")}
+            meta={tr("Архивное досье IV.1 · Уровень 2")}
             dark
           />
           <p className="font-serif-editorial italic text-[14.5px] text-[#9AA3B2] max-w-md">

@@ -3,10 +3,15 @@ import { OpticalPrismCanvas, type PrismMode } from '../webgl/OpticalPrismCanvas'
 import { Act2AphantasiaLab } from '../../v9/chapters/Act2AphantasiaLab';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { tr, trf } from '../../i18n/translate';
+
 /**
  * ACT II · PART 2.2: Live Optical Prism (Impossible Magenta) + Clean 5-Second Aphantasia Test
  */
 export function Chapter2PrismAndAphantasia() {
+  const { lang } = useI18n();
+  void lang;
   const [prismMode, setPrismMode] = useState<PrismMode>('magenta');
   const [mixPct, setMixPct] = useState(82);
 
@@ -18,30 +23,28 @@ export function Chapter2PrismAndAphantasia() {
       <section
         id="ch-prism"
         className="py-20 md:py-28 border-b border-[#141413]/10"
-        aria-label="Живая оптическая призма и невозможный пурпурный"
+        aria-label={tr("Живая оптическая призма и невозможный пурпурный")}
       >
         <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-            <span className="text-[#FC4109] font-semibold">ГЛАВА 02 · ОПТИЧЕСКАЯ ПРИЗМА · НЕВОЗМОЖНЫЙ ЦВЕТ</span>
-            <span>ДИСПЕРСИЯ И ПУРПУР · стр. 26</span>
+            <span className="text-[#FC4109] font-semibold">{tr('ГЛАВА 02 · ОПТИЧЕСКАЯ ПРИЗМА · НЕВОЗМОЖНЫЙ ЦВЕТ')}</span>
+            <span>{tr('ДИСПЕРСИЯ И ПУРПУР · стр. 26')}</span>
           </div>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-5">
               <h3 className="text-[clamp(28px,3.8vw,46px)] leading-[1.06] tracking-[-0.03em]">
-                <span className="font-display font-bold block">Пурпурного цвета</span>
+                <span className="font-display font-bold block">{tr('Пурпурного цвета')}</span>
                 <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                  не существует в физике.
-                </span>
+                  {tr('не существует в физике.')}</span>
               </h3>
 
               <p className="text-[15.5px] leading-[1.68] text-[#2F2E2B]">
                 {ruTypo(
-                  'Радуга — это прямая линия от коротких синих волн (440 нм) к длинным красным (660 нм). Вы никогда не найдёте в ней пурпурного (magenta). Когда на сетчатку одновременно попадают красный и синий свет, мозг отказывается усреднять их в зелёный — и буквально ',
+                  tr('Радуга — это прямая линия от коротких синих волн (440 нм) к длинным красным (660 нм). Вы никогда не найдёте в ней пурпурного (magenta). Когда на сетчатку одновременно попадают красный и синий свет, мозг отказывается усреднять их в зелёный — и буквально '),
                 )}
                 <strong className="font-semibold text-[#141413]">
-                  изобретает несуществующий цвет, чтобы замкнуть спектр в кольцо.
-                </strong>
+                  {tr('изобретает несуществующий цвет, чтобы замкнуть спектр в кольцо.')}</strong>
               </p>
 
               {/* Crisp Swiss Segmented Mode Switcher (equal width) */}
@@ -58,7 +61,7 @@ export function Chapter2PrismAndAphantasia() {
                       : 'text-[#353431] hover:bg-[#E4E1D6]'
                   }`}
                 >
-                  660 + 440 нм → Пурпур
+                  {tr('660 + 440 нм → Пурпур')}
                 </button>
                 <button
                   type="button"
@@ -72,7 +75,7 @@ export function Chapter2PrismAndAphantasia() {
                       : 'text-[#353431] hover:bg-[#E4E1D6]'
                   }`}
                 >
-                  Белый луч → Спектр
+                  {tr('Белый луч → Спектр')}
                 </button>
               </div>
             </div>
@@ -85,17 +88,19 @@ export function Chapter2PrismAndAphantasia() {
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FC4109] shrink-0" />
                     <span className="truncate">
                       {prismMode === 'magenta'
-                        ? 'СВЕДЕНИЕ 660 НМ (L) + 440 НМ (S)'
-                        : `ФОКУС СПЕКТРА · ~${nmApprox} НМ`}
+                        ? tr('СВЕДЕНИЕ 660 НМ (L) + 440 НМ (S)')
+                        : trf('ФОКУС СПЕКТРА · ~{nm} НМ', { nm: nmApprox })}
                     </span>
                   </span>
-                  <span className="hidden sm:inline text-[#FAF9F5]/72 shrink-0">ОПТИЧЕСКАЯ ДИСПЕРСИЯ</span>
+                  <span className="hidden sm:inline text-[#FAF9F5]/72 shrink-0">{tr('ОПТИЧЕСКАЯ ДИСПЕРСИЯ')}</span>
                 </div>
               </div>
 
               <div className="rounded-xl bg-[#F3F1E9] border border-[#141413]/12 px-4 py-3 flex flex-wrap items-center gap-4">
                 <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.1em] text-[#141413] font-semibold shrink-0">
-                  {prismMode === 'magenta' ? `Сведение лучей: ${mixPct}%` : `Фокус спектра: ~${nmApprox} нм`}
+                  {prismMode === 'magenta'
+                    ? trf('Сведение лучей: {pct}%', { pct: mixPct })
+                    : trf('Фокус спектра: ~{nm} нм', { nm: nmApprox })}
                 </span>
                 <input
                   type="range"
@@ -104,14 +109,14 @@ export function Chapter2PrismAndAphantasia() {
                   value={mixPct}
                   onChange={(e) => setMixPct(Number(e.target.value))}
                   className="flex-1 min-w-[160px] accent-[#FC4109] cursor-pointer"
-                  aria-label="Управление стеклянной оптической призмой"
+                  aria-label={tr("Управление стеклянной оптической призмой")}
                 />
                 <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5E5D59]">
                   {prismMode === 'magenta'
                     ? mixPct > 65
-                      ? '● Рождён пурпурный'
-                      : 'Раздельные лучи'
-                    : 'Дисперсия света'}
+                      ? tr('● Рождён пурпурный')
+                      : tr('Раздельные лучи')
+                    : tr('Дисперсия света')}
                 </span>
               </div>
             </div>

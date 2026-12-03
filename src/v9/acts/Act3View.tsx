@@ -16,7 +16,7 @@ import type { ActViewProps } from './Act1View';
 export default function Act3View({ onSwitchAct, visitedActs }: ActViewProps) {
   return (
     <div data-act-root="act-3">
-      <ActTopAnchor actId="act-3" visitedActs={visitedActs} onSwitchAct={onSwitchAct} />
+      <ActTopAnchor actId="act-3" visitedActs={visitedActs} onSwitchAct={onSwitchAct} compact />
 
       <BookInterlude
         id="act-3-interlude"

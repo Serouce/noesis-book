@@ -4,9 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LeibnizMillCanvas } from '../webgl/LeibnizMillCanvas';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr } from '../../i18n/translate';
+
 gsap.registerPlugin(ScrollTrigger);
 
-const MILL_BEATS = [
+const _RAW_MILL_BEATS = [
   {
     kicker: '1714 · МЕЛЬНИЦА ЛЕЙБНИЦА · КАДР 1/3',
     title: 'Снаружи — только слепая материя',
@@ -30,6 +33,9 @@ const MILL_BEATS = [
  * Chaotic Atoms -> Counter-Rotating Mill Gears -> Luminous Inner Light Sphere.
  */
 export function LeibnizMillRunway() {
+  const { lang } = useI18n();
+  void lang;
+  const MILL_BEATS = localizeDeep(_RAW_MILL_BEATS);
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
@@ -64,7 +70,7 @@ export function LeibnizMillRunway() {
       ref={runwayRef}
       data-hud-theme="dark"
       className="relative w-full h-[230vh] bg-[#0B0D11] text-[#FAF9F5] border-t border-b border-[#FAF9F5]/10"
-      aria-label="Кинематографическая WebGL-сцена: Мельница Лейбница"
+      aria-label={tr("Кинематографическая WebGL-сцена: Мельница Лейбница")}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* True edge-to-edge 4,200-particle WebGL Universe */}
@@ -92,7 +98,7 @@ export function LeibnizMillRunway() {
         <div className="relative z-10 h-full max-w-[1240px] mx-auto px-4 sm:px-5 md:px-12 lg:px-20 pt-16 pb-6 sm:pt-20 lg:pt-24 lg:pb-12 flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#A8B1C2]">
             <span className="text-[#FC4109] font-semibold">{beat.kicker}</span>
-            <span className="hidden sm:inline">МОРФИНГ МАТЕРИИ · 4 200 ТОЧЕК</span>
+            <span className="hidden sm:inline">{tr('МОРФИНГ МАТЕРИИ · 4 200 ТОЧЕК')}</span>
           </div>
 
           <div className="max-w-xl space-y-3 lg:space-y-5 mt-auto mb-5 lg:my-auto">
@@ -114,12 +120,11 @@ export function LeibnizMillRunway() {
                 />
               </div>
               <span className="font-mono-tech text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-[#9EA6B6]">
-                {beatIdx === 2 ? 'Свет зажёгся · далее ↓' : 'Листайте вниз'}
+                {beatIdx === 2 ? tr('Свет зажёгся · далее ↓') : tr('Листайте вниз')}
               </span>
             </div>
             <span className="hidden sm:inline font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7D8796]">
-              Г. Лейбниц · «Монадология», §17 (1714)
-            </span>
+              {tr('Г. Лейбниц · «Монадология», §17 (1714)')}</span>
           </div>
         </div>
       </div>

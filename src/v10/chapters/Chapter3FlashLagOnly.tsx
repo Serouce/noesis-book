@@ -11,6 +11,9 @@ import {
 } from '../../v9/canvas/noesisCanvasKit';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { tr } from '../../i18n/translate';
+
 type FlashLagMode = 'continuous' | 'terminated' | 'reversal';
 
 /**
@@ -18,6 +21,8 @@ type FlashLagMode = 'continuous' | 'terminated' | 'reversal';
  * Zero tedious clickers: pure live optical proof right in the reader's eyes that "now" is post-edited with an ~80 ms delay!
  */
 export function Chapter3FlashLagOnly() {
+  const { lang } = useI18n();
+  void lang;
   const { setFlashLagCompleted } = useExplorer();
   const [flMode, setFlMode] = useState<FlashLagMode>('continuous');
   const [flFrozen, setFlFrozen] = useState(false);
@@ -145,70 +150,69 @@ export function Chapter3FlashLagOnly() {
     <section
       id="ch-time"
       className="relative bg-[#FAF9F5] text-[#141413] py-20 md:py-28 border-b border-[#141413]/10"
-      aria-label="Иллюзия времени Flash-Lag — монтаж настоящего с задержкой 80 мс"
+      aria-label={tr("Иллюзия времени Flash-Lag — монтаж настоящего с задержкой 80 мс")}
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-          <span className="text-[#FC4109] font-semibold">ГЛАВА 03 · МОНТАЖ ВРЕМЕНИ · 80 МИЛЛИСЕКУНД</span>
-          <span>ИЛЛЮЗИЯ FLASH-LAG (SCIENCE, 2000) · стр. 44</span>
+          <span className="text-[#FC4109] font-semibold">{tr('ГЛАВА 03 · МОНТАЖ ВРЕМЕНИ · 80 МИЛЛИСЕКУНД')}</span>
+          <span>{tr('ИЛЛЮЗИЯ FLASH-LAG (SCIENCE, 2000) · стр. 44')}</span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-5">
             <h3 className="text-[clamp(28px,3.8vw,46px)] leading-[1.08] tracking-[-0.028em]">
-              <span className="font-display font-bold block">Ваше «сейчас»</span>
+              <span className="font-display font-bold block">{tr('Ваше «сейчас»')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                выходит в эфир с задержкой 80 мс.
-              </span>
+                {tr('выходит в эфир с задержкой 80 мс.')}</span>
             </h3>
 
             <p className="text-[15px] leading-[1.68] text-[#2F2E2B]">
               {ruTypo(
-                'Смотрите в центр креста (+) на приборе: ровно в тот миг, когда белая стрелка проходит 12 часов, строго на одной линии с ней вспыхивает алый штрих. Но ваши глаза клянутся, что стрелка уже обогнала вспышку!',
+                tr('Смотрите в центр креста (+) на приборе: ровно в тот миг, когда белая стрелка проходит 12 часов, строго на одной линии с ней вспыхивает алый штрих. Но ваши глаза клянутся, что стрелка уже обогнала вспышку!'),
               )}
             </p>
             <p className="text-[14.5px] leading-[1.66] text-[#4B4A46]">
               {ruTypo(
-                'Главный удар — переключите режим на «Разворот после вспышки»: стрелка меняет направление ПОСЛЕ того, как свет уже погас, — но мозг успевает задним числом переписать прошлое и сдвинуть её в новую сторону! Этот приём называется ',
+                tr('Главный удар — переключите режим на «Разворот после вспышки»: стрелка меняет направление ПОСЛЕ того, как свет уже погас, — но мозг успевает задним числом переписать прошлое и сдвинуть её в новую сторону! Этот приём называется '),
               )}
-              <strong className="font-semibold text-[#141413]">постдикцией</strong>.
+              <strong className="font-semibold text-[#141413]">{tr('постдикцией')}</strong>.
             </p>
 
             <div className="p-4 rounded-xl bg-[#F3F1E9] border border-[#141413]/12 space-y-1.5">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#004EDF] font-semibold inline-flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
-                <span>ЭФФЕКТ ОСТАНОВЛЕННЫХ ЧАСОВ (YARROW, NATURE 2001)</span>
+                <span>{tr('ЭФФЕКТ ОСТАНОВЛЕННЫХ ЧАСОВ (YARROW, NATURE 2001)')}</span>
               </div>
               <p className="text-[13px] leading-[1.56] text-[#353431]">
                 {ruTypo(
-                  'Замечали, что при быстром взгляде на секундную стрелку первая секунда кажется неестественно длинной? Чтобы скрыть смаз от скачка глаз, мозг задним числом растягивает картинку часов на время движения взгляда.',
+                  tr('Замечали, что при быстром взгляде на секундную стрелку первая секунда кажется неестественно длинной? Чтобы скрыть смаз от скачка глаз, мозг задним числом растягивает картинку часов на время движения взгляда.'),
                 )}
               </p>
             </div>
 
             <DossierTrigger
               dossier="blindsight-time-2000"
-              label="Постдикция 80 мс (Eagleman, Science 2000) и границы визуального «прямого эфира»"
-              meta="Архивное досье II.3 · Уровень 2"
+              label={tr("Постдикция 80 мс (Eagleman, Science 2000) и границы визуального «прямого эфира»")}
+              meta={tr("Архивное досье II.3 · Уровень 2")}
               className="w-full"
             />
           </div>
 
           <div className="lg:col-span-7">
             <NoesisInstrumentFrame
-              code="ПРИБОР II.3 · ОПТИЧЕСКИЙ ОПЫТ FLASH-LAG"
+              code={tr("ПРИБОР II.3 · ОПТИЧЕСКИЙ ОПЫТ FLASH-LAG")}
               badge="self-test"
-              telemetry={flFrozen ? 'СТОП-КАДР t = 0 МС · Δ = 0.0°' : 'ОКНО ПОСТДИКЦИИ ~80 МС'}
+              telemetry={flFrozen ? tr('СТОП-КАДР t = 0 МС · Δ = 0.0°') : tr('ОКНО ПОСТДИКЦИИ ~80 МС')}
               surface="darkroom"
-              footnote="Eagleman & Sejnowski (Science, 2000) · сравните 3 режима и проверьте в Стоп-кадре"
+              footnote={tr("Eagleman & Sejnowski (Science, 2000) · сравните 3 режима и проверьте в Стоп-кадре")}
             >
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {(
                     [
-                      { id: 'continuous', label: '1. Обычное движение' },
-                      { id: 'terminated', label: '2. Исчезновение на вспышке' },
-                      { id: 'reversal', label: '3. Разворот после вспышки' },
+                      { id: 'continuous', label: tr('1. Обычное движение') },
+                      { id: 'terminated', label: tr('2. Исчезновение на вспышке') },
+                      { id: 'reversal', label: tr('3. Разворот после вспышки') },
                     ] as const
                   ).map((m) => (
                     <button
@@ -238,7 +242,7 @@ export function Chapter3FlashLagOnly() {
                     }`}
                   >
                     {flFrozen ? <RotateCcw className="w-3.5 h-3.5" /> : <Pause className="w-3 h-3" />}
-                    <span>{flFrozen ? 'Запустить снова' : 'Стоп-кадр t = 0 мс'}</span>
+                    <span>{flFrozen ? tr('Запустить снова') : tr('Стоп-кадр t = 0 мс')}</span>
                   </button>
                 </div>
 
@@ -251,8 +255,8 @@ export function Chapter3FlashLagOnly() {
                   }`}
                 >
                   {flFrozen
-                    ? 'СТОП-КАДР t = 0 МС · Δ = 0.0° · БЕЛАЯ И АЛАЯ ПОЛОСЫ ИДЕАЛЬНО НА ОДНОМ ЛУЧЕ'
-                    : 'СМОТРИТЕ В ЦЕНТРАЛЬНЫЙ КРЕСТ + · ВСПЫШКА ~50 МС НА 12 ЧАСАХ'}
+                    ? tr('СТОП-КАДР t = 0 МС · Δ = 0.0° · БЕЛАЯ И АЛАЯ ПОЛОСЫ ИДЕАЛЬНО НА ОДНОМ ЛУЧЕ')
+                    : tr('СМОТРИТЕ В ЦЕНТРАЛЬНЫЙ КРЕСТ + · ВСПЫШКА ~50 МС НА 12 ЧАСАХ')}
                 </div>
 
                 <div
@@ -265,27 +269,22 @@ export function Chapter3FlashLagOnly() {
                 <div className="rounded-xl bg-[#181D27] border border-[#FAF9F5]/10 p-3.5 text-[13px] leading-[1.56] text-[#C8D0DC]">
                   {flFrozen ? (
                     <span className="text-[#34D399]">
-                      <strong>Физическая истина:</strong> зелёная линия доказывает, что в момент вспышки белая и алая полосы лежат на одном луче (Δ = 0.0°). Сдвиг целиком создан вашим мозгом!
-                    </span>
+                      <strong>{tr('Физическая истина:')}</strong> {tr('зелёная линия доказывает, что в момент вспышки белая и алая полосы лежат на одном луче (Δ = 0.0°). Сдвиг целиком создан вашим мозгом!')}</span>
                   ) : flMode === 'continuous' ? (
                     <span>
-                      <strong>Режим 1:</strong> белая стрелка кажется вырвавшейся вперёд по часовой стрелке относительно вспышки.
-                    </span>
+                      <strong>{tr('Режим 1:')}</strong> {tr('белая стрелка кажется вырвавшейся вперёд по часовой стрелке относительно вспышки.')}</span>
                   ) : flMode === 'terminated' ? (
                     <span>
-                      <strong>Режим 2 (Flash-Terminated):</strong> стрелка исчезает сразу после вспышки — и иллюзия пропадает! Мозг НЕ предсказывал её путь заранее.
-                    </span>
+                      <strong>{tr('Режим 2 (Flash-Terminated):')}</strong> {tr('стрелка исчезает сразу после вспышки — и иллюзия пропадает! Мозг НЕ предсказывал её путь заранее.')}</span>
                   ) : (
                     <span>
-                      <strong>Режим 3 (Разворот ПОСЛЕ вспышки):</strong> стрелка разворачивается уже после света — и кажется смещённой назад! Будущие 80 мс переписали ваше «сейчас».
-                    </span>
+                      <strong>{tr('Режим 3 (Разворот ПОСЛЕ вспышки):')}</strong> {tr('стрелка разворачивается уже после света — и кажется смещённой назад! Будущие 80 мс переписали ваше «сейчас».')}</span>
                   )}
                 </div>
 
                 {Object.keys(flTried).length >= 2 && (
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#34D399]">
-                    ✓ Вы сравнили режимы постдикции — результат учтён в Паспорте книги
-                  </div>
+                    {tr('✓ Вы сравнили режимы постдикции — результат учтён в Паспорте книги')}</div>
                 )}
               </div>
             </NoesisInstrumentFrame>

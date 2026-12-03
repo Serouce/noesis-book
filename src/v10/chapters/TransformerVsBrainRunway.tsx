@@ -4,9 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TransformerVsBrainCanvas } from '../webgl/TransformerVsBrainCanvas';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr } from '../../i18n/translate';
+
 gsap.registerPlugin(ScrollTrigger);
 
-const AI_BEATS = [
+const _RAW_AI_BEATS = [
   {
     kicker: 'БОЛЬШИЕ ЯЗЫКОВЫЕ МОДЕЛИ (LLM) · КАДР 1/3 · ОДНОСТОРОННИЙ ПРОХОД',
     title: 'Трансформер живёт лишь на один выдох',
@@ -29,6 +32,9 @@ const AI_BEATS = [
  * Morphs 4,200 GPU particles: Transformer Forward-Pass Layers -> Anthropic SAE Concept Constellations -> Living Recurrent Torus!
  */
 export function TransformerVsBrainRunway() {
+  const { lang } = useI18n();
+  void lang;
+  const AI_BEATS = localizeDeep(_RAW_AI_BEATS);
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
@@ -63,7 +69,7 @@ export function TransformerVsBrainRunway() {
       ref={runwayRef}
       data-hud-theme="dark"
       className="relative w-full h-[235vh] bg-[#0B0D11] text-[#FAF9F5] border-t border-b border-[#FAF9F5]/10 mt-18"
-      aria-label="Кинематографическая сцена: архитектура Трансформера против живой петли мозга"
+      aria-label={tr("Кинематографическая сцена: архитектура Трансформера против живой петли мозга")}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <TransformerVsBrainCanvas progress={progress} className="absolute inset-0 w-full h-full" />
@@ -89,7 +95,7 @@ export function TransformerVsBrainRunway() {
         <div className="relative z-10 h-full max-w-[1240px] mx-auto px-4 sm:px-5 md:px-12 lg:px-20 pt-16 pb-6 sm:pt-20 lg:pt-24 lg:pb-12 flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.13em] sm:tracking-[0.16em] text-[#A8B1C2]">
             <span className="text-[#FC4109] font-semibold">{beat.kicker}</span>
-            <span className="hidden sm:inline">ТРАНСФОРМЕР ⇄ ПЕТЛЯ · 4 200 ТОЧЕК</span>
+            <span className="hidden sm:inline">{tr('ТРАНСФОРМЕР ⇄ ПЕТЛЯ · 4 200 ТОЧЕК')}</span>
           </div>
 
           <div className="max-w-[490px] space-y-3 lg:space-y-5 mt-auto mb-5 lg:my-auto">
@@ -112,8 +118,8 @@ export function TransformerVsBrainRunway() {
               </div>
               <span className="font-mono-tech text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-[#9EA6B6]">
                 {beatIdx === 2
-                  ? 'К объективу HAL 9000 и спору лабораторий ↓'
-                  : 'Листайте вниз · трансформация'}
+                  ? tr('К объективу HAL 9000 и спору лабораторий ↓')
+                  : tr('Листайте вниз · трансформация')}
               </span>
             </div>
             <span className="hidden sm:inline font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7D8796]">

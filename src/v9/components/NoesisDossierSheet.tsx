@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BookMarked, X, ArrowUpRight } from 'lucide-react';
 import { useDossier, type DossierEntry } from './DossierContext';
 import { ruTypo } from '../utils/ruTypo';
+import { useI18n } from '../../i18n/I18nContext';
 
 interface NoesisDossierSheetProps {
   onOpenStateChange?: (open: boolean) => void;
@@ -9,6 +10,7 @@ interface NoesisDossierSheetProps {
 
 export function NoesisDossierSheet({ onOpenStateChange }: NoesisDossierSheetProps) {
   const { activeDossier, closeDossier } = useDossier();
+  const { t, tf } = useI18n();
   const isOpen = Boolean(activeDossier);
 
   useEffect(() => {
@@ -36,12 +38,12 @@ export function NoesisDossierSheet({ onOpenStateChange }: NoesisDossierSheetProp
       className="fixed inset-0 z-[75] flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label={`Архивное досье: ${activeDossier.title}`}
+      aria-label={tf('Архивное досье: {title}', { title: t(activeDossier.title) })}
     >
       <button
         type="button"
         onClick={closeDossier}
-        aria-label="Закрыть досье"
+        aria-label={t('Закрыть досье')}
         className="absolute inset-0 bg-[#141413]/42 backdrop-blur-[2px] cursor-default"
       />
 
@@ -56,17 +58,17 @@ export function NoesisDossierSheet({ onOpenStateChange }: NoesisDossierSheetProp
             <div>
               <div className="inline-flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#004EDF] font-semibold">
                 <BookMarked className="w-3.5 h-3.5" />
-                <span>{activeDossier.catalogCode}</span>
+                <span>{t(activeDossier.catalogCode)}</span>
               </div>
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5E5D59] mt-1">
-                {activeDossier.tag} · УРОВЕНЬ 2 (АРХИВНАЯ СПРАВКА)
+                {tf('{tag} · УРОВЕНЬ 2 (АРХИВНАЯ СПРАВКА)', { tag: t(activeDossier.tag) })}
               </div>
             </div>
             <button
               type="button"
               onClick={closeDossier}
               className="v6-pill w-9 h-9 rounded-full bg-[#ECEAE2] hover:bg-[#E2DFD5] flex items-center justify-center shrink-0 cursor-pointer"
-              aria-label="Закрыть досье"
+              aria-label={t('Закрыть досье')}
             >
               <X className="w-4 h-4" />
             </button>
@@ -88,7 +90,7 @@ export function NoesisDossierSheet({ onOpenStateChange }: NoesisDossierSheetProp
                 className="p-4 sm:p-5 rounded-xl bg-[#F3F1E9] border border-[#141413]/10"
               >
                 <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.13em] text-[#004EDF] font-semibold">
-                  0{i + 1} · РАЗБОР
+                  {tf('0{n} · РАЗБОР', { n: i + 1 })}
                 </div>
                 <h3 className="font-display font-semibold text-[15px] text-[#141413] mt-1 leading-snug">
                   {ruTypo(sec.heading)}
@@ -103,7 +105,7 @@ export function NoesisDossierSheet({ onOpenStateChange }: NoesisDossierSheetProp
           {/* Peer-Reviewed Citations */}
           <div className="mt-7 pt-5 border-t border-[#141413]/12">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#5E5D59] mb-3">
-              ПЕРВОИСТОЧНИКИ И ЛИТЕРАТУРА
+              {t('ПЕРВОИСТОЧНИКИ И ЛИТЕРАТУРА')}
             </div>
             <ul className="space-y-3">
               {activeDossier.references.map((ref) => (
@@ -125,14 +127,14 @@ export function NoesisDossierSheet({ onOpenStateChange }: NoesisDossierSheetProp
         {/* Footer Return Bar */}
         <div className="mt-8 pt-4 border-t border-[#141413]/12 flex items-center justify-between gap-3">
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-            ESC — ВЕРНУТЬСЯ К ЧТЕНИЮ
+            {t('ESC — ВЕРНУТЬСЯ К ЧТЕНИЮ')}
           </span>
           <button
             type="button"
             onClick={closeDossier}
             className="v6-pill px-4 py-2 rounded-full bg-[#141413] text-[#FAF9F5] hover:bg-[#2A2A28] text-[12.5px] font-medium cursor-pointer"
           >
-            Вернуться к главе
+            {t('Вернуться к главе')}
           </button>
         </div>
       </aside>
@@ -148,10 +150,6 @@ interface DossierTriggerProps {
   className?: string;
 }
 
-/**
- * Bibliographic Margin Tab with a 2px Klein Cobalt (#004EDF) archival spine.
- * Clearly distinguishes optional Level-2 Dossiers from mandatory Level-1 (#FC4109) Mainstream actions!
- */
 export function DossierTrigger({
   dossier,
   label,
@@ -160,6 +158,7 @@ export function DossierTrigger({
   className = '',
 }: DossierTriggerProps) {
   const { openDossier } = useDossier();
+  const { t } = useI18n();
 
   return (
     <button
@@ -177,7 +176,7 @@ export function DossierTrigger({
             dark ? 'text-[#89B0FF]' : 'text-[#004EDF]'
           } font-semibold`}
         >
-          {meta}
+          {t(meta)}
         </div>
         <div className="text-[13px] font-medium leading-snug mt-0.5 truncate sm:whitespace-normal">
           {ruTypo(label)}

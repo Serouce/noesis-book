@@ -7,9 +7,12 @@ import { DossierTrigger } from '../../v9/components/NoesisDossierSheet';
 import { ScholarMarginNote } from '../../v7/components/ScholarMarginalia';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr } from '../../i18n/translate';
+
 gsap.registerPlugin(ScrollTrigger);
 
-const SPLIT_BEATS = [
+const _RAW_SPLIT_BEATS = [
   {
     kicker: '3D-СЦЕНА · ГЛАВА 04 · КАДР 1/3 · ЦЕЛЫЙ МОЗГ',
     title: 'Два полушария связаны мостом из 200 миллионов волокон',
@@ -36,6 +39,9 @@ const SPLIT_BEATS = [
  *    and Gazzaniga's "Left Interpreter" (with subtle Mr. Robot line — zero bloated clicker forms!).
  */
 export function Chapter4SplitHemispheres3D() {
+  const { lang } = useI18n();
+  void lang;
+  const SPLIT_BEATS = localizeDeep(_RAW_SPLIT_BEATS);
   const { setSplitBrainCut } = useExplorer();
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -72,14 +78,14 @@ export function Chapter4SplitHemispheres3D() {
     <section
       id="ch-2"
       className="relative bg-[#FAF9F5] text-[#141413] border-b border-[#141413]/10"
-      aria-label="Глава 04 — Туннель Эго и 3D-рассечение полушарий"
+      aria-label={tr("Глава 04 — Туннель Эго и 3D-рассечение полушарий")}
     >
       {/* FULL-SCREEN 240vh 3D PBR SPLIT-BRAIN RUNWAY (fits 100% cleanly inside 390×844 phone!) */}
       <div ref={runwayRef} className="relative h-[240vh] border-b border-[#141413]/10">
         <div className="sticky top-0 h-[100svh] w-full flex flex-col justify-between px-4 sm:px-5 md:px-12 lg:px-20 pt-[70px] pb-4 sm:pt-20 lg:pt-24 lg:pb-10 overflow-hidden">
           <div className="max-w-[1240px] mx-auto w-full flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#5E5D59]">
             <span className="text-[#FC4109] font-semibold">{beat.kicker}</span>
-            <span className="hidden sm:inline">ГЛАВА 04 · РАСКОЛОТЫЙ ШТУРВАЛ · стр. 56</span>
+            <span className="hidden sm:inline">{tr('ГЛАВА 04 · РАСКОЛОТЫЙ ШТУРВАЛ · стр. 56')}</span>
           </div>
 
           <div className="max-w-[1240px] mx-auto w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-center my-2 lg:my-4">
@@ -94,15 +100,15 @@ export function Chapter4SplitHemispheres3D() {
               {/* Live Hemisphere Status Pills */}
               <div className="grid grid-cols-2 gap-2 lg:gap-2.5 pt-0.5 font-mono-tech text-[9.5px] lg:text-[10px]">
                 <div className="p-2.5 lg:p-3 rounded-xl bg-[#F3F1E9] border border-[#004EDF]/30">
-                  <div className="text-[#004EDF] font-bold">● ЛЕВОЕ</div>
+                  <div className="text-[#004EDF] font-bold">{tr('● ЛЕВОЕ')}</div>
                   <div className="font-sans-ui text-[11px] lg:text-[12px] text-[#3B3A37] mt-0.5 lg:mt-1 leading-snug">
-                    {beatIdx < 2 ? 'Речь + логика в связке' : 'Видит лапку → сочиняет историю о курятнике'}
+                    {beatIdx < 2 ? tr('Речь + логика в связке') : tr('Видит лапку → сочиняет историю о курятнике')}
                   </div>
                 </div>
                 <div className="p-2.5 lg:p-3 rounded-xl bg-[#F3F1E9] border border-[#FC4109]/30">
-                  <div className="text-[#FC4109] font-bold">● ПРАВОЕ</div>
+                  <div className="text-[#FC4109] font-bold">{tr('● ПРАВОЕ')}</div>
                   <div className="font-sans-ui text-[11px] lg:text-[12px] text-[#3B3A37] mt-0.5 lg:mt-1 leading-snug">
-                    {beatIdx < 2 ? 'Образы и левая рука' : 'Видит метель → молча тянется к лопате'}
+                    {beatIdx < 2 ? tr('Образы и левая рука') : tr('Видит метель → молча тянется к лопате')}
                   </div>
                 </div>
               </div>
@@ -116,7 +122,7 @@ export function Chapter4SplitHemispheres3D() {
                   />
                 </div>
                 <span className="font-mono-tech text-[9.5px] lg:text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                  {beatIdx === 2 ? 'Мозолистое тело рассечено' : 'Листайте вниз · 3D-разъезд'}
+                  {beatIdx === 2 ? tr('Мозолистое тело рассечено') : tr('Листайте вниз · 3D-разъезд')}
                 </span>
               </div>
             </div>
@@ -128,7 +134,7 @@ export function Chapter4SplitHemispheres3D() {
                   mode="split"
                   progress={progress}
                   className="w-full h-[230px] sm:h-[320px] lg:h-[500px]"
-                  caption="МРТ ICBM152 · СВЕРХУ-СЗАДИ"
+                  caption={tr("МРТ ICBM152 · СВЕРХУ-СЗАДИ")}
                 />
                 {/* Whisper-thin Leica optical midline cut axis visible once hemispheres part cleanly */}
                 <div
@@ -141,8 +147,8 @@ export function Chapter4SplitHemispheres3D() {
           </div>
 
           <div className="max-w-[1240px] mx-auto w-full hidden sm:flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#7A7872]">
-            <span>Р. СПЕРРИ (НОБЕЛЕВСКАЯ ПРЕМИЯ, 1981) · М. ГАЗЗАНИГА</span>
-            <span>200 МЛН ВОЛОКОН · ДВА ПОЛУШАРИЯ</span>
+            <span>{tr('Р. СПЕРРИ (НОБЕЛЕВСКАЯ ПРЕМИЯ, 1981) · М. ГАЗЗАНИГА')}</span>
+            <span>{tr('200 МЛН ВОЛОКОН · ДВА ПОЛУШАРИЯ')}</span>
           </div>
         </div>
       </div>
@@ -152,30 +158,28 @@ export function Chapter4SplitHemispheres3D() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
             <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#FC4109] font-semibold">
-              ТУННЕЛЬ ЭГО · ТОМАС МЕТЦИНГЕР · АРХИТЕКТУРА «Я»
-            </div>
+              {tr('ТУННЕЛЬ ЭГО · ТОМАС МЕТЦИНГЕР · АРХИТЕКТУРА «Я»')}</div>
             <h3 className="font-serif-editorial text-[28px] md:text-[38px] leading-[1.12] tracking-[-0.02em] text-[#141413]">
               {ruTypo('Ваше «Я» — не пилот в кабине, а прозрачный аватар')}
             </h3>
             <p className="text-[15.5px] leading-[1.7] text-[#2F2E2B]">
               {ruTypo(
-                'Как и герой «Мистера Робота», мы привыкли верить внутреннему рассказчику безоговорочно. Но немецкий философ Томас Метцингер сформулировал радикальный тезис: никакого отдельного «Я» внутри мозга не существует. Мозг непрерывно рендерит модель тела и называет её «мной» — и делает эту модель настолько прозрачной, что мы не видим самого экрана.',
+                tr('Как и герой «Мистера Робота», мы привыкли верить внутреннему рассказчику безоговорочно. Но немецкий философ Томас Метцингер сформулировал радикальный тезис: никакого отдельного «Я» внутри мозга не существует. Мозг непрерывно рендерит модель тела и называет её «мной» — и делает эту модель настолько прозрачной, что мы не видим самого экрана.'),
               )}
             </p>
             <p className="text-[15px] leading-[1.68] text-[#454440]">
               {ruTypo(
-                'В 2023 году нейрохирурги из Стэнфорда (Lyu & Parvizi, Neuron 2023) нашли точную кнопку этого чувства — переднее предклинье (aPCu) на внутренней стенке полушарий. Слабый ток в эту зону мгновенно вызывал у пациентов в сознании ощущение выхода из тела: комната оставалась на месте, зрение не мутнело, но исчезало само чувство «это происходит со мной».',
+                tr('В 2023 году нейрохирурги из Стэнфорда (Lyu & Parvizi, Neuron 2023) нашли точную кнопку этого чувства — переднее предклинье (aPCu) на внутренней стенке полушарий. Слабый ток в эту зону мгновенно вызывал у пациентов в сознании ощущение выхода из тела: комната оставалась на месте, зрение не мутнело, но исчезало само чувство «это происходит со мной».'),
               )}
             </p>
 
             {/* Real-life 30-second offline experiment (no fake browser clicker!) */}
             <div className="p-5 rounded-2xl bg-[#F3F1E9] border border-[#141413]/12 space-y-2">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#004EDF] font-semibold">
-                ПРОВЕРЬТЕ НА СЕБЕ ЗА 60 СЕКУНД (БЕЗ ПРИБОРОВ) · ИЛЛЮЗИЯ РЕЗИНОВОЙ РУКИ
-              </div>
+                {tr('ПРОВЕРЬТЕ НА СЕБЕ ЗА 60 СЕКУНД (БЕЗ ПРИБОРОВ) · ИЛЛЮЗИЯ РЕЗИНОВОЙ РУКИ')}</div>
               <p className="text-[13.5px] leading-[1.6] text-[#353431]">
                 {ruTypo(
-                  'Спрячьте свою руку за книгой, положите рядом на стол перчатку и попросите друга синхронно касаться кисточкой вашей скрытой руки и перчатки. Через 40 секунд ваш мозг перепишет границы тела: вы почувствуете прикосновение внутри резины — и сердце ёкнет, если по перчатке ударить.',
+                  tr('Спрячьте свою руку за книгой, положите рядом на стол перчатку и попросите друга синхронно касаться кисточкой вашей скрытой руки и перчатки. Через 40 секунд ваш мозг перепишет границы тела: вы почувствуете прикосновение внутри резины — и сердце ёкнет, если по перчатке ударить.'),
                 )}
               </p>
             </div>
@@ -184,14 +188,14 @@ export function Chapter4SplitHemispheres3D() {
           <div className="lg:col-span-5 space-y-5">
             <ScholarMarginNote
               scholar="dennett"
-              tag="ГАЗЗАНИГА / ДЕННЕТ · 1981 → 2023"
-              quote="Внутри черепа нет никакой маленькой кабины пилота, где сидит ваш «главный директор». Наше «Я» — это история, которую говорящая часть мозга сочиняет на лету, чтобы склеить действия тела воедино."
+              tag={tr("ГАЗЗАНИГА / ДЕННЕТ · 1981 → 2023")}
+              quote={tr("Внутри черепа нет никакой маленькой кабины пилота, где сидит ваш «главный директор». Наше «Я» — это история, которую говорящая часть мозга сочиняет на лету, чтобы склеить действия тела воедино.")}
             />
 
             <DossierTrigger
               dossier="split-brain-chiasm"
-              label="Как работает перекрёст зрительных полей (хиазма) и 150 мс окно Сперри"
-              meta="Архивное досье III.1 · Уровень 2"
+              label={tr("Как работает перекрёст зрительных полей (хиазма) и 150 мс окно Сперри")}
+              meta={tr("Архивное досье III.1 · Уровень 2")}
               className="w-full"
             />
           </div>

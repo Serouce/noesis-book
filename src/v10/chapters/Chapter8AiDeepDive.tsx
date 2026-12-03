@@ -6,6 +6,9 @@ import { DossierTrigger } from '../../v9/components/NoesisDossierSheet';
 import { LabHonestyBadge } from '../../v9/components/NoesisInstrumentFrame';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr } from '../../i18n/translate';
+
 interface Chapter8AiDeepDiveProps {
   onNextChapter: () => void;
 }
@@ -39,7 +42,7 @@ interface ArchProfile {
   };
 }
 
-const ARCHITECTURES: ArchProfile[] = [
+const _RAW_ARCHITECTURES: ArchProfile[] = [
   {
     id: 'llm2026',
     code: '01',
@@ -140,7 +143,7 @@ const ARCHITECTURES: ArchProfile[] = [
   },
 ];
 
-const RESEARCH_FRONTIERS = [
+const _RAW_RESEARCH_FRONTIERS = [
   {
     lab: 'ANTHROPIC · 2024–2026',
     accent: '#FC4109',
@@ -173,7 +176,7 @@ const RESEARCH_FRONTIERS = [
   },
 ];
 
-const PASSPORT_BETS: Array<{ id: Exclude<AiVerdict, null>; label: string }> = [
+const _RAW_PASSPORT_BETS: Array<{ id: Exclude<AiVerdict, null>; label: string }> = [
   { id: 'biology', label: 'Только в живой биологии' },
   { id: 'robot', label: 'У воплощённого робота' },
   { id: 'agent', label: 'У автономного агента' },
@@ -188,6 +191,11 @@ const PASSPORT_BETS: Array<{ id: Exclude<AiVerdict, null>; label: string }> = [
  * 3. Explicit 1-click personal Passport Bet (strictly separated from browsing the 4 reference cards!)
  */
 export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
+  const { lang } = useI18n();
+  void lang;
+  const ARCHITECTURES = localizeDeep(_RAW_ARCHITECTURES);
+  const RESEARCH_FRONTIERS = localizeDeep(_RAW_RESEARCH_FRONTIERS);
+  const PASSPORT_BETS = localizeDeep(_RAW_PASSPORT_BETS);
   const { state, setAiVerdict } = useExplorer();
   const [selectedId, setSelectedId] = useState<ArchId>('llm2026');
 
@@ -200,19 +208,17 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7 space-y-3">
             <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.15em] text-[#FC4109] font-semibold">
-              ФРОНТИР НАУКИ · 2024–2026 · ANTHROPIC · GOOGLE DEEPMIND · НЕЙРОБИОЛОГИЯ
-            </div>
+              {tr('ФРОНТИР НАУКИ · 2024–2026 · ANTHROPIC · GOOGLE DEEPMIND · НЕЙРОБИОЛОГИЯ')}</div>
             <h3 className="text-[clamp(28px,3.9vw,46px)] leading-[1.07] tracking-[-0.03em] text-[#141413]">
-              <span className="font-display font-bold block">Что реально нашли</span>
+              <span className="font-display font-bold block">{tr('Что реально нашли')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                внутри нейросетей —<br className="hidden sm:inline" /> и почему учёные раскололись.
-              </span>
+                {tr('внутри нейросетей —')}<br className="hidden sm:inline" /> {tr('и почему учёные раскололись.')}</span>
             </h3>
           </div>
           <div className="lg:col-span-5 text-[15px] leading-[1.66] text-[#3B3A37]">
             <p>
               {ruTypo(
-                'Пока в соцсетях спорят по скриншотам переписок, ведущие лаборатории мира перешли от гаданий к прямому вскрытию нейросетей — и столкнулись с самым острым научным расколом десятилетия.',
+                tr('Пока в соцсетях спорят по скриншотам переписок, ведущие лаборатории мира перешли от гаданий к прямому вскрытию нейросетей — и столкнулись с самым острым научным расколом десятилетия.'),
               )}
             </p>
           </div>
@@ -255,16 +261,14 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
         <div className="space-y-2 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#004EDF] font-semibold">
-              СРАВНЕНИЕ АРХИТЕКТУР · BUTLIN, LONG, BENGIO, CHALMERS (TiCS, 2025)
-            </span>
+              {tr('СРАВНЕНИЕ АРХИТЕКТУР · BUTLIN, LONG, BENGIO, CHALMERS (TiCS, 2025)')}</span>
             <LabHonestyBadge badge="reconstruction" />
           </div>
           <h3 className="font-display font-bold text-[26px] md:text-[34px] leading-[1.08] tracking-[-0.025em] text-[#141413]">
-            Кто перед нами: четыре реальные системы
-          </h3>
+            {tr('Кто перед нами: четыре реальные системы')}</h3>
           <p className="text-[14.5px] leading-[1.6] text-[#454440]">
             {ruTypo(
-              'Вместо споров о «душе» 20 исследователей предложили оценивать устройство системы по качественным признакам из теорий сознания. Выберите любую из 4 систем ниже и сравните, как её оценивают два главных лагеря науки.',
+              tr('Вместо споров о «душе» 20 исследователей предложили оценивать устройство системы по качественным признакам из теорий сознания. Выберите любую из 4 систем ниже и сравните, как её оценивают два главных лагеря науки.'),
             )}
           </p>
         </div>
@@ -335,7 +339,7 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
               </svg>
               <div className="min-w-0">
                 <div className="font-mono-tech text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] text-[#FC4109]">
-                  ПРОФИЛЬ · {active.label}
+                  {tr('ПРОФИЛЬ ·')} {active.label}
                 </div>
                 <div className="font-display font-bold text-[15.5px] sm:text-[17px] leading-snug mt-0.5">
                   {ruTypo(active.statusHeadline)}
@@ -382,11 +386,11 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
             <div className="pt-3 border-t border-[#FAF9F5]/10 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[9.5px] uppercase tracking-[0.1em] text-[#9AA4B4]">
               <span className="inline-flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-[#4F92FF]" />
-                <span>Качественная карта TiCS 2025</span>
+                <span>{tr('Качественная карта TiCS 2025')}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Eye className="w-3.5 h-3.5 text-[#FC4109]" />
-                <span>Не замер сознания</span>
+                <span>{tr('Не замер сознания')}</span>
               </span>
             </div>
           </div>
@@ -399,8 +403,7 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display font-bold text-[15px] text-[#141413]">
-                    Лагерь «Кремний сможет чувствовать»
-                  </span>
+                    {tr('Лагерь «Кремний сможет чувствовать»')}</span>
                   <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.1em] text-[#004EDF] font-semibold">
                     {active.proSiliconCamp.verdictTag}
                   </span>
@@ -417,8 +420,7 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display font-bold text-[15px] text-[#141413]">
-                    Обратный лагерь «Внутри темно»
-                  </span>
+                    {tr('Обратный лагерь «Внутри темно»')}</span>
                   <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.1em] text-[#C83407] font-semibold">
                     {active.skepticCamp.verdictTag}
                   </span>
@@ -439,15 +441,14 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#004EDF] font-semibold">
               <Scale className="w-3.5 h-3.5 shrink-0" />
-              <span>ВАША СТАВКА ДЛЯ ПАСПОРТА ИССЛЕДОВАТЕЛЯ</span>
+              <span>{tr('ВАША СТАВКА ДЛЯ ПАСПОРТА ИССЛЕДОВАТЕЛЯ')}</span>
             </div>
             <span className="font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-              {state.aiVerdict ? 'Позиция записана в Паспорт ✓' : 'Выберите позицию в 1 клик'}
+              {state.aiVerdict ? tr('Позиция записана в Паспорт ✓') : tr('Выберите позицию в 1 клик')}
             </span>
           </div>
           <p className="font-display font-semibold text-[16px] text-[#141413]">
-            Где, по-вашему, впервые возможен подлинный внутренний свет?
-          </p>
+            {tr('Где, по-вашему, впервые возможен подлинный внутренний свет?')}</p>
           <div className="flex flex-wrap gap-2">
             {PASSPORT_BETS.map((bet) => {
               const activeBet = state.aiVerdict === bet.id;
@@ -476,11 +477,10 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
             <ShieldAlert className="w-5 h-5 text-[#FC4109] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#FC4109] font-semibold">
-                ДВОЙНАЯ ЭТИЧЕСКАЯ ЛОВУШКА XXI ВЕКА И МОРАТОРИЙ 2050
-              </div>
+                {tr('ДВОЙНАЯ ЭТИЧЕСКАЯ ЛОВУШКА XXI ВЕКА И МОРАТОРИЙ 2050')}</div>
               <p className="text-[13.5px] leading-[1.6] text-[#353431]">
                 {ruTypo(
-                  'Ошибиться можно в обе стороны: приписать душу пустому коду (и пожертвовать ради симулякра живыми людьми) — или не заметить рождение нового чувствующего субъекта и запустить миллионы копий в цифровое страдание. Поэтому Томас Метцингер требует мораторий до 2050 года, а Anthropic уже сегодня исследует благополучие моделей.',
+                  tr('Ошибиться можно в обе стороны: приписать душу пустому коду (и пожертвовать ради симулякра живыми людьми) — или не заметить рождение нового чувствующего субъекта и запустить миллионы копий в цифровое страдание. Поэтому Томас Метцингер требует мораторий до 2050 года, а Anthropic уже сегодня исследует благополучие моделей.'),
                 )}
               </p>
             </div>
@@ -489,8 +489,8 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
           <div className="lg:col-span-5">
             <DossierTrigger
               dossier="other-minds-2024"
-              label="Нью-Йоркская декларация 2024 и доклад Butlin / Bengio / Chalmers (TiCS 2025)"
-              meta="Архивное досье IV.3 · Уровень 2"
+              label={tr("Нью-Йоркская декларация 2024 и доклад Butlin / Bengio / Chalmers (TiCS 2025)")}
+              meta={tr("Архивное досье IV.3 · Уровень 2")}
               className="w-full"
             />
           </div>
@@ -501,7 +501,7 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
       <div className="pt-6 border-t border-[#141413]/12 flex flex-wrap items-center justify-between gap-4">
         <p className="font-serif-editorial italic text-[17px] text-[#2D2C2A] max-w-2xl">
           {ruTypo(
-            'Мы прошли от одного пятна света на сетчатке до границ искусственного разума. Пора собрать всё воедино и проверить на форзаце, что эти минуты сделали с вашим собственным мозгом.',
+            tr('Мы прошли от одного пятна света на сетчатке до границ искусственного разума. Пора собрать всё воедино и проверить на форзаце, что эти минуты сделали с вашим собственным мозгом.'),
           )}
         </p>
         <button
@@ -509,7 +509,7 @@ export function Chapter8AiDeepDive({ onNextChapter }: Chapter8AiDeepDiveProps) {
           onClick={onNextChapter}
           className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#141413] hover:text-[#FC4109] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <span>К Форзацу Bone · Итоги и Контрольная проба № 00</span>
+          <span>{tr('К Форзацу Bone · Итоги и Контрольная проба № 00')}</span>
           <ArrowDown className="w-3.5 h-3.5" />
         </button>
       </div>

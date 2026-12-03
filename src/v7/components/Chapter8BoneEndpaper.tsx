@@ -7,13 +7,16 @@ import { assetUrl } from '../../v9/utils/assetUrl';
 import { ruTypo } from '../../v9/utils/ruTypo';
 import type { ActId } from '../../v9/utils/hashRouter';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr, trf } from '../../i18n/translate';
+
 interface Chapter8BoneEndpaperProps {
   onFooterInView: (inView: boolean) => void;
   onScrollTop: () => void;
   onSwitchAct?: (act: ActId, section?: string) => void;
 }
 
-const FIVE_TAKEAWAYS = [
+const _RAW_FIVE_TAKEAWAYS = [
   {
     num: '01',
     ref: 'Акт I · Гл. 01',
@@ -46,7 +49,7 @@ const FIVE_TAKEAWAYS = [
   },
 ];
 
-const BIBLIOGRAPHY = [
+const _RAW_BIBLIOGRAPHY = [
   {
     year: '1974 / 95',
     journal: 'Phil. Review / JCS',
@@ -159,6 +162,11 @@ export function Chapter8BoneEndpaper({
   onScrollTop,
   onSwitchAct,
 }: Chapter8BoneEndpaperProps) {
+  const { lang } = useI18n();
+  const quoteOpen = lang === 'en' ? '“' : lang === 'zh' ? '「' : '«';
+  const quoteClose = lang === 'en' ? '”' : lang === 'zh' ? '」' : '»';
+  const FIVE_TAKEAWAYS = localizeDeep(_RAW_FIVE_TAKEAWAYS);
+  const BIBLIOGRAPHY = localizeDeep(_RAW_BIBLIOGRAPHY);
   const {
     state,
     setMooneyResult,
@@ -196,9 +204,17 @@ export function Chapter8BoneEndpaper({
   const handleShareSpoilerFree = async () => {
     const cleanBaseUrl = typeof window !== 'undefined' ? `${window.location.href.split('#')[0]}#/act-1` : '';
     const intro = state.mooneyExposed
-      ? `Я прошёл интерактивную книгу о сознании NOESIS:`
-      : `Я проверил свою картину сознания в книге NOESIS:`;
-    const text = `${intro} верно поставил ${icuStats.correct}/3 диагнозов в реанимации и получил штамп «${consistency.stampTitle}». Проверьте свой мозг без спойлеров: ${cleanBaseUrl}`;
+      ? tr('Я прошёл интерактивную книгу о сознании NOESIS:')
+      : tr('Я проверил свою картину сознания в книге NOESIS:');
+    const text = trf(
+      '{intro} верно поставил {correct}/3 диагнозов в реанимации и получил штамп «{stamp}». Проверьте свой мозг без спойлеров: {url}',
+      {
+        intro,
+        correct: icuStats.correct,
+        stamp: consistency.stampTitle,
+        url: cleanBaseUrl,
+      },
+    );
 
     let ok = false;
     try {
@@ -248,19 +264,19 @@ export function Chapter8BoneEndpaper({
 
   const marySummary =
     state.maryBet === 'learns_new'
-      ? 'Узнает новое (Квалиа)'
+      ? tr('Узнает новое (Квалиа)')
       : state.maryBet === 'knows_all'
-        ? 'Ничего нового (Физикализм)'
-        : 'Без ставки →';
+        ? tr('Ничего нового (Физикализм)')
+        : tr('Без ставки →');
 
   const cogitateSummary =
     state.cogitateBet === 'iit'
-      ? 'Ставка на IIT (Затылок)'
+      ? tr('Ставка на IIT (Затылок)')
       : state.cogitateBet === 'gnwt'
-        ? 'Ставка на GNWT (Лоб)'
+        ? tr('Ставка на GNWT (Лоб)')
         : state.cogitateBet === 'draw'
-          ? 'Угадали: обе пробиты'
-          : 'Без ставки →';
+          ? tr('Угадали: обе пробиты')
+          : tr('Без ставки →');
 
   const jumpCell = (act: ActId, sec?: string) => {
     if (onSwitchAct) onSwitchAct(act, sec);
@@ -270,28 +286,27 @@ export function Chapter8BoneEndpaper({
     <section
       id="ch-8"
       className="relative bg-[#FAF9F5] text-[#141413]"
-      aria-label="Глава 08 — Синтез, Форзац и Контрольная проба № 00"
+      aria-label={tr("Глава 08 — Синтез, Форзац и Контрольная проба № 00")}
     >
       {/* PART 8.1: SYNTHESIS SPREAD */}
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20 pt-24 pb-16 md:pt-28 md:pb-20 border-b border-[#141413]/10">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-          <span className="text-[#FC4109] font-semibold">АКТ IV · ГЛАВА 08 · СИНТЕЗ И ФОРЗАЦ</span>
-          <span>ИТОГИ КНИГИ · стр. 138</span>
+          <span className="text-[#FC4109] font-semibold">{tr('АКТ IV · ГЛАВА 08 · СИНТЕЗ И ФОРЗАЦ')}</span>
+          <span>{tr('ИТОГИ КНИГИ · стр. 138')}</span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(32px,4.5vw,56px)] leading-[1.06] tracking-[-0.03em]">
-              <span className="font-display font-bold block">Пять вещей, которые</span>
+              <span className="font-display font-bold block">{tr('Пять вещей, которые')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                теперь нельзя развидеть.
-              </span>
+                {tr('теперь нельзя развидеть.')}</span>
             </h2>
           </div>
           <div className="lg:col-span-5 text-[15px] leading-[1.62] text-[#454440]">
             <p>
               {ruTypo(
-                'Трудная проблема сознания всё ещё открыта — новое пари Коха и Чалмерса тикает до 2048 года. Но за последние пять лет наука собрала пять твёрдых фактов, навсегда меняющих взгляд на себя.',
+                tr('Трудная проблема сознания всё ещё открыта — новое пари Коха и Чалмерса тикает до 2048 года. Но за последние пять лет наука собрала пять твёрдых фактов, навсегда меняющих взгляд на себя.'),
               )}
             </p>
           </div>
@@ -322,18 +337,15 @@ export function Chapter8BoneEndpaper({
       <div className="max-w-[1160px] mx-auto px-5 md:px-12 lg:px-20 py-16 md:py-24 border-b border-[#141413]/10">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#FC4109] font-semibold">
-            ЭКСЛИБРИС · КОНТРОЛЬНАЯ ПРОБА № 00
-          </div>
+            {tr('ЭКСЛИБРИС · КОНТРОЛЬНАЯ ПРОБА № 00')}</div>
           <h3 className="text-[clamp(28px,4vw,46px)] leading-[1.08] tracking-[-0.03em]">
-            <span className="font-display font-bold">Ваш паспорт исследователя</span>
+            <span className="font-display font-bold">{tr('Ваш паспорт исследователя')}</span>
             <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-              и эхо первой секунды.
-            </span>
+              {tr('и эхо первой секунды.')}</span>
           </h3>
           <p className="text-[15px] leading-[1.6] text-[#4A4945]">
-            В задний карман этой книги вложена плотная хлопковая карточка оттенка{' '}
-            <span className="font-serif-editorial italic text-[#141413]">Bone</span>. Все ваши ставки сохраняются автоматически — изучите свой итог, а затем переверните карточку на оборот.
-          </p>
+            {tr('В задний карман этой книги вложена плотная хлопковая карточка оттенка')}{' '}
+            <span className="font-serif-editorial italic text-[#141413]">Bone</span>{tr('. Все ваши ставки сохраняются автоматически — изучите свой итог, а затем переверните карточку на оборот.')}</p>
         </div>
 
         <div className="mt-10 max-w-3xl mx-auto [perspective:1600px]">
@@ -354,47 +366,44 @@ export function Chapter8BoneEndpaper({
               }}
             >
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/14 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#5E5D59]">
-                <span>EX LIBRIS · NOESIS · ИЗДАНИЕ 2026</span>
-                <span>БУМАГА: BONE · 420 Г/М² · РЕЛЬЕФНАЯ ПЕЧАТЬ</span>
+                <span>{tr('EX LIBRIS · NOESIS · ИЗДАНИЕ 2026')}</span>
+                <span>{tr('БУМАГА: BONE · 420 Г/М² · РЕЛЬЕФНАЯ ПЕЧАТЬ')}</span>
               </div>
 
-              {/* 8 Interactive Summary Cells (2x4 Swiss Specimen Grid — clicking jumps straight to that Act!) */}
+              {/* 8 Interactive Summary Cells (2x4 Swiss Specimen Grid — unified top/bottom baselines!) */}
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                 <button
                   type="button"
                   onClick={() => jumpCell('act-1', 'plate-00')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт I · Кот Муни
-                  </div>
-                  <div className="font-display font-bold text-[17px] mt-1 text-[#141413]">
-                    {state.mooneyExposed ? 'Проявлен ✓' : 'Пройти →'}
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт I · Кот Муни')}</div>
+                  <div className="font-display font-semibold text-[15px] mt-2 text-[#141413] leading-snug">
+                    {state.mooneyExposed ? tr('Проявлен ✓') : tr('Пройти →')}
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => jumpCell('act-1', 'ch-01')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт I · Гл. 01 с нуля
-                  </div>
-                  <div className="font-display font-semibold text-[14.5px] mt-1.5 text-[#141413]">
-                    {state.ch1Explored ? 'Разобрано ✓' : 'Открыть →'}
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт I · Гл. 01 с нуля')}</div>
+                  <div className="font-display font-semibold text-[15px] mt-2 text-[#141413] leading-snug">
+                    {state.ch1Explored ? tr('Разобрано ✓') : tr('Открыть →')}
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => jumpCell('act-2', 'ch-1')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт II · Комната Мэри
-                  </div>
-                  <div className="font-display font-semibold text-[14.5px] mt-1.5 text-[#141413] leading-snug">
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт II · Комната Мэри')}</div>
+                  <div className="font-display font-semibold text-[15px] mt-2 text-[#141413] leading-snug">
                     {marySummary}
                   </div>
                 </button>
@@ -402,25 +411,29 @@ export function Chapter8BoneEndpaper({
                 <button
                   type="button"
                   onClick={() => jumpCell('act-2', 'ch-aphantasia')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт II · Экран (Афантазия)
-                  </div>
-                  <div className="font-display font-bold text-[19px] mt-1 text-[#004EDF]">
-                    {state.aphantasiaScore !== null ? `${state.aphantasiaScore} / 5` : '5-сек тест →'}
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт II · Экран (Афантазия)')}</div>
+                  <div
+                    className={`font-display mt-2 leading-snug ${
+                      state.aphantasiaScore !== null
+                        ? 'font-bold text-[18px] text-[#004EDF]'
+                        : 'font-semibold text-[15px] text-[#141413]'
+                    }`}
+                  >
+                    {state.aphantasiaScore !== null ? `${state.aphantasiaScore} / 5` : tr('5-сек тест →')}
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => jumpCell('act-3', 'ch-4')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт III · COGITATE 2025
-                  </div>
-                  <div className="font-display font-semibold text-[14.5px] mt-1.5 text-[#141413] leading-snug">
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт III · COGITATE 2025')}</div>
+                  <div className="font-display font-semibold text-[15px] mt-2 text-[#141413] leading-snug">
                     {cogitateSummary}
                   </div>
                 </button>
@@ -428,59 +441,56 @@ export function Chapter8BoneEndpaper({
                 <button
                   type="button"
                   onClick={() => jumpCell('act-4', 'ch-6')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт IV · Реанимация
-                  </div>
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт IV · Реанимация')}</div>
                   <div
-                    className={`font-display font-bold text-[19px] mt-1 ${
+                    className={`font-display font-bold text-[17px] mt-2 leading-snug ${
                       icuStats.correct > 0 ? 'text-[#0D7A5F]' : 'text-[#5E5D59]'
                     }`}
                   >
-                    {icuStats.correct} / {icuStats.total} верных
+                    {trf('{correct} / {total} верных', { correct: icuStats.correct, total: icuStats.total })}
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => jumpCell('act-4', 'ch-7')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт IV · Ляссе NY 2024
-                  </div>
-                  <div className="font-display font-semibold text-[14.5px] mt-1.5 text-[#141413]">
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт IV · Ляссе NY 2024')}</div>
+                  <div className="font-display font-semibold text-[15px] mt-2 text-[#141413] leading-snug">
                     {!state.ribbonChecked
-                      ? 'Сверить →'
+                      ? tr('Сверить →')
                       : state.ribbonBoundaryIndex === 1
-                        ? 'Совпало с NY 2024'
+                        ? tr('Совпало с NY 2024')
                         : state.ribbonBoundaryIndex === 0
-                          ? 'Все 6 (даже губка!)'
-                          : `Отсекли ${state.ribbonBoundaryIndex} из 6`}
+                          ? tr('Все 6 (даже губка!)')
+                          : trf('Отсекли {n} из 6', { n: state.ribbonBoundaryIndex })}
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => jumpCell('act-4', 'ch-7-tribunal')}
-                  className="text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
+                  className="flex flex-col justify-between min-h-[88px] text-left p-3.5 rounded-xl bg-[#FAF9F5]/85 hover:bg-[#FAF9F5] border border-[#141413]/10 hover:border-[#141413]/28 transition-colors cursor-pointer"
                 >
-                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Акт IV · Позиция по ИИ
-                  </div>
-                  <div className="font-display font-semibold text-[14.5px] mt-1.5 text-[#141413]">
+                  <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] leading-[1.35]">
+                    {tr('Акт IV · Позиция по ИИ')}</div>
+                  <div className="font-display font-semibold text-[15px] mt-2 text-[#141413] leading-snug">
                     {state.aiVerdict === 'biology'
-                      ? 'Только биология'
+                      ? tr('Только биология')
                       : state.aiVerdict === 'robot'
-                        ? 'Воплощённый робот'
+                        ? tr('Воплощённый робот')
                         : state.aiVerdict === 'agent'
-                          ? 'Автономный агент'
+                          ? tr('Автономный агент')
                           : state.aiVerdict === 'llm'
-                            ? 'Уже у LLM'
+                            ? tr('Уже у LLM')
                             : state.aiVerdict === 'undecided'
-                              ? 'Пока не решить'
-                              : 'Сделать ставку →'}
+                              ? tr('Пока не решить')
+                              : tr('Сделать ставку →')}
                   </div>
                 </button>
               </div>
@@ -532,7 +542,7 @@ export function Chapter8BoneEndpaper({
                     </span>
                   </div>
                   <p className="font-serif-editorial italic text-[14.5px] leading-[1.58] text-[#282725] sm:mt-2.5">
-                    «{ruTypo(consistency.commentary)}»
+                    {quoteOpen}{ruTypo(consistency.commentary)}{quoteClose}
                   </p>
                 </div>
               </div>
@@ -545,7 +555,7 @@ export function Chapter8BoneEndpaper({
                   className="v6-pill min-h-[48px] px-5 sm:px-6 py-2.5 rounded-full bg-[#FC4109] hover:bg-[#E43806] text-[#FAF9F5] font-sans-ui text-[13.5px] sm:text-[14px] font-medium inline-flex items-center justify-center gap-2.5 shadow-[0_12px_30px_rgba(252,65,9,0.28)] cursor-pointer"
                 >
                   <RotateCw className="w-4 h-4 shrink-0" />
-                  <span>Перевернуть карточку · Контрольная проба № 00</span>
+                  <span>{tr('Перевернуть карточку · Контрольная проба № 00')}</span>
                 </button>
 
                 <button
@@ -560,10 +570,10 @@ export function Chapter8BoneEndpaper({
                   )}
                   <span>
                     {shareStatus === 'copied'
-                      ? 'Ссылка и итог скопированы!'
+                      ? tr('Ссылка и итог скопированы!')
                       : shareStatus === 'error'
-                        ? 'Буфер недоступен'
-                        : 'Поделиться ссылкой'}
+                        ? tr('Буфер недоступен')
+                        : tr('Поделиться ссылкой')}
                   </span>
                 </button>
               </div>
@@ -579,10 +589,10 @@ export function Chapter8BoneEndpaper({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#FAF9F5]/14 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#9EA4B0]">
                 <span className="inline-flex flex-wrap items-center gap-2">
-                  <span className="text-[#FC4109] font-semibold">ОБОРОТ · КОНТРОЛЬНАЯ ПРОБА № 00</span>
+                  <span className="text-[#FC4109] font-semibold">{tr('ОБОРОТ · КОНТРОЛЬНАЯ ПРОБА № 00')}</span>
                   <LabHonestyBadge badge="self-test" dark />
                 </span>
-                <span>0% ИЗМЕНЁННЫХ ПИКСЕЛЕЙ</span>
+                <span>{tr('0% ИЗМЕНЁННЫХ ПИКСЕЛЕЙ')}</span>
               </div>
 
               <div className="my-4 sm:my-5 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
@@ -590,12 +600,12 @@ export function Chapter8BoneEndpaper({
                   <div className="relative aspect-square w-full max-w-[220px] sm:max-w-[240px] mx-auto rounded-xl overflow-hidden border border-[#FAF9F5]/20 bg-[#141413]">
                     <img
                       src={assetUrl('/v7/mooney-blob.png')}
-                      alt="Та самая неизменённая клякса Муни с первой секунды книги"
+                      alt={tr("Та самая неизменённая клякса Муни с первой секунды книги")}
                       className="w-full h-full object-cover select-none"
                     />
                     <img
                       src={assetUrl('/v7/mooney-key.jpg')}
-                      alt="Проявленный снимок"
+                      alt={tr("Проявленный снимок")}
                       className="absolute inset-0 w-full h-full object-cover select-none"
                       style={{
                         opacity: inlineReveal ? 1 : 0,
@@ -607,18 +617,17 @@ export function Chapter8BoneEndpaper({
 
                 <div className="md:col-span-7 space-y-3 sm:space-y-4">
                   <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FC4109]">
-                    ЭХО ПЕРВОЙ СЕКУНДЫ
-                  </div>
+                    {tr('ЭХО ПЕРВОЙ СЕКУНДЫ')}</div>
                   <h3 className="font-display font-bold text-[22px] sm:text-[24px] md:text-[28px] leading-tight">
                     {state.mooneyExposed
-                      ? 'Попробуйте прямо сейчас снова увидеть просто шум.'
-                      : 'Вы пропустили первый оттиск — проявите его прямо здесь!'}
+                      ? tr('Попробуйте прямо сейчас снова увидеть просто шум.')
+                      : tr('Вы пропустили первый оттиск — проявите его прямо здесь!')}
                   </h3>
                   <p className="font-serif-editorial italic text-[15px] sm:text-[16px] leading-[1.6] text-[#DCE0E8]">
                     {ruTypo(
                       state.mooneyExposed
-                        ? 'В начале этой книги вы смотрели на этот снимок и видели только хаос чёрно-белых пятен. Сейчас на экране — тот же самый файл, пиксель в пиксель. Но ваш мозг больше никогда не вернётся в прежнее состояние: он навсегда записал этот приор.'
-                        : 'Посмотрите на эти пятна — пока это просто чёрно-белый хаос. Нажмите кнопку ниже на секунду, и ваш мозг за долю секунды навсегда перестроит восприятие этого кадра.',
+                        ? tr('В начале этой книги вы смотрели на этот снимок и видели только хаос чёрно-белых пятен. Сейчас на экране — тот же самый файл, пиксель в пиксель. Но ваш мозг больше никогда не вернётся в прежнее состояние: он навсегда записал этот приор.')
+                        : tr('Посмотрите на эти пятна — пока это просто чёрно-белый хаос. Нажмите кнопку ниже на секунду, и ваш мозг за долю секунды навсегда перестроит восприятие этого кадра.'),
                     )}
                   </p>
                   {!state.mooneyExposed && (
@@ -628,7 +637,7 @@ export function Chapter8BoneEndpaper({
                       className="v6-pill h-10 px-4 rounded-full bg-[#FC4109] hover:bg-[#E43806] text-[#FAF9F5] font-sans-ui text-[13px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
                     >
                       <Eye className="w-4 h-4" />
-                      <span>Проявить снимок прямо здесь</span>
+                      <span>{tr('Проявить снимок прямо здесь')}</span>
                     </button>
                   )}
                 </div>
@@ -641,7 +650,7 @@ export function Chapter8BoneEndpaper({
                   className="v6-pill h-11 sm:h-10 px-5 rounded-full bg-[#FAF9F5] hover:bg-[#E6E3D8] text-[#141413] font-sans-ui text-[13px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <RotateCw className="w-3.5 h-3.5" />
-                  <span>Вернуться к Паспорту</span>
+                  <span>{tr('Вернуться к Паспорту')}</span>
                 </button>
 
                 <button
@@ -652,10 +661,10 @@ export function Chapter8BoneEndpaper({
                   {shareStatus === 'copied' ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
                   <span>
                     {shareStatus === 'copied'
-                      ? 'Ссылка и итог скопированы!'
+                      ? tr('Ссылка и итог скопированы!')
                       : shareStatus === 'error'
-                        ? 'Буфер недоступен'
-                        : 'Отправить другу без спойлера'}
+                        ? tr('Буфер недоступен')
+                        : tr('Отправить другу без спойлера')}
                   </span>
                 </button>
               </div>
@@ -669,15 +678,12 @@ export function Chapter8BoneEndpaper({
         <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#141413]/12">
           <div>
             <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#FC4109]">
-              БИБЛИОГРАФИЯ · ПЕРВОИСТОЧНИКИ 2020–2026
-            </div>
+              {tr('БИБЛИОГРАФИЯ · ПЕРВОИСТОЧНИКИ 2020–2026')}</div>
             <h3 className="font-display font-bold text-[28px] md:text-[36px] mt-2 leading-tight">
-              На чём основана эта книга
-            </h3>
+              {tr('На чём основана эта книга')}</h3>
           </div>
           <p className="font-serif-editorial italic text-[15px] text-[#5E5D59] max-w-md">
-            Никакой эзотерики и устаревших мифов — каждая цифра в NOESIS опирается на рецензируемые журналы (Nature, Science, NEJM, Cell, TiCS) и открытые исследовательские доклады ведущих лабораторий.
-          </p>
+            {tr('Никакой эзотерики и устаревших мифов — каждая цифра в NOESIS опирается на рецензируемые журналы (Nature, Science, NEJM, Cell, TiCS) и открытые исследовательские доклады ведущих лабораторий.')}</p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -719,12 +725,11 @@ export function Chapter8BoneEndpaper({
             </div>
             <p className="font-serif-editorial italic text-[17px] leading-[1.55] text-[#D0D3DC]">
               {ruTypo(
-                'Интерактивный атлас сознания: от одного пятна света на сетчатке до границ живого и синтетического разума.',
+                tr('Интерактивный атлас сознания: от одного пятна света на сетчатке до границ живого и синтетического разума.'),
               )}
             </p>
             <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#8E939E] pt-1">
-              КОЛОФОН · 4 АКТА · 8 ГЛАВ · SHOWREEL EDITION · ПРОТОКОЛ СОХРАНЯЕТСЯ ЛОКАЛЬНО · 2026
-            </div>
+              {tr('КОЛОФОН · 4 АКТА · 8 ГЛАВ · SHOWREEL EDITION · ПРОТОКОЛ СОХРАНЯЕТСЯ ЛОКАЛЬНО · 2026')}</div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -735,7 +740,7 @@ export function Chapter8BoneEndpaper({
                 className="v6-pill h-11 px-4 rounded-full bg-[#FAF9F5]/8 hover:bg-[#FAF9F5]/16 text-[#C8CDD6] border border-[#FAF9F5]/16 font-mono-tech text-[11px] uppercase tracking-[0.1em] inline-flex items-center gap-2 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Сбросить протокол</span>
+                <span>{tr('Сбросить протокол')}</span>
               </button>
             ) : (
               <div className="inline-flex items-center gap-2">
@@ -747,14 +752,14 @@ export function Chapter8BoneEndpaper({
                   }}
                   className="v6-pill h-11 px-4 rounded-full bg-[#C92A2A] text-[#FAF9F5] font-mono-tech text-[11px] uppercase tracking-[0.1em] cursor-pointer"
                 >
-                  Очистить всё
+                  {tr('Очистить всё')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
                   className="v6-pill h-11 px-3.5 rounded-full bg-[#FAF9F5]/12 text-[#FAF9F5] font-mono-tech text-[11px] uppercase cursor-pointer"
                 >
-                  Отмена
+                  {tr('Отмена')}
                 </button>
               </div>
             )}
@@ -765,7 +770,7 @@ export function Chapter8BoneEndpaper({
               className="v6-pill h-11 px-5 rounded-full bg-[#FAF9F5] hover:bg-[#E6E3D8] text-[#141413] font-sans-ui text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
             >
               <ArrowUp className="w-4 h-4" />
-              <span>Вернуться к Акту I</span>
+              <span>{tr('Вернуться к Акту I')}</span>
             </button>
           </div>
         </div>

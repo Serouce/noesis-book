@@ -16,6 +16,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { ExplorerProvider, useExplorer } from './v7/context/ExplorerContext';
+import { I18nProvider, useI18n } from './i18n/I18nContext';
+import { tr } from './i18n/translate';
 import { BookHud } from './v7/components/BookHud';
 import { BookIndexDrawer } from './v7/components/BookIndexDrawer';
 import { DossierProvider } from './v9/components/DossierContext';
@@ -54,7 +56,7 @@ function ActLoadingPaper() {
       <div className="text-center">
         <div className="inline-flex items-center gap-2 font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#5E5D59]">
           <span className="w-2 h-2 rounded-full bg-[#FC4109] animate-pulse" />
-          <span>ПЕРЕЛИСТЫВАНИЕ АКТА…</span>
+          <span>{tr('ПЕРЕЛИСТЫВАНИЕ АКТА…')}</span>
         </div>
       </div>
     </div>
@@ -94,20 +96,20 @@ class ActErrorBoundary extends Component<ActErrorBoundaryProps, ActErrorBoundary
         <div className="min-h-screen bg-[#FAF9F5] text-[#141413] flex items-center justify-center px-6">
           <div className="max-w-md text-center space-y-4">
             <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#FC4109]">
-              ОШИБКА ЗАГРУЗКИ АКТА
+              {tr('ОШИБКА ЗАГРУЗКИ АКТА')}
             </div>
             <h2 className="font-serif-display text-[26px] leading-tight">
-              Не удалось подгрузить главу
+              {tr('Не удалось подгрузить главу')}
             </h2>
             <p className="text-[14.5px] leading-[1.6] text-[#5E5D59]">
-              Возможно, оборвалось соединение с сетью. Обновите страницу, чтобы продолжить чтение с этого места.
+              {tr('Возможно, оборвалось соединение с сетью. Обновите страницу, чтобы продолжить чтение с этого места.')}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
               className="v6-pill h-11 px-6 rounded-full bg-[#141413] hover:bg-[#FC4109] text-[#FAF9F5] font-sans-ui text-[13.5px] font-medium cursor-pointer"
             >
-              Обновить страницу
+              {tr('Обновить страницу')}
             </button>
           </div>
         </div>
@@ -130,6 +132,7 @@ function ActMountSignal({
 
 function NoesisBookShell() {
   const { state, markActVisited, markDossierRead } = useExplorer();
+  const { lang, t, tf } = useI18n();
 
   const initialRoute = parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '');
   const [activeAct, setActiveAct] = useState<ActId>(initialRoute.act);
@@ -278,7 +281,6 @@ function NoesisBookShell() {
 
   // Configure manual scroll restoration + unified Lenis/GSAP clock
   useEffect(() => {
-    document.documentElement.lang = 'ru';
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
@@ -363,9 +365,9 @@ function NoesisBookShell() {
   // Update page title & mark visited Act
   useEffect(() => {
     const meta = getActMeta(activeAct);
-    document.title = `NOESIS · Акт ${meta.roman}: ${meta.title}`;
+    document.title = tf('NOESIS · Акт {roman}: {title}', { roman: meta.roman, title: t(meta.title) });
     markActVisited(activeAct);
-  }, [activeAct, markActVisited]);
+  }, [activeAct, markActVisited, lang, t, tf]);
 
   const indexOpenRef = useRef(indexOpen);
   indexOpenRef.current = indexOpen;
@@ -619,17 +621,17 @@ function NoesisBookShell() {
             className="noesis-shutter-stamp text-center space-y-4 max-w-lg"
           >
             <div className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#FC4109] font-semibold">
-              {shutterMeta.code}
+              {t(shutterMeta.code)}
             </div>
             <div className="font-serif-display text-[clamp(28px,4.2vw,48px)] leading-[1.06] tracking-[-0.024em]">
-              {shutterMeta.title}
+              {t(shutterMeta.title)}
             </div>
             <div
               className={`font-serif-editorial italic text-[14px] sm:text-[15.5px] leading-[1.5] ${
                 isShutterDark ? 'text-[#B8C1D0]' : 'text-[#4B4A46]'
               }`}
             >
-              {shutterMeta.subtitle}
+              {t(shutterMeta.subtitle)}
             </div>
             <div className="noesis-shutter-line mx-auto w-28 h-[2px] bg-[#FC4109] origin-center" />
             <div
@@ -637,7 +639,7 @@ function NoesisBookShell() {
                 isShutterDark ? 'text-[#7E8796]' : 'text-[#7A7872]'
               }`}
             >
-              {shutterMeta.durationLabel}
+              {t(shutterMeta.durationLabel)}
             </div>
           </div>
         </div>
@@ -690,9 +692,11 @@ function NoesisBookShell() {
 
 export default function App() {
   return (
-    <ExplorerProvider>
-      <NoesisBookShell />
-    </ExplorerProvider>
+    <I18nProvider>
+      <ExplorerProvider>
+        <NoesisBookShell />
+      </ExplorerProvider>
+    </I18nProvider>
   );
 }
 

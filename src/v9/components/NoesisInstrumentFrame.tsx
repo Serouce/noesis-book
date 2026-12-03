@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ruTypo } from '../utils/ruTypo';
+import { useI18n } from '../../i18n/I18nContext';
 
 export type InstrumentSurface = 'vellum' | 'darkroom' | 'plate';
 export type InstrumentBadgeKind = 'self-test' | 'reconstruction' | 'scroll-optics' | 'none';
@@ -29,6 +30,7 @@ export function LabHonestyBadge({
   badge: InstrumentBadgeKind;
   dark?: boolean;
 }) {
+  const { t } = useI18n();
   if (badge === 'none') return null;
   if (badge === 'self-test') {
     return (
@@ -40,7 +42,7 @@ export function LabHonestyBadge({
         }`}
       >
         <span className="w-1.5 h-1.5 rounded-full bg-[#FC4109]" aria-hidden="true" />
-        ОПЫТ НА СЕБЕ
+        {t('ОПЫТ НА СЕБЕ')}
       </span>
     );
   }
@@ -59,7 +61,7 @@ export function LabHonestyBadge({
           }`}
           aria-hidden="true"
         />
-        ЛАБОРАТОРНАЯ РЕКОНСТРУКЦИЯ
+        {t('ЛАБОРАТОРНАЯ РЕКОНСТРУКЦИЯ')}
       </span>
     );
   }
@@ -71,7 +73,7 @@ export function LabHonestyBadge({
           : 'bg-[#004EDF]/8 text-[#004EDF] border-[#004EDF]/22'
       }`}
     >
-      ОПТИЧЕСКИЙ РАЗВОРОТ
+      {t('ОПТИЧЕСКИЙ РАЗВОРОТ')}
     </span>
   );
 }
@@ -87,6 +89,7 @@ export function NoesisInstrumentFrame({
   bodyClassName = '',
   children,
 }: NoesisInstrumentFrameProps) {
+  const { t } = useI18n();
   const isDark = surface === 'darkroom';
 
   const shellCls =
@@ -136,7 +139,7 @@ export function NoesisInstrumentFrame({
           <span
             className={`font-mono-tech text-[9.5px] sm:text-[10px] uppercase tracking-[0.11em] sm:tracking-[0.14em] sm:truncate ${codeColor}`}
           >
-            {code}
+            {t(code)}
           </span>
           <LabHonestyBadge badge={badge} dark={isDark} />
         </div>
@@ -146,7 +149,7 @@ export function NoesisInstrumentFrame({
               isDark ? 'text-[#FAF9F5]/62' : 'text-[#5E5D59]'
             }`}
           >
-            {telemetry}
+            {t(telemetry)}
           </span>
         )}
       </div>
@@ -157,11 +160,11 @@ export function NoesisInstrumentFrame({
       {/* Optional colophon / calibration strip */}
       {(footnote || footnoteRight) && (
         <div
-          className={`px-3.5 sm:px-6 py-2 sm:py-2.5 border-t ${railBorderCls} flex items-center justify-between gap-2 text-[10px] sm:text-[11px] ${
+          className={`px-4 sm:px-6 pt-2 pb-3 sm:py-2.5 border-t ${railBorderCls} flex items-center justify-between gap-2 text-[10px] sm:text-[11px] ${
             isDark ? 'text-[#FAF9F5]/56 bg-[#0C0F14]/50' : 'text-[#5E5D59] bg-[#FAF9F5]/45'
           }`}
         >
-          <span className="font-mono-tech tracking-[0.03em] truncate">
+          <span className="font-mono-tech tracking-[0.02em] leading-[1.42] pr-3 sm:pr-0 sm:truncate">
             {footnote ? ruTypo(footnote) : ''}
           </span>
           {footnoteRight && <div className="flex items-center gap-2 shrink-0">{footnoteRight}</div>}

@@ -8,6 +8,9 @@ import { useDossier } from '../../v9/components/DossierContext';
 import { assetUrl } from '../../v9/utils/assetUrl';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr, trf } from '../../i18n/translate';
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface Chapter1MaryRoomProps {
@@ -17,7 +20,7 @@ interface Chapter1MaryRoomProps {
   onNextChapter: () => void;
 }
 
-const MARY_BEATS = [
+const _RAW_MARY_BEATS = [
   {
     kicker: 'ГЛАВА 02 · ЧАСТЬ 1/4 · КОМНАТА МЭРИ (Ф. ДЖЕКСОН, 1982)',
     headlineMain: 'Она знает о\u00A0красном всё —',
@@ -53,12 +56,12 @@ function wavelengthToHex(nm: number) {
   const m = Math.round((rawM / maxC) * 100);
   const s = Math.round((rawS / maxC) * 100);
 
-  if (nm < 455) return { hex: '#4338CA', name: 'Индиго-фиолетовый', lCone: l, mCone: m, sCone: s };
-  if (nm < 495) return { hex: '#1D4ED8', name: 'Кобальтово-синий', lCone: l, mCone: m, sCone: s };
-  if (nm < 545) return { hex: '#0D7A5F', name: 'Изумрудно-зелёный', lCone: l, mCone: m, sCone: s };
-  if (nm < 585) return { hex: '#CA8A04', name: 'Янтарно-золотой', lCone: l, mCone: m, sCone: s };
-  if (nm < 625) return { hex: '#EA580C', name: 'Киноварь', lCone: l, mCone: m, sCone: s };
-  return { hex: '#C92A2A', name: 'Живой алый', lCone: l, mCone: m, sCone: s };
+  if (nm < 455) return { hex: '#4338CA', name: tr('Индиго-фиолетовый'), lCone: l, mCone: m, sCone: s };
+  if (nm < 495) return { hex: '#1D4ED8', name: tr('Кобальтово-синий'), lCone: l, mCone: m, sCone: s };
+  if (nm < 545) return { hex: '#0D7A5F', name: tr('Изумрудно-зелёный'), lCone: l, mCone: m, sCone: s };
+  if (nm < 585) return { hex: '#CA8A04', name: tr('Янтарно-золотой'), lCone: l, mCone: m, sCone: s };
+  if (nm < 625) return { hex: '#EA580C', name: tr('Киноварь'), lCone: l, mCone: m, sCone: s };
+  return { hex: '#C92A2A', name: tr('Живой алый'), lCone: l, mCone: m, sCone: s };
 }
 
 const DEFAULT_650 = wavelengthToHex(650);
@@ -69,6 +72,8 @@ export function Chapter1MaryRoom({
   onCanvasInHudChange,
   onNextChapter: _onNextChapter,
 }: Chapter1MaryRoomProps) {
+  const { lang } = useI18n();
+  const MARY_BEATS = localizeDeep(_RAW_MARY_BEATS);
   const { state, setMaryBet } = useExplorer();
   const { openDossier } = useDossier();
 
@@ -82,11 +87,30 @@ export function Chapter1MaryRoom({
   const spikePathRef = useRef<SVGPathElement | null>(null);
   const kineticDotRef = useRef<HTMLDivElement | null>(null);
   const qualiaValueRef = useRef<HTMLSpanElement | null>(null);
+  const lastEasedColorRef = useRef(0);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const hudDarkFlagRef = useRef(false);
 
   const [activeBeat, setActiveBeat] = useState(0);
   const [isColoredPhase, setIsColoredPhase] = useState(false);
+
+  const formatQualiaLabel = (easedColor: number) => {
+    if (easedColor >= 0.74) {
+      const pct = Math.max(1, Math.round(easedColor * 100));
+      return trf('{pct}% · квалиа (живой алый)', { pct });
+    }
+    if (easedColor > 0.02) {
+      const pct = Math.max(1, Math.round(easedColor * 100));
+      return trf('{pct}% · вспышка цвета', { pct });
+    }
+    return tr('0% · только числа');
+  };
+
+  useEffect(() => {
+    if (qualiaValueRef.current) {
+      qualiaValueRef.current.textContent = formatQualiaLabel(lastEasedColorRef.current);
+    }
+  }, [lang]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -186,16 +210,9 @@ export function Chapter1MaryRoom({
           const barFill = Math.max(0, Math.min(1, p / 0.92));
           progressBarRef.current.style.transform = `scaleX(${barFill.toFixed(4)})`;
         }
+        lastEasedColorRef.current = easedColor;
         if (qualiaValueRef.current) {
-          if (easedColor >= 0.74) {
-            const pct = Math.max(1, Math.round(easedColor * 100));
-            qualiaValueRef.current.textContent = `${pct}% · квалиа (живой алый)`;
-          } else if (easedColor > 0.02) {
-            const pct = Math.max(1, Math.round(easedColor * 100));
-            qualiaValueRef.current.textContent = `${pct}% · вспышка цвета`;
-          } else {
-            qualiaValueRef.current.textContent = '0% · только числа';
-          }
+          qualiaValueRef.current.textContent = formatQualiaLabel(easedColor);
         }
 
         const shouldBeColored = easedColor >= 0.74;
@@ -227,95 +244,88 @@ export function Chapter1MaryRoom({
       id="ch-1"
       ref={sectionRef}
       className="relative bg-[#FAF9F5] text-[#141413]"
-      aria-label="Глава 02 — Загадка цвета и Комната Мэри"
+      aria-label={tr("Глава 02 — Загадка цвета и Комната Мэри")}
     >
       {/* PRE-EXIT BET SPREAD */}
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20 py-14 md:py-20">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-          <span className="text-[#FC4109] font-semibold">АКТ II · ТЕАТР ВОСПРИЯТИЯ · ГЛАВА 02</span>
-          <span>КОМНАТА МЭРИ · стр. 22</span>
+          <span className="text-[#FC4109] font-semibold">{tr('АКТ II · ТЕАТР ВОСПРИЯТИЯ · ГЛАВА 02')}</span>
+          <span>{tr('КОМНАТА МЭРИ · стр. 22')}</span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7 space-y-6">
             <h2 className="text-[clamp(32px,4.4vw,56px)] leading-[1.06] tracking-[-0.03em]">
-              <span className="font-display font-bold block">Ставка перед дверью:</span>
+              <span className="font-display font-bold block">{tr('Ставка перед дверью:')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                узнает ли Мэри что{'\u2011'}то новое?
+                {tr('узнает ли Мэри что-то новое?')}
               </span>
             </h2>
 
             <p className="text-[16px] md:text-[17px] leading-[1.65] text-[#30302E]">
               {ruTypo(
-                'Представьте учёную, которая всю жизнь провела в безупречно чёрно-белой комнате. Она выучила всю физику света и анатомию глаза — знает даже точные цифры, отличающие белую бумагу ',
+                tr('Представьте учёную, которая всю жизнь провела в безупречно чёрно-белой комнате. Она выучила всю физику света и анатомию глаза — знает даже точные цифры, отличающие белую бумагу '),
               )}
-              <span className="font-serif-editorial italic text-[#141413]">«слоновая кость» (Bone)</span> от{' '}
-              <span className="font-serif-editorial italic text-[#141413]">«яичной скорлупы» (Eggshell)</span>.
-              Сегодня дверь впервые откроется, и перед ней окажется алая роза.
-            </p>
+              <span className="font-serif-editorial italic text-[#141413]">{tr('«слоновая кость» (Bone)')}</span> {tr('от')}{' '}
+              <span className="font-serif-editorial italic text-[#141413]">{tr('«яичной скорлупы» (Eggshell)')}</span>{tr('. Сегодня дверь впервые откроется, и перед ней окажется алая роза.')}</p>
 
             {/* Pre-Exit Bet Cards */}
             <div className="pt-2 space-y-3">
               <div className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#5E5D59]">
-                Шаг 1 · Сделайте ставку, прежде чем медленно прокрутить вниз и открыть дверь:
-              </div>
+                {tr('Шаг 1 · Сделайте ставку, прежде чем медленно прокрутить вниз и открыть дверь:')}</div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <button
                   type="button"
                   onClick={() => setMaryBet('learns_new')}
-                  className={`v6-pill text-left p-5 rounded-2xl border cursor-pointer transition-all ${
+                  className={`v6-pill flex flex-col justify-start text-left p-5 rounded-2xl border cursor-pointer transition-all ${
                     state.maryBet === 'learns_new'
                       ? 'bg-[#141413] text-[#FAF9F5] border-[#141413] shadow-[0_14px_34px_rgba(20,20,19,0.16)]'
                       : 'bg-[#F4F2EA] hover:bg-[#ECE9DF] text-[#141413] border-[#141413]/12'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 min-h-[18px] font-mono-tech text-[10.5px] uppercase tracking-[0.1em]">
+                  <div className="w-full flex items-center justify-between gap-2 min-h-[18px] font-mono-tech text-[10.5px] uppercase tracking-[0.1em]">
                     <span className={`whitespace-nowrap ${state.maryBet === 'learns_new' ? 'text-[#FC4109]' : 'text-[#5E5D59]'}`}>
-                      ЛАГЕРЬ A · ЧАЛМЕРС
-                    </span>
+                      {tr('ЛАГЕРЬ A · ЧАЛМЕРС')}</span>
                     <span className="whitespace-nowrap shrink-0">
-                      {state.maryBet === 'learns_new' ? '● ВЫБРАНО' : '○'}
+                      {state.maryBet === 'learns_new' ? tr('● ВЫБРАНО') : '○'}
                     </span>
                   </div>
                   <div className="font-display font-bold text-[17px] mt-2">
-                    Да, она узнает новое
-                  </div>
+                    {tr('Да, она узнает новое')}</div>
                   <p
                     className={`text-[13.5px] leading-[1.52] mt-1.5 ${
                       state.maryBet === 'learns_new' ? 'text-[#FAF9F5]/80' : 'text-[#4F4E4A]'
                     }`}
                   >
-                    Формулы не передают само ощущение красного. Внутренний опыт не сводится к сухим цифрам.
+                    {tr('Формулы не передают само ощущение красного. Внутренний опыт не сводится к сухим цифрам.')}
                   </p>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setMaryBet('knows_all')}
-                  className={`v6-pill text-left p-5 rounded-2xl border cursor-pointer transition-all ${
+                  className={`v6-pill flex flex-col justify-start text-left p-5 rounded-2xl border cursor-pointer transition-all ${
                     state.maryBet === 'knows_all'
                       ? 'bg-[#141413] text-[#FAF9F5] border-[#141413] shadow-[0_14px_34px_rgba(20,20,19,0.16)]'
                       : 'bg-[#F4F2EA] hover:bg-[#ECE9DF] text-[#141413] border-[#141413]/12'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 min-h-[18px] font-mono-tech text-[10.5px] uppercase tracking-[0.1em]">
+                  <div className="w-full flex items-center justify-between gap-2 min-h-[18px] font-mono-tech text-[10.5px] uppercase tracking-[0.1em]">
                     <span className={`whitespace-nowrap ${state.maryBet === 'knows_all' ? 'text-[#FC4109]' : 'text-[#5E5D59]'}`}>
-                      ЛАГЕРЬ B · ДЕННЕТ
-                    </span>
+                      {tr('ЛАГЕРЬ B · ДЕННЕТ')}</span>
                     <span className="whitespace-nowrap shrink-0">
-                      {state.maryBet === 'knows_all' ? '● ВЫБРАНО' : '○'}
+                      {state.maryBet === 'knows_all' ? tr('● ВЫБРАНО') : '○'}
                     </span>
                   </div>
                   <div className="font-display font-bold text-[17px] mt-2">
-                    Нет, она уже всё знала
-                  </div>
+                    {tr('Нет, она уже всё знала')}</div>
                   <p
                     className={`text-[13.5px] leading-[1.52] mt-1.5 ${
                       state.maryBet === 'knows_all' ? 'text-[#FAF9F5]/80' : 'text-[#4F4E4A]'
                     }`}
                   >
-                    Если она правда знала всю работу нейронов, цвет не сможет её удивить — никакой магии нет.
+                    {tr('Если она правда знала всю работу нейронов, цвет не сможет её удивить — никакой магии нет.')}
                   </p>
                 </button>
               </div>
@@ -330,27 +340,27 @@ export function Chapter1MaryRoom({
                 gesture: 'eyebrow',
                 quote:
                   state.maryBet === 'knows_all'
-                    ? 'Смело! Вы встали на сторону Деннета — но признайтесь честно: неужели учебник по оптике правда заменяет первый взгляд на алый закат? Здесь есть нефизический остаток.'
-                    : 'Никакое число формул о длине волны не заменит одного живого взгляда на алый цветок. Это доказывает существование нефизического внутреннего переживания.',
+                    ? tr('Смело! Вы встали на сторону Деннета — но признайтесь честно: неужели учебник по оптике правда заменяет первый взгляд на алый закат? Здесь есть нефизический остаток.')
+                    : tr('Никакое число формул о длине волны не заменит одного живого взгляда на алый цветок. Это доказывает существование нефизического внутреннего переживания.'),
               }}
-              struckWord={state.maryBet === 'knows_all' ? 'нефизический' : 'нефизического'}
+              struckWord={state.maryBet === 'knows_all' ? tr('нефизический') : tr('нефизического')}
               second={{
                 scholar: 'dennett',
                 gesture: 'slash',
                 quote:
                   state.maryBet === 'learns_new'
-                    ? 'Классическая ловушка воображения! Вы записали ставку в пользу магии — я запомню это и проверю вас в Акте IV, когда перед вами окажется ИИ.'
-                    : 'Браво! Почти все попадаются на этот трюк, потому что не умеют по-настоящему представить «знать ВСЮ физику мозга». Мэри бы даже не моргнула.',
+                    ? tr('Классическая ловушка воображения! Вы записали ставку в пользу магии — я запомню это и проверю вас в Акте IV, когда перед вами окажется ИИ.')
+                    : tr('Браво! Почти все попадаются на этот трюк, потому что не умеют по-настоящему представить «знать ВСЮ физику мозга». Мэри бы даже не моргнула.'),
               }}
             />
 
-            <div className="mt-4 flex items-center justify-between px-2 font-mono-tech text-[11px] text-[#5E5D59]">
+            <div className="mt-4 flex items-center justify-between gap-3 px-2 font-mono-tech text-[11px] text-[#5E5D59]">
               <span>
                 {state.maryBet
-                  ? '✓ Ставка записана в ваш Паспорт книги'
-                  : '↓ Шаг 2 · Медленно прокручивайте вниз, открывая дверь'}
+                  ? tr('✓ Ставка записана в ваш Паспорт книги')
+                  : tr('↓ Шаг 2 · Медленно прокручивайте вниз, открывая дверь')}
               </span>
-              <span className="text-[#FC4109] font-semibold">↓ Открыть дверь</span>
+              <span className="text-[#FC4109] font-semibold whitespace-nowrap shrink-0">{tr('↓ Открыть дверь')}</span>
             </div>
           </div>
         </div>
@@ -382,7 +392,7 @@ export function Chapter1MaryRoom({
           >
             <img
               src={maryStillLifeSrc}
-              alt="Хрустальная призма, алая роза и оптическая линза"
+              alt={tr("Хрустальная призма, алая роза и оптическая линза")}
               className="w-full h-full object-cover object-[66%_100%] md:object-bottom select-none"
               style={{ filter: 'saturate(1.16) contrast(1.03)' }}
             />
@@ -492,15 +502,13 @@ export function Chapter1MaryRoom({
               <div className="inline-flex flex-wrap items-center gap-3 sm:gap-4 md:gap-6 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#FAF9F5]/92 backdrop-blur-md border border-[#141413]/12 text-[#141413] shadow-[0_8px_28px_rgba(20,20,19,0.08)]">
                 <div>
                   <div className="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Длина волны
-                  </div>
-                  <div className="font-mono-tech text-[11.5px] sm:text-[13px] font-semibold">650 нм · 461 ТГц</div>
+                    {tr('Длина волны')}</div>
+                  <div className="font-mono-tech text-[11.5px] sm:text-[13px] font-semibold">{tr('650 нм · 461 ТГц')}</div>
                 </div>
                 <div className="h-5 sm:h-6 w-[1px] bg-[#141413]/12" />
                 <div>
                   <div className="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Колбочки
-                  </div>
+                    {tr('Колбочки')}</div>
                   <div className="font-mono-tech text-[11.5px] sm:text-[13px] font-semibold">
                     L: {DEFAULT_650.lCone}% · M: {DEFAULT_650.mCone}%
                   </div>
@@ -508,13 +516,13 @@ export function Chapter1MaryRoom({
                 <div className="h-6 w-[1px] bg-[#141413]/12 hidden sm:block" />
                 <div className="hidden sm:block min-w-[190px]">
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#5E5D59]">
-                    {isColoredPhase ? 'Переживание (Квалиа)' : 'Внутренний опыт'}
+                    {isColoredPhase ? tr('Переживание (Квалиа)') : tr('Внутренний опыт')}
                   </div>
                   <span
                     ref={qualiaValueRef}
                     className="font-mono-tech text-[13px] font-semibold text-[#FC4109]"
                   >
-                    0% · только числа
+                    {tr('0% · только числа')}
                   </span>
                 </div>
               </div>
@@ -533,8 +541,8 @@ export function Chapter1MaryRoom({
                   onClick={() => openDossier('qualia-metamerism')}
                   className="v6-pill h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#FAF9F5]/94 hover:bg-[#FAF9F5] text-[#141413] border border-[#141413]/15 shadow-[0_8px_24px_rgba(20,20,19,0.10)] backdrop-blur-md inline-flex items-center gap-1.5 sm:gap-2 text-[12px] sm:text-[13px] font-medium cursor-pointer"
                 >
-                  <span className="sm:hidden">Досье: цвет и свет</span>
-                  <span className="hidden sm:inline">Досье: почему цвета нет в свете</span>
+                  <span className="sm:hidden">{tr('Досье: цвет и свет')}</span>
+                  <span className="hidden sm:inline">{tr('Досье: почему цвета нет в свете')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#004EDF]" />
                 </button>
               </div>
@@ -549,15 +557,14 @@ export function Chapter1MaryRoom({
           <p className="font-serif-editorial italic text-[17px] leading-[1.6] text-[#353431] max-w-2xl">
             {ruTypo(
               state.maryBet === 'learns_new'
-                ? 'Вы поставили на Чалмерса: никакая физика длин волн не содержит в себе сам свет переживания. Ниже — оптическое доказательство: посмотрите на цвет, которого вообще нет в природе.'
+                ? tr('Вы поставили на Чалмерса: никакая физика длин волн не содержит в себе сам свет переживания. Ниже — оптическое доказательство: посмотрите на цвет, которого вообще нет в природе.')
                 : state.maryBet === 'knows_all'
-                  ? 'Вы поставили на Деннета: полный мозг-аналитик якобы вывел бы цвет из формул. Проверьте это на живой стеклянной призме ниже — там рождается цвет, не имеющий длины волны.'
-                  : 'Если в солнечном спектре нет красного, откуда он берётся? Проверьте на стеклянной призме ниже: там рождается цвет, которого вообще нет в физике.',
+                  ? tr('Вы поставили на Деннета: полный мозг-аналитик якобы вывел бы цвет из формул. Проверьте это на живой стеклянной призме ниже — там рождается цвет, не имеющий длины волны.')
+                  : tr('Если в солнечном спектре нет красного, откуда он берётся? Проверьте на стеклянной призме ниже: там рождается цвет, которого вообще нет в физике.'),
             )}
           </p>
           <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#FC4109] shrink-0">
-            ПРИЗМА WEBGL ↓
-          </span>
+            {tr('ПРИЗМА WEBGL ↓')}</span>
         </div>
       </div>
     </section>

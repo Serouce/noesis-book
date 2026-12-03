@@ -6,6 +6,9 @@ import { DossierTrigger } from '../components/NoesisDossierSheet';
 import { assetUrl } from '../utils/assetUrl';
 import { ruTypo } from '../utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr, trf } from '../../i18n/translate';
+
 function playGentleChime() {
   try {
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -41,7 +44,7 @@ interface VividnessLevel {
   imgOpacity: number;
 }
 
-const VIVIDNESS_LEVELS: VividnessLevel[] = [
+const _RAW_VIVIDNESS_LEVELS: VividnessLevel[] = [
   {
     score: 0,
     label: '0 · Полная темнота',
@@ -117,6 +120,9 @@ const VIVIDNESS_LEVELS: VividnessLevel[] = [
  * - Relative Pupillary Light Reflex (Δ зрачка: 0% -> −14%, Kay et al., eLife 2022) comparing bright vs dark imagined stimuli.
  */
 export function Act2AphantasiaLab() {
+  const { lang } = useI18n();
+  void lang;
+  const VIVIDNESS_LEVELS = localizeDeep(_RAW_VIVIDNESS_LEVELS);
   const { state, setAphantasiaScore } = useExplorer();
   const [countdown, setCountdown] = useState<number | null>(null);
   const [chimeEnabled, setChimeEnabled] = useState(false);
@@ -151,39 +157,37 @@ export function Act2AphantasiaLab() {
     <section
       id="ch-aphantasia"
       className="relative bg-[#FAF9F5] text-[#141413] py-18 md:py-24 border-b border-[#141413]/10"
-      aria-label="Глава 02 — Внутренний проектор и афантазия"
+      aria-label={tr("Глава 02 — Внутренний проектор и афантазия")}
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20">
         {/* Folio Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-          <span className="text-[#FC4109] font-semibold">АКТ II · ГЛАВА 02 · ВНУТРЕННИЙ ПРОЕКТОР</span>
-          <span>АФАНТАЗИЯ И ЗРАЧОК · стр. 32</span>
+          <span className="text-[#FC4109] font-semibold">{tr('АКТ II · ГЛАВА 02 · ВНУТРЕННИЙ ПРОЕКТОР')}</span>
+          <span>{tr('АФАНТАЗИЯ И ЗРАЧОК · стр. 32')}</span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left 5 cols: Editorial Hook + 5-sec Prompt + Dossier */}
           <div className="lg:col-span-5 space-y-5">
             <h2 className="text-[clamp(30px,4.2vw,50px)] leading-[1.06] tracking-[-0.03em]">
-              <span className="font-display font-bold block">Два человека рядом —</span>
+              <span className="font-display font-bold block">{tr('Два человека рядом —')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                и два совершенно разных экрана в голове.
-              </span>
+                {tr('и два совершенно разных экрана в голове.')}</span>
             </h2>
 
             <p className="text-[15.5px] leading-[1.68] text-[#2F2E2B]">
               {ruTypo(
-                'Мы привыкли думать, что все видят мир изнутри одинаково. Но пока вы читаете это предложение, примерно у одного человека из тридцати нет вообще никакого «внутреннего кино» — это состояние называется ',
+                tr('Мы привыкли думать, что все видят мир изнутри одинаково. Но пока вы читаете это предложение, примерно у одного человека из тридцати нет вообще никакого «внутреннего кино» — это состояние называется '),
               )}
-              <strong className="font-semibold text-[#141413]">афантазией</strong>.
+              <strong className="font-semibold text-[#141413]">{tr('афантазией')}</strong>.
             </p>
 
             <div className="p-4 rounded-xl bg-[#F3F1E9] border border-[#141413]/12 space-y-3">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.13em] text-[#FC4109] font-semibold">
-                ШАГ 1 · ПРОСТОЙ ОПЫТ ЗА 5 СЕКУНД
-              </div>
+                {tr('ШАГ 1 · ПРОСТОЙ ОПЫТ ЗА 5 СЕКУНД')}</div>
               <p className="font-serif-editorial italic text-[16.5px] leading-[1.52] text-[#141413]">
                 {ruTypo(
-                  'Закройте глаза на 5 секунд и представьте свежее красное яблоко на белой бумаге. Насколько чётко вы его видите?',
+                  tr('Закройте глаза на 5 секунд и представьте свежее красное яблоко на белой бумаге. Насколько чётко вы его видите?'),
                 )}
               </p>
 
@@ -196,10 +200,10 @@ export function Act2AphantasiaLab() {
                   <Timer className="w-3.5 h-3.5 text-[#FC4109]" />
                   <span>
                     {countdown !== null && countdown > 0
-                      ? `Закройте глаза… ${countdown} сек`
+                      ? trf('Закройте глаза… {sec} сек', { sec: countdown })
                       : countdown === 0
-                        ? '5 секунд вышли · выберите уровень →'
-                        : 'Таймер 5 секунд (по желанию)'}
+                        ? tr('5 секунд вышли · выберите уровень →')
+                        : tr('Таймер 5 секунд (по желанию)')}
                   </span>
                 </button>
 
@@ -211,24 +215,24 @@ export function Act2AphantasiaLab() {
                       ? 'bg-[#004EDF]/12 border-[#004EDF]/40 text-[#004EDF]'
                       : 'bg-[#FAF9F5] border-[#141413]/14 text-[#5E5D59] hover:text-[#141413]'
                   }`}
-                  title="Тихий звуковой сигнал в конце 5 секунд (чтобы не подглядывать)"
+                  title={tr("Тихий звуковой сигнал в конце 5 секунд (чтобы не подглядывать)")}
                 >
                   {chimeEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                  <span>{chimeEnabled ? 'Сигнал вкл' : 'Без звука'}</span>
+                  <span>{chimeEnabled ? tr('Сигнал вкл') : tr('Без звука')}</span>
                 </button>
               </div>
             </div>
 
             <p className="text-[14px] leading-[1.64] text-[#4B4A46]">
               {ruTypo(
-                'Долгое время скептики спорили: вдруг люди с афантазией просто иначе подбирают слова? В 2022 году (Kay et al., eLife) это проверили объективно по зрачку: когда человек с воображением представляет яркое солнце, его зрачок сам сужается — а при афантазии остаётся неподвижным.',
+                tr('Долгое время скептики спорили: вдруг люди с афантазией просто иначе подбирают слова? В 2022 году (Kay et al., eLife) это проверили объективно по зрачку: когда человек с воображением представляет яркое солнце, его зрачок сам сужается — а при афантазии остаётся неподвижным.'),
               )}
             </p>
 
             <DossierTrigger
               dossier="aphantasia-2025"
-              label="Зрачковый тест (eLife 2022) и споры о зрительной коре (Current Biology 2025)"
-              meta="Архивное досье II.2 · Уровень 2"
+              label={tr("Зрачковый тест (eLife 2022) и споры о зрительной коре (Current Biology 2025)")}
+              meta={tr("Архивное досье II.2 · Уровень 2")}
               className="w-full"
             />
           </div>
@@ -236,15 +240,15 @@ export function Act2AphantasiaLab() {
           {/* Right 7 cols: Studio Apple Plate + 0..5 Dial + Live Pupillary Reflex */}
           <div className="lg:col-span-7">
             <NoesisInstrumentFrame
-              code="ПРИБОР II.1 · ШКАЛА ЯРКОСТИ ВНУТРЕННЕГО ОБРАЗА (0–5)"
+              code={tr("ПРИБОР II.1 · ШКАЛА ЯРКОСТИ ВНУТРЕННЕГО ОБРАЗА (0–5)")}
               badge="self-test"
               telemetry={
                 isSaved
-                  ? `В ПАСПОРТЕ: ${state.aphantasiaScore} / 5`
-                  : 'ВЫБЕРИТЕ ВАШ УРОВЕНЬ 0–5'
+                  ? trf('В ПАСПОРТЕ: {score} / 5', { score: state.aphantasiaScore ?? 0 })
+                  : tr('ВЫБЕРИТЕ ВАШ УРОВЕНЬ 0–5')
               }
               surface="vellum"
-              footnote="Ваш балл сохраняется в Паспорт Bone · Kay et al. (eLife, 2022)"
+              footnote={tr("Ваш балл сохраняется в Паспорт Bone · Kay et al. (eLife, 2022)")}
             >
               <div className="space-y-5">
                 {/* 0..5 Tactile Selector Pills (Preview first -> explicit Save button!) */}
@@ -275,17 +279,17 @@ export function Act2AphantasiaLab() {
                     })}
                   </div>
                   <div className="flex items-center justify-between gap-2 font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] px-0.5">
-                    <span>0 · полная тьма</span>
+                    <span>{tr('0 · полная тьма')}</span>
                     <span className="text-center">
                       {!appleRevealed
-                        ? 'сначала закройте глаза или откройте шторку'
+                        ? tr('сначала закройте глаза или откройте шторку')
                         : !isSaved
-                          ? `предпросмотр ${previewScore}/5 · запишите ниже`
+                          ? trf('предпросмотр {p}/5 · запишите ниже', { p: previewScore })
                           : previewScore !== state.aphantasiaScore
-                            ? `в паспорте ${state.aphantasiaScore}/5 · просмотр ${previewScore}/5`
-                            : `в паспорте: ${state.aphantasiaScore}/5`}
+                            ? trf('в паспорте {s}/5 · просмотр {p}/5', { s: state.aphantasiaScore ?? 0, p: previewScore })
+                            : trf('в паспорте: {s}/5', { s: state.aphantasiaScore ?? 0 })}
                     </span>
-                    <span>5 · как фотография</span>
+                    <span>{tr('5 · как фотография')}</span>
                   </div>
                 </div>
 
@@ -301,7 +305,7 @@ export function Act2AphantasiaLab() {
                     >
                       <img
                         src={assetUrl('/v9/aphantasia-apple.jpg')}
-                        alt="Студийное изображение красного яблока для шкалы яркости воображения"
+                        alt={tr("Студийное изображение красного яблока для шкалы яркости воображения")}
                         className="w-full h-full object-cover select-none transition-all duration-300"
                         style={{
                           filter: activeLevel.imgFilter,
@@ -313,7 +317,7 @@ export function Act2AphantasiaLab() {
                       {!appleRevealed && (
                         <div className="absolute inset-0 bg-[#141413] text-[#FAF9F5] p-5 flex flex-col justify-between">
                           <div className="flex items-center justify-between font-mono-tech text-[9.5px] uppercase tracking-[0.13em] text-[#9EA4B0]">
-                            <span className="text-[#FC4109] font-semibold">ШТОРКА · БЕЗ ПОДСКАЗКИ</span>
+                            <span className="text-[#FC4109] font-semibold">{tr('ШТОРКА · БЕЗ ПОДСКАЗКИ')}</span>
                             <span>+</span>
                           </div>
 
@@ -330,11 +334,10 @@ export function Act2AphantasiaLab() {
                             ) : (
                               <>
                                 <div className="w-10 h-10 mx-auto rounded-full border border-[#FAF9F5]/22 flex items-center justify-center font-mono-tech text-[11px] text-[#FAF9F5]/65">
-                                  5с
-                                </div>
+                                  {tr('5с')}</div>
                                 <p className="font-serif-editorial italic text-[15px] text-[#FAF9F5]/85 leading-snug">
                                   {ruTypo(
-                                    'Фото скрыто, чтобы не сбить ваш внутренний экран. Закройте глаза на 5 секунд или откройте шкалу вручную.',
+                                    tr('Фото скрыто, чтобы не сбить ваш внутренний экран. Закройте глаза на 5 секунд или откройте шкалу вручную.'),
                                   )}
                                 </p>
                               </>
@@ -347,7 +350,7 @@ export function Act2AphantasiaLab() {
                               onClick={() => setAppleRevealed(true)}
                               className="v6-pill w-full py-2.5 px-3.5 rounded-full bg-[#FAF9F5] hover:bg-[#EAE7DC] text-[#141413] font-sans-ui text-[12.5px] font-medium cursor-pointer"
                             >
-                              Я уже представил · Открыть шкалу
+                              {tr('Я уже представил · Открыть шкалу')}
                             </button>
                           </div>
                         </div>
@@ -356,11 +359,9 @@ export function Act2AphantasiaLab() {
                       {appleRevealed && previewScore === 0 && (
                         <div className="absolute inset-0 flex flex-col items-center justify-center p-5 text-center">
                           <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#FC4109]">
-                            ЭКРАН ВЫКЛЮЧЕН
-                          </span>
+                            {tr('ЭКРАН ВЫКЛЮЧЕН')}</span>
                           <span className="font-serif-editorial italic text-[16px] text-[#FAF9F5]/80 mt-2">
-                            «Я знаю, что яблоко красное и круглое — но перед глазами просто темнота».
-                          </span>
+                            {tr('«Я знаю, что яблоко красное и круглое — но перед глазами просто темнота».')}</span>
                         </div>
                       )}
 
@@ -381,16 +382,16 @@ export function Act2AphantasiaLab() {
                   <div className="sm:col-span-6 space-y-4">
                     <div>
                       <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#004EDF] font-semibold">
-                        {appleRevealed ? 'ПРОФИЛЬ ВООБРАЖЕНИЯ' : 'ПОСЛЕ ПРЕДСТАВЛЕНИЯ'}
+                        {appleRevealed ? tr('ПРОФИЛЬ ВООБРАЖЕНИЯ') : tr('ПОСЛЕ ПРЕДСТАВЛЕНИЯ')}
                       </div>
                       <h3 className="font-display font-bold text-[18px] leading-snug text-[#141413] mt-1">
-                        {appleRevealed ? activeLevel.archetype : 'Сначала представьте яблоко'}
+                        {appleRevealed ? activeLevel.archetype : tr('Сначала представьте яблоко')}
                       </h3>
                       <p className="text-[13.5px] leading-[1.58] text-[#3B3A37] mt-1.5">
                         {ruTypo(
                           appleRevealed
                             ? activeLevel.explain
-                            : 'Запустите 5-секундный таймер или нажмите «Я уже представил · Открыть шкалу» на шторке, чтобы выбрать уровень от 0 до 5 без зрительной подсказки.',
+                            : tr('Запустите 5-секундный таймер или нажмите «Я уже представил · Открыть шкалу» на шторке, чтобы выбрать уровень от 0 до 5 без зрительной подсказки.'),
                         )}
                       </p>
                     </div>
@@ -417,24 +418,23 @@ export function Act2AphantasiaLab() {
                       <div className="min-w-0">
                         <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.11em] text-[#5E5D59] inline-flex items-center gap-1">
                           <Eye className="w-3 h-3 text-[#FC4109]" />
-                          <span>РЕФЛЕКС ЗРАЧКА · ЯРКОЕ VS ТЁМНОЕ</span>
+                          <span>{tr('РЕФЛЕКС ЗРАЧКА · ЯРКОЕ VS ТЁМНОЕ')}</span>
                         </div>
                         <div className="font-mono-tech text-[13.5px] font-bold text-[#141413] mt-0.5">
                           {appleRevealed ? (
                             <>
-                              Δ зрачка: {activeLevel.pupilDeltaPct === 0 ? '0%' : `${activeLevel.pupilDeltaPct}%`}{' '}
+                              {tr('Δ зрачка:')} {activeLevel.pupilDeltaPct === 0 ? '0%' : `${activeLevel.pupilDeltaPct}%`}{' '}
                               <span className="text-[11px] font-normal text-[#5E5D59]">
                                 {previewScore === 0
-                                  ? '(нет отклика · eLife 2022)'
+                                  ? tr('(нет отклика · eLife 2022)')
                                   : previewScore >= 4
-                                    ? '(сильное сужение · eLife 2022)'
-                                    : '(умеренное сужение · eLife 2022)'}
+                                    ? tr('(сильное сужение · eLife 2022)')
+                                    : tr('(умеренное сужение · eLife 2022)')}
                               </span>
                             </>
                           ) : (
                             <span className="text-[11.5px] font-normal text-[#5E5D59]">
-                              Шкала откроется после 5-секундной пробы
-                            </span>
+                              {tr('Шкала откроется после 5-секундной пробы')}</span>
                           )}
                         </div>
                       </div>
@@ -447,14 +447,14 @@ export function Act2AphantasiaLab() {
                         className="v6-pill w-full py-2.5 px-4 rounded-full bg-[#FC4109] hover:bg-[#E43806] text-[#FAF9F5] font-sans-ui text-[13px] font-medium cursor-pointer"
                       >
                         {isSaved
-                          ? `Обновить в Паспорте на «${previewScore} / 5»`
-                          : `Записать «${previewScore} / 5» в Паспорт книги`}
+                          ? trf('Обновить в Паспорте на «{p} / 5»', { p: previewScore })
+                          : trf('Записать «{p} / 5» в Паспорт книги', { p: previewScore })}
                       </button>
                     )}
 
                     {appleRevealed && isSaved && previewScore === state.aphantasiaScore && (
                       <div className="w-full py-2.5 px-4 rounded-full bg-[#0D7A5F]/10 border border-[#0D7A5F]/25 text-[#0D7A5F] font-mono-tech text-[11px] uppercase tracking-[0.09em] text-center font-semibold">
-                        ✓ Записано в Паспорт книги: {state.aphantasiaScore} / 5
+                        {tr('✓ Записано в Паспорт книги:')} {state.aphantasiaScore} / 5
                       </div>
                     )}
                   </div>
@@ -468,12 +468,11 @@ export function Act2AphantasiaLab() {
         <div className="mt-12 pt-6 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-4">
           <p className="font-serif-editorial italic text-[16px] text-[#3B3A37] max-w-[680px]">
             {ruTypo(
-              'Внутренний экран у разных людей настроен по-разному. Но даже если ваш проектор работает на 5 из 5 — показывает ли он реальность в прямом эфире?',
+              tr('Внутренний экран у разных людей настроен по-разному. Но даже если ваш проектор работает на 5 из 5 — показывает ли он реальность в прямом эфире?'),
             )}
           </p>
           <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#FC4109]">
-            ДАЛЕЕ · ГЛАВА 03 ↓
-          </span>
+            {tr('ДАЛЕЕ · ГЛАВА 03 ↓')}</span>
         </div>
       </div>
     </section>

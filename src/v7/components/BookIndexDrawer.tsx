@@ -3,6 +3,8 @@ import { X, Check, RotateCcw, BookMarked } from 'lucide-react';
 import { ACTS_META } from '../../v9/data/actsMeta';
 import type { ActId } from '../../v9/utils/hashRouter';
 import { useExplorer } from '../context/ExplorerContext';
+import { useI18n } from '../../i18n/I18nContext';
+import { LANGUAGES } from '../../i18n/translate';
 
 interface BookIndexDrawerProps {
   open: boolean;
@@ -20,6 +22,7 @@ export function BookIndexDrawer({
   onNavigate,
 }: BookIndexDrawerProps) {
   const { completedChapters, completedCount, totalExperiments, state, resetAllState } = useExplorer();
+  const { lang, setLang, t, tf } = useI18n();
   const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
@@ -49,13 +52,13 @@ export function BookIndexDrawer({
       className="fixed inset-0 z-[80] flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label="Оглавление атласа NOESIS"
+      aria-label={t('Оглавление атласа NOESIS')}
     >
       <button
         type="button"
         onClick={onClose}
         className="absolute inset-0 bg-[#141413]/40 backdrop-blur-[2px] cursor-default"
-        aria-label="Закрыть оглавление"
+        aria-label={t('Закрыть оглавление')}
       />
 
       <aside
@@ -67,17 +70,22 @@ export function BookIndexDrawer({
           <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#141413]/12">
             <div>
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.13em] text-[#FC4109]">
-                NOESIS · ИЗДАНИЕ 2026
+                {t('NOESIS · ИЗДАНИЕ 2026')}
               </div>
               <h2 className="font-serif-editorial text-2xl md:text-[28px] mt-1.5 leading-tight">
-                Четыре акта книги
+                {t('Четыре акта книги')}
               </h2>
               <div className="mt-2 flex flex-wrap items-center gap-3 font-mono-tech text-[10.5px] text-[#5E5D59]">
-                <span>ОПЫТОВ ПРОЙДЕНО: {completedCount} / {totalExperiments}</span>
+                <span>
+                  {tf('ОПЫТОВ ПРОЙДЕНО: {done} / {total}', {
+                    done: completedCount,
+                    total: totalExperiments,
+                  })}
+                </span>
                 <span className="text-[#141413]/25">·</span>
                 <span className="inline-flex items-center gap-1 text-[#004EDF]">
                   <BookMarked className="w-3 h-3" />
-                  ДОСЬЕ: {state.dossiersRead.length}
+                  {tf('ДОСЬЕ: {n}', { n: state.dossiersRead.length })}
                 </span>
               </div>
             </div>
@@ -85,13 +93,39 @@ export function BookIndexDrawer({
               type="button"
               onClick={onClose}
               className="v6-pill w-9 h-9 rounded-full bg-[#ECEAE2] hover:bg-[#E2DFD5] flex items-center justify-center shrink-0 cursor-pointer"
-              aria-label="Закрыть"
+              aria-label={t('Закрыть')}
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* 5 Acts Accordion-Free Atlas Map */}
+          {/* Language Switcher Row inside Drawer */}
+          <div className="mt-4 pb-4 border-b border-[#141413]/10 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#5E5D59]">
+              {t('Язык издания')}
+            </span>
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#EFECE2] border border-[#141413]/10">
+              {LANGUAGES.map((item) => {
+                const active = item.code === lang;
+                return (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setLang(item.code)}
+                    className={`px-2.5 py-1 rounded-full font-mono-tech text-[10.5px] cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-[#141413] text-[#FAF9F5] font-semibold'
+                        : 'text-[#5E5D59] hover:text-[#141413]'
+                    }`}
+                  >
+                    {item.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4 Acts Accordion-Free Atlas Map */}
           <div className="mt-5 space-y-6">
             {ACTS_META.map((act) => {
               const isActCurrent = act.id === activeAct;
@@ -106,11 +140,15 @@ export function BookIndexDrawer({
                     className="w-full text-left flex items-baseline justify-between gap-2 mb-2 group cursor-pointer"
                   >
                     <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#FC4109] font-semibold group-hover:underline">
-                      {act.code}
+                      {t(act.code)}
                     </span>
-                    <span className="font-mono-tech text-[10px] text-[#5E5D59]">
-                      {isActCurrent ? '● СЕЙЧАС ЗДЕСЬ · ' : ''}
-                      {act.durationLabel}
+                    <span className="font-mono-tech text-[10px] text-[#5E5D59] shrink-0">
+                      {isActCurrent ? (
+                        <>
+                          {t('● СЕЙЧАС ЗДЕСЬ')} ·{' '}
+                        </>
+                      ) : null}
+                      {t(act.durationLabel)}
                     </span>
                   </button>
 
@@ -135,24 +173,24 @@ export function BookIndexDrawer({
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.11em]">
                               <span className={isActive ? 'text-[#FC4109]' : 'text-[#5E5D59]'}>
-                                {ch.code}
+                                {t(ch.code)}
                               </span>
                               <span className={isActive ? 'text-[#FAF9F5]/45' : 'text-[#141413]/25'}>
                                 ·
                               </span>
                               <span className={isActive ? 'text-[#FAF9F5]/70' : 'text-[#5E5D59]'}>
-                                {ch.folio}
+                                {t(ch.folio)}
                               </span>
                             </div>
                             <div className="font-display font-semibold text-[14.5px] mt-0.5 leading-snug">
-                              {ch.title}
+                              {t(ch.title)}
                             </div>
                             <div
                               className={`text-[12px] mt-0.5 ${
                                 isActive ? 'text-[#FAF9F5]/72' : 'text-[#5E5D59]'
                               }`}
                             >
-                              {ch.mechanic}
+                              {t(ch.mechanic)}
                             </div>
                           </div>
 
@@ -165,7 +203,7 @@ export function BookIndexDrawer({
                                     ? 'border-[#FAF9F5]/35'
                                     : 'border-[#141413]/20'
                               }`}
-                              title={done ? 'Опыт пройден' : 'Впереди'}
+                              title={done ? t('Опыт пройден') : t('Впереди')}
                             >
                               {done && <Check className="w-2.5 h-2.5" />}
                             </span>
@@ -183,7 +221,7 @@ export function BookIndexDrawer({
         {/* Colophon Footnote + Safe Two-Step Protocol Reset */}
         <div className="mt-8 pt-4 border-t border-[#141413]/12 flex flex-wrap items-center justify-between gap-3">
           <div className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5E5D59]">
-            ПРОГРЕСС СОХРАНЯЕТСЯ В БРАУЗЕРЕ
+            {t('ПРОГРЕСС СОХРАНЯЕТСЯ В БРАУЗЕРЕ')}
           </div>
 
           {!confirmReset ? (
@@ -193,7 +231,7 @@ export function BookIndexDrawer({
               className="v6-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3F1E9] hover:bg-[#E7E3D7] border border-[#141413]/14 font-mono-tech text-[10px] uppercase tracking-[0.09em] text-[#5E5D59] cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>Сбросить протокол</span>
+              <span>{t('Сбросить протокол')}</span>
             </button>
           ) : (
             <div className="flex items-center gap-2">
@@ -205,14 +243,14 @@ export function BookIndexDrawer({
                 }}
                 className="v6-pill px-3 py-1.5 rounded-full bg-[#C92A2A] text-[#FAF9F5] font-mono-tech text-[10px] uppercase tracking-[0.09em] cursor-pointer"
               >
-                Да, очистить
+                {t('Да, очистить')}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
                 className="v6-pill px-2.5 py-1.5 rounded-full bg-[#ECEAE2] text-[#141413] font-mono-tech text-[10px] uppercase cursor-pointer"
               >
-                Отмена
+                {t('Отмена')}
               </button>
             </div>
           )}

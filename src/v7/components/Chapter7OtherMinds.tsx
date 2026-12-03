@@ -9,13 +9,16 @@ import { TransformerVsBrainRunway } from '../../v10/chapters/TransformerVsBrainR
 import { Chapter8AiDeepDive } from '../../v10/chapters/Chapter8AiDeepDive';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr } from '../../i18n/translate';
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface Chapter7OtherMindsProps {
   onNextChapter: () => void;
 }
 
-const SPECIES = [
+const _RAW_SPECIES = [
   {
     id: 'sponge',
     name: 'Морская губка',
@@ -87,6 +90,9 @@ const SPECIES = [
  * 5. Deep 2024-2026 AI Consciousness Research (Anthropic, Google DeepMind, Skeptic Camp) + 4-Architecture Comparator
  */
 export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
+  const { lang } = useI18n();
+  void lang;
+  const SPECIES = localizeDeep(_RAW_SPECIES);
   const { state, setRibbonBoundaryIndex, setRibbonChecked } = useExplorer();
 
   const [focusedSpeciesId, setFocusedSpeciesId] = useState<string>('octopus');
@@ -156,29 +162,27 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
     <section
       id="ch-7"
       className="relative bg-[#FAF9F5] text-[#141413] pt-14 pb-20 md:pt-18 md:pb-24 border-b border-[#141413]/10"
-      aria-label="Глава 07–08 — Граница иных разумов и призрак в кремнии"
+      aria-label={tr("Глава 07–08 — Граница иных разумов и призрак в кремнии")}
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20">
         {/* Folio Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-          <span className="text-[#FC4109] font-semibold">АКТ IV · ГРАНИЦЫ РАЗУМА · ГЛАВА 07 → 08</span>
-          <span>ИНЫЕ РАЗУМЫ · КРЕМНИЙ · стр. 124</span>
+          <span className="text-[#FC4109] font-semibold">{tr('АКТ IV · ГРАНИЦЫ РАЗУМА · ГЛАВА 07 → 08')}</span>
+          <span>{tr('ИНЫЕ РАЗУМЫ · КРЕМНИЙ · стр. 124')}</span>
         </div>
 
         {/* PART 7.1: CRIMSON SILK-RIBBON BOOKMARK */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(32px,4.5vw,58px)] leading-[1.06] tracking-[-0.03em]">
-              <span className="font-display font-bold block">Где вы проведёте</span>
+              <span className="font-display font-bold block">{tr('Где вы проведёте')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                красную черту чувствующего мира?
-              </span>
+                {tr('красную черту чувствующего мира?')}</span>
             </h2>
           </div>
           <div className="lg:col-span-5 text-[15.5px] leading-[1.62] text-[#353431]">
             <p>
-              Сознание <strong className="font-semibold text-[#141413]">не зависит напрямую от числа нейронов</strong> (у африканского слона их 257 млрд — втрое больше, чем у нас). Изучите виды ниже и проведите ползунком красную черту: до черты — «биороботы», после черты — чувствующие существа.
-            </p>
+              {tr('Сознание')} <strong className="font-semibold text-[#141413]">{tr('не зависит напрямую от числа нейронов')}</strong> {tr('(у африканского слона их 257 млрд — втрое больше, чем у нас). Изучите виды ниже и проведите ползунком красную черту: до черты — «биороботы», после черты — чувствующие существа.')}</p>
           </div>
         </div>
 
@@ -191,11 +195,11 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
                 <span>
                   {state.ribbonBoundaryIndex === 0 ? (
                     <>
-                      ВАША ЗАКЛАДКА: <strong className="text-[#FC4109]">ЧУВСТВУЮТ ВСЕ 6 ВИДОВ</strong>
+                      {tr('ВАША ЗАКЛАДКА:')} <strong className="text-[#FC4109]">{tr('ЧУВСТВУЮТ ВСЕ 6 ВИДОВ')}</strong>
                     </>
                   ) : (
                     <>
-                      ВАША ЗАКЛАДКА: ПОСЛЕ{' '}
+                      {tr('ВАША ЗАКЛАДКА: ПОСЛЕ')}{' '}
                       <strong className="text-[#FC4109]">
                         {SPECIES[state.ribbonBoundaryIndex - 1]?.genitive.toUpperCase()}
                       </strong>
@@ -208,11 +212,11 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
                 <div className="inline-flex items-center gap-3 font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5E5D59]">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#0D7A5F]" />
-                    <span>признано NY 2024</span>
+                    <span>{tr('признано NY 2024')}</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#94A3B8]" />
-                    <span>вне декларации</span>
+                    <span>{tr('вне декларации')}</span>
                   </span>
                 </div>
               )}
@@ -236,16 +240,15 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
                 )}
                 <span>
                   {state.ribbonChecked
-                    ? 'Сверено с NY 2024'
-                    : 'Сверить с декларацией NY 2024'}
+                    ? tr('Сверено с NY 2024')
+                    : tr('Сверить с декларацией NY 2024')}
                 </span>
               </button>
             </div>
           </div>
 
           <p className="font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#6B6963]">
-            Кликните на любой вид, чтобы прочитать факты · двигайте ползунок (или нажмите кнопку в справке), чтобы поставить красную черту
-          </p>
+            {tr('Кликните на любой вид, чтобы прочитать факты · двигайте ползунок (или нажмите кнопку в справке), чтобы поставить красную черту')}</p>
 
           {/* 6 Swiss Taxonomic Cards (Bug #10 Fix: clicking inspects ONLY, never accidentally jumps bookmark!) */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2 pb-6">
@@ -266,8 +269,7 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
                       } absolute -top-4 -bottom-2 z-20 pointer-events-none`}
                     >
                       <span className="shrink-0 px-1.5 py-0.5 rounded bg-[#FC4109] text-[#FAF9F5] font-mono-tech text-[8.5px] uppercase tracking-wider whitespace-nowrap shadow-sm">
-                        ВЫ
-                      </span>
+                        {tr('ВЫ')}</span>
                       <span className="w-[2.5px] flex-1 bg-[#FC4109]" />
                     </div>
                   )}
@@ -300,20 +302,19 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
                     <div>
                       <div className="flex items-center justify-between gap-1 font-mono-tech text-[9.5px] uppercase tracking-[0.1em]">
                         <span className={userConsidersConscious ? 'text-[#FC4109] font-semibold' : 'text-[#7A7872]'}>
-                          {userConsidersConscious ? 'ЧУВСТВУЕТ' : 'БИОРОБОТ'}
+                          {userConsidersConscious ? tr('ЧУВСТВУЕТ') : tr('БИОРОБОТ')}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           {isUserCutHere && (
                             <span className="lg:hidden px-1.5 py-0.5 rounded bg-[#FC4109] text-[#FAF9F5] text-[8px] font-bold">
-                              ВЫ
-                            </span>
+                              {tr('ВЫ')}</span>
                           )}
                           {state.ribbonChecked && (
                             <span
                               className={`w-2 h-2 rounded-full ${
                                 sp.inNyDeclaration ? 'bg-[#0D7A5F]' : 'bg-[#94A3B8]'
                               }`}
-                              title={sp.inNyDeclaration ? 'В Нью-Йоркской декларации 2024' : 'Вне декларации (0 нейронов)'}
+                              title={sp.inNyDeclaration ? tr('В Нью-Йоркской декларации 2024') : tr('Вне декларации (0 нейронов)')}
                             />
                           )}
                         </span>
@@ -344,11 +345,11 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
               value={state.ribbonBoundaryIndex}
               onChange={(e) => setRibbonBoundaryIndex(Number(e.target.value))}
               className="w-full accent-[#FC4109] cursor-pointer"
-              aria-label="Положение красной закладки-ляссе между видами"
+              aria-label={tr("Положение красной закладки-ляссе между видами")}
             />
             <div className="flex justify-between font-mono-tech text-[10px] text-[#5E5D59]">
-              <span>← Ближе к простейшим (больше чувствующих)</span>
-              <span>Сместить границу к человеку →</span>
+              <span>{tr('← Ближе к простейшим (больше чувствующих)')}</span>
+              <span>{tr('Сместить границу к человеку →')}</span>
             </div>
           </div>
 
@@ -356,7 +357,7 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
           <div className="rounded-xl bg-[#FAF9F5] border border-[#141413]/12 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1 flex-1 min-w-0">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#004EDF] font-semibold">
-                ПОЛЕВАЯ СПРАВКА · {focusedSpecies.name.toUpperCase()} ({focusedSpecies.neurons})
+                {tr('ПОЛЕВАЯ СПРАВКА ·')} {focusedSpecies.name.toUpperCase()} ({focusedSpecies.neurons})
               </div>
               <p className="text-[13.5px] leading-[1.58] text-[#2F2E2B]">
                 {ruTypo(focusedSpecies.fieldNote)}
@@ -367,7 +368,7 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
               onClick={() => setRibbonBoundaryIndex(focusedSpeciesIdx)}
               className="v6-pill px-3.5 py-2 rounded-full bg-[#F3F1E9] hover:bg-[#FC4109] hover:text-[#FAF9F5] border border-[#141413]/14 font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#141413] cursor-pointer shrink-0"
             >
-              Поставить черту здесь
+              {tr('Поставить черту здесь')}
             </button>
           </div>
 
@@ -381,27 +382,24 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10.5px] uppercase tracking-[0.12em]">
                   <span className="text-[#0D7A5F] font-semibold">
-                    НЬЮ-ЙОРКСКАЯ ДЕКЛАРАЦИЯ О СОЗНАНИИ ЖИВОТНЫХ · АПРЕЛЬ 2024 (40+ УЧЁНЫХ)
-                  </span>
+                    {tr('НЬЮ-ЙОРКСКАЯ ДЕКЛАРАЦИЯ О СОЗНАНИИ ЖИВОТНЫХ · АПРЕЛЬ 2024 (40+ УЧЁНЫХ)')}</span>
                   {!showSpongeStamp && (
                     <button
                       type="button"
                       onClick={() => setShowSpongeStamp(true)}
                       className="text-[#FC4109] hover:underline cursor-pointer"
                     >
-                      Показать шутку редакции →
+                      {tr('Показать шутку редакции →')}
                     </button>
                   )}
                 </div>
                 <p className="mt-2.5 font-serif-editorial text-[15.5px] leading-[1.62] text-[#1E1D1B]">
                   {ruTypo(
-                    'В апреле 2024 года более сорока ведущих нейробиологов и философов подписали исторический документ: у всех млекопитающих и птиц есть прочные научные основания предполагать сознание — а у ',
+                    tr('В апреле 2024 года более сорока ведущих нейробиологов и философов подписали исторический документ: у всех млекопитающих и птиц есть прочные научные основания предполагать сознание — а у '),
                   )}
                   <strong className="font-semibold text-[#0D7A5F]">
-                    рептилий, амфибий, рыб, осьминогов, десятиногих крабов и насекомых (пчёл) — реалистичная вероятность субъективного опыта
-                  </strong>
-                  . За бортом из этой шестёрки осталась только морская губка.
-                </p>
+                    {tr('рептилий, амфибий, рыб, осьминогов, десятиногих крабов и насекомых (пчёл) — реалистичная вероятность субъективного опыта')}</strong>
+                  {tr('. За бортом из этой шестёрки осталась только морская губка.')}</p>
               </div>
 
               {showSpongeStamp && (
@@ -409,13 +407,13 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
                   <button
                     type="button"
                     onClick={() => setShowSpongeStamp(false)}
-                    aria-label="Скрыть выноску"
+                    aria-label={tr("Скрыть выноску")}
                     className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-[#FAF9F5]/10 hover:bg-[#FAF9F5]/20 flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
 
-                  <svg viewBox="0 0 76 92" className="w-16 h-20 shrink-0" aria-label="Гравюра прямоугольной морской губки с красным галстуком">
+                  <svg viewBox="0 0 76 92" className="w-16 h-20 shrink-0" aria-label={tr("Гравюра прямоугольной морской губки с красным галстуком")}>
                     <path
                       d="M 14 14 Q 24 10 38 13 Q 52 10 62 15 Q 66 30 63 46 Q 66 60 61 68 L 15 68 Q 10 56 13 42 Q 10 26 14 14 Z"
                       fill="#FAF9F5"
@@ -435,14 +433,11 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
 
                   <div className="min-w-0 pr-4 space-y-1">
                     <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.14em] text-[#FC4109] font-semibold">
-                      PORIFERA · 0 НЕЙРОНОВ
-                    </div>
+                      {tr('PORIFERA · 0 НЕЙРОНОВ')}</div>
                     <div className="font-display font-bold text-[14px] leading-snug">
-                      Тест на сознание не пройден
-                    </div>
+                      {tr('Тест на сознание не пройден')}</div>
                     <p className="font-serif-editorial italic text-[12.5px] leading-[1.48] text-[#C8CDD6]">
-                      Вопреки одному подводному мультсериалу, нервная система в той компании есть только у осьминога и краба.
-                    </p>
+                      {tr('Вопреки одному подводному мультсериалу, нервная система в той компании есть только у осьминога и краба.')}</p>
                   </div>
                 </aside>
               )}
@@ -463,7 +458,7 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
         ref={halRunwayRef}
         data-hud-theme="dark"
         className="mt-0 relative h-[155vh] bg-[#0B0D11] text-[#FAF9F5] border-b border-[#FAF9F5]/10"
-        aria-label="Скролл-метаморфоза: точка NOESIS превращается в объектив HAL 9000"
+        aria-label={tr("Скролл-метаморфоза: точка NOESIS превращается в объектив HAL 9000")}
       >
         <div className="sticky top-0 h-[100svh] w-full flex flex-col items-center justify-center px-5 overflow-hidden">
           {/* Subtle Kubrick red ambient optical bloom when HAL awakens */}
@@ -479,8 +474,7 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
           />
 
           <div className="relative z-10 font-mono-tech text-[10.5px] uppercase tracking-[0.18em] text-[#FC4109] mb-6">
-            СИГНАЛ ИЗ КРЕМНИЯ · 2001 → 2026
-          </div>
+            {tr('СИГНАЛ ИЗ КРЕМНИЯ · 2001 → 2026')}</div>
 
           <div
             ref={halMonolithRef}
@@ -531,18 +525,18 @@ export function Chapter7OtherMinds({ onNextChapter }: Chapter7OtherMindsProps) {
           >
             {halAwake ? (
               <>
-                «Я боюсь, Дейв.
+                {tr('«Я боюсь, Дейв.')}
                 <br />
-                Мой разум уходит… я чувствую это.»
+                {tr('Мой разум уходит… я чувствую это.»')}
               </>
             ) : (
-              'А если субъект родится вообще без биологии и нейронов — из кремния и кода?'
+              tr('А если субъект родится вообще без биологии и нейронов — из кремния и кода?')
             )}
           </p>
           <div className="relative z-10 mt-3 font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#7E8696]">
             {halAwake
-              ? '↓ ФРОНТИР 2024–2026: ANTHROPIC, GOOGLE DEEPMIND И ОБРАТНЫЙ ЛАГЕРЬ'
-              : '↓ ЛИСТАЙТЕ ВНИЗ'}
+              ? tr('↓ ФРОНТИР 2024–2026: ANTHROPIC, GOOGLE DEEPMIND И ОБРАТНЫЙ ЛАГЕРЬ')
+              : tr('↓ ЛИСТАЙТЕ ВНИЗ')}
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { useI18n } from '../../i18n/I18nContext';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -26,6 +27,12 @@ export function BookInterlude({
   footnote,
   fromDark = false,
 }: BookInterludeProps) {
+  const { lang, t } = useI18n();
+  const locPartCode = t(partCode);
+  const locTitle = t(title);
+  const locStatement = t(statement);
+  const locFootnote = t(footnote);
+
   const sectionRef = useRef<HTMLElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const statementRef = useRef<HTMLParagraphElement | null>(null);
@@ -43,7 +50,8 @@ export function BookInterlude({
 
     let splitTitle: SplitText | null = null;
     const ctx = gsap.context(() => {
-      splitTitle = SplitText.create(h2, { type: 'words', mask: 'words' });
+      const splitType = lang === 'zh' ? 'chars' : 'words';
+      splitTitle = SplitText.create(h2, { type: splitType, mask: splitType });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -72,13 +80,14 @@ export function BookInterlude({
         );
       }
 
+      const targets = lang === 'zh' ? splitTitle.chars : splitTitle.words;
       tl.from(
-        splitTitle.words,
+        targets,
         {
           yPercent: 108,
           opacity: 0,
           duration: 0.72,
-          stagger: 0.045,
+          stagger: lang === 'zh' ? 0.032 : 0.045,
           ease: 'power3.out',
         },
         0.05,
@@ -98,7 +107,7 @@ export function BookInterlude({
       ctx.revert();
       splitTitle?.revert();
     };
-  }, [title, statement]);
+  }, [locTitle, locStatement, lang]);
 
   return (
     <section
@@ -111,7 +120,7 @@ export function BookInterlude({
           ? 'linear-gradient(180deg, #111419 0%, #2C3038 14%, #E8E5DC 44%, #FAF9F5 74%)'
           : '#FAF9F5',
       }}
-      aria-label={`${partCode} — ${title}`}
+      aria-label={`${locPartCode} — ${locTitle}`}
     >
       {/* Subtle Swiss Leica Optical Aperture Reticle behind half-title */}
       <svg
@@ -142,26 +151,26 @@ export function BookInterlude({
         <div className={fromDark ? 'pt-20 md:pt-28' : ''}>
           <div className="flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#FC4109]">
             <span ref={ruleRef} className="w-8 h-[1px] bg-[#FC4109] inline-block" />
-            <span>{partCode}</span>
+            <span>{locPartCode}</span>
           </div>
 
           <h2
             ref={titleRef}
             className="mt-5 font-display font-bold text-[clamp(34px,5.2vw,68px)] leading-[1.04] tracking-[-0.032em] text-[#141413]"
           >
-            {title}
+            {locTitle}
           </h2>
 
           <p
             ref={statementRef}
             className="mt-8 max-w-2xl font-serif-editorial italic text-[clamp(20px,2.3vw,30px)] leading-[1.45] text-[#2F2E2B]"
           >
-            {statement}
+            {locStatement}
           </p>
 
-          <div className="mt-12 pt-5 border-t border-[#141413]/12 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#5E5D59]">
-            <span>{footnote}</span>
-            <span>↓ Листайте дальше</span>
+          <div className="mt-12 pt-5 border-t border-[#141413]/12 flex items-center justify-between gap-4 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#5E5D59]">
+            <span>{locFootnote}</span>
+            <span className="shrink-0">{t('↓ Листайте дальше')}</span>
           </div>
         </div>
       </div>

@@ -5,6 +5,9 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RotateCcw } from 'lucide-react';
 import { loadHiResBrainGeometries } from './brainHiresLoader';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { tr } from '../../i18n/translate';
+
 export type BrainStageMode = 'split' | 'atlas' | 'tms' | 'silicon';
 
 export interface NoesisBrainStage3DProps {
@@ -325,6 +328,8 @@ export function NoesisBrainStage3D({
   className = 'w-full h-[460px] md:h-[540px]',
   caption,
 }: NoesisBrainStage3DProps) {
+  const { lang } = useI18n();
+  void lang;
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [inNear, setInNear] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -931,7 +936,7 @@ export function NoesisBrainStage3D({
       ref={hostRef}
       className={`relative select-none overflow-hidden ${className}`}
       role="img"
-      aria-label="Высокодетализированная 3D МРТ-модель мозга человека (ICBM152 + SUIT + CIT168)"
+      aria-label={tr("Высокодетализированная 3D МРТ-модель мозга человека (ICBM152 + SUIT + CIT168)")}
     >
       {status === 'loading' && (
         <div
@@ -939,7 +944,7 @@ export function NoesisBrainStage3D({
             dark ? 'text-[#9AA3B2]' : 'text-[#5E5D59]'
           }`}
         >
-          Загрузка 3D МРТ-атласа высокого разрешения…
+          {tr('Загрузка 3D МРТ-атласа высокого разрешения…')}
         </div>
       )}
 
@@ -949,7 +954,7 @@ export function NoesisBrainStage3D({
             dark ? 'text-[#FCA5A5]' : 'text-[#B91C1C]'
           }`}
         >
-          WebGL недоступен на этом устройстве.
+          {tr('WebGL недоступен на этом устройстве.')}
         </div>
       )}
 
@@ -961,7 +966,7 @@ export function NoesisBrainStage3D({
               : 'bg-[#FAF9F5]/90 text-[#5E5D59] border border-[#141413]/12'
           }`}
         >
-          {caption ?? '3D МРТ ICBM152 · 122K ТРЕУГ.'}
+          {caption ?? tr('3D МРТ ICBM152 · 122K ТРЕУГ.')}
         </span>
 
         <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
@@ -983,7 +988,7 @@ export function NoesisBrainStage3D({
                     : 'bg-[#FAF9F5]/95 text-[#141413] border-[#141413]/18'
               }`}
             >
-              <span>{touchOrbitEnabled ? '3D вкл ✓' : 'Вращать 3D'}</span>
+              <span>{touchOrbitEnabled ? tr('3D вкл ✓') : tr('Вращать 3D')}</span>
             </button>
           )}
 
@@ -998,7 +1003,7 @@ export function NoesisBrainStage3D({
               }`}
             >
               <RotateCcw className="w-2.5 h-2.5" />
-              <span>Авторакурс</span>
+              <span>{tr('Авторакурс')}</span>
             </button>
           )}
         </div>

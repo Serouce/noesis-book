@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { ruTypo } from '../utils/ruTypo';
+import { useI18n } from '../../i18n/I18nContext';
 
 export const GLOSSARY_TERMS: Record<string, { label: string; definition: string }> = {
   квалиа: {
@@ -56,13 +57,15 @@ interface TermGlossProps {
  * Never shifts scrollHeight; renders as an anchored floating paper slip.
  */
 export function TermGloss({ termKey, children, customDefinition, dark = false }: TermGlossProps) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const id = useId();
   const wrapRef = useRef<HTMLSpanElement | null>(null);
 
   const entry = GLOSSARY_TERMS[termKey.toLowerCase()];
   const definition = customDefinition ?? entry?.definition;
-  const heading = entry?.label ?? children;
+  const heading = t(entry?.label ?? children);
+  const displayChild = t(children);
 
   useEffect(() => {
     if (!open) return;
@@ -83,7 +86,7 @@ export function TermGloss({ termKey, children, customDefinition, dark = false }:
   }, [open]);
 
   if (!definition) {
-    return <span>{children}</span>;
+    return <span>{displayChild}</span>;
   }
 
   return (
@@ -99,7 +102,7 @@ export function TermGloss({ termKey, children, customDefinition, dark = false }:
             : 'border-[#004EDF]/60 text-inherit hover:border-[#FC4109]'
         }`}
       >
-        {children}
+        {displayChild}
       </button>
 
       {open && (

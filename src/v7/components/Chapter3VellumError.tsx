@@ -10,6 +10,9 @@ import { ruTypo } from '../../v9/utils/ruTypo';
 import { useViewportRaf } from '../../v9/hooks/useViewportRaf';
 import { releaseCanvasMemory } from '../../v9/canvas/noesisCanvasKit';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { tr, trf } from '../../i18n/translate';
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface Chapter3VellumErrorProps {
@@ -28,6 +31,8 @@ type GestureMode = 'german' | 'british';
  *    Mooney retinal snow storm powered by `useViewportRaf` (0% CPU when prior >= 28% or offscreen!).
  */
 export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps) {
+  const { lang } = useI18n();
+  void lang;
   const { setVellumTriggered } = useExplorer();
   const [gesture, setGesture] = useState<GestureMode>('german');
   const [priorWeight, setPriorWeight] = useState(68);
@@ -127,35 +132,35 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
     : 'contrast(1.06)';
 
   const statusBadge = (() => {
-    if (isSensoryChaos) return { cls: 'bg-[#141413] text-[#FAF9F5]', text: 'ПРИОРЫ ОТКЛЮЧЕНЫ · ХАОС СЕТЧАТКИ' };
-    if (isBritish && isHyperPrior) return { cls: 'bg-[#004EDF] text-[#FAF9F5]', text: 'ГИПЕРПРИОР · МОЗГ ДОРИСОВАЛ БОЛЬШОЙ ПАЛЕЦ!' };
-    if (!isBritish && isHyperPrior) return { cls: 'bg-[#004EDF] text-[#FAF9F5]', text: 'ГИПЕРПРИОР · МОЗГ СЛЕПО ВЕРИТ В «СВОЕГО»' };
-    if (errorDetected) return { cls: 'bg-[#FC4109] text-[#FAF9F5]', text: 'Δ = +28 PX · СРЫВ ПРОГНОЗА · ВАС РАСКУСИЛИ!' };
-    return { cls: 'bg-[#0D7A5F] text-[#FAF9F5]', text: 'Δ = 0.0 PX · ПРОГНОЗ СОВПАЛ (99%)' };
+    if (isSensoryChaos) return { cls: 'bg-[#141413] text-[#FAF9F5]', text: tr('ПРИОРЫ ОТКЛЮЧЕНЫ · ХАОС СЕТЧАТКИ') };
+    if (isBritish && isHyperPrior) return { cls: 'bg-[#004EDF] text-[#FAF9F5]', text: tr('ГИПЕРПРИОР · МОЗГ ДОРИСОВАЛ БОЛЬШОЙ ПАЛЕЦ!') };
+    if (!isBritish && isHyperPrior) return { cls: 'bg-[#004EDF] text-[#FAF9F5]', text: tr('ГИПЕРПРИОР · МОЗГ СЛЕПО ВЕРИТ В «СВОЕГО»') };
+    if (errorDetected) return { cls: 'bg-[#FC4109] text-[#FAF9F5]', text: tr('Δ = +28 PX · СРЫВ ПРОГНОЗА · ВАС РАСКУСИЛИ!') };
+    return { cls: 'bg-[#0D7A5F] text-[#FAF9F5]', text: tr('Δ = 0.0 PX · ПРОГНОЗ СОВПАЛ (99%)') };
   })();
 
   const sceneHeadline = (() => {
-    if (isSensoryChaos) return '«Только живой шум — лицо не\u00A0складывается»';
-    if (isBritish && isHyperPrior) return '«Свой за\u00A0столиком» — ошибка стёрта приором';
-    if (!isBritish && isHyperPrior) return '«Мозг перестал проверять глаза — включите Жест B»';
-    if (errorDetected) return '«Стоп — почему подняты не\u00A0те три\u00A0пальца?!»';
-    return '«Свой человек за\u00A0столиком»';
+    if (isSensoryChaos) return tr('«Только живой шум — лицо не\u00A0складывается»');
+    if (isBritish && isHyperPrior) return tr('«Свой за\u00A0столиком» — ошибка стёрта приором');
+    if (!isBritish && isHyperPrior) return tr('«Мозг перестал проверять глаза — включите Жест B»');
+    if (errorDetected) return tr('«Стоп — почему подняты не\u00A0те три\u00A0пальца?!»');
+    return tr('«Свой человек за\u00A0столиком»');
   })();
 
   const sceneExplain = (() => {
     if (isSensoryChaos) {
-      return 'Когда вес внутренних прогнозов падает ниже 28%, мозг тонет в сыром «снеге» сетчатки — картинка рассыпается в живой двухтоновый хаос, как клякса Муни в Акте I.';
+      return tr('Когда вес внутренних прогнозов падает ниже 28%, мозг тонет в сыром «снеге» сетчатки — картинка рассыпается в живой двухтоновый хаос, как клякса Муни в Акте I.');
     }
     if (isBritish && isHyperPrior) {
-      return 'Приор выкручен до предела: обратите внимание на руку слева — кадр остался абсолютно резким, но мозг буквально вклеил на вашу реальную ладонь фантомный большой палец из ожидания! Взгляд собеседника остаётся спокойным: он ослеп к ошибке.';
+      return tr('Приор выкручен до предела: обратите внимание на руку слева — кадр остался абсолютно резким, но мозг буквально вклеил на вашу реальную ладонь фантомный большой палец из ожидания! Взгляд собеседника остаётся спокойным: он ослеп к ошибке.');
     }
     if (!isBritish && isHyperPrior) {
-      return 'Приор на максимуме — мозг сейчас на 100% уверен, что напротив сидит «свой», и почти не слушает сетчатку. Нажмите выше «Жест B», чтобы увидеть, как мозг вклеит фантомный палец поверх реальности!';
+      return tr('Приор на максимуме — мозг сейчас на 100% уверен, что напротив сидит «свой», и почти не слушает сетчатку. Нажмите выше «Жест B», чтобы увидеть, как мозг вклеит фантомный палец поверх реальности!');
     }
     if (errorDetected) {
-      return 'Единственная крошечная деталь — три средних пальца вместо большого, указательного и среднего — пробивает 99%-ный прогноз насквозь. За 200 миллисекунд взгляд собеседника сужается, а вся модель реальности переписывается.';
+      return tr('Единственная крошечная деталь — три средних пальца вместо большого, указательного и среднего — пробивает 99%-ный прогноз насквозь. За 200 миллисекунд взгляд собеседника сужается, а вся модель реальности переписывается.');
     }
-    return 'Большой, указательный и средний пальцы идеально совпали с привычным европейским счётом. Ошибка предсказания равна нулю — собеседник спокоен.';
+    return tr('Большой, указательный и средний пальцы идеально совпали с привычным европейским счётом. Ошибка предсказания равна нулю — собеседник спокоен.');
   })();
 
   const plateASrc = assetUrl('/v8/tavern-gesture-a.jpg');
@@ -165,41 +170,39 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
     <section
       id="ch-3"
       className="relative bg-[#FAF9F5] text-[#141413] pt-14 pb-20 md:pt-18 md:pb-24 border-b border-[#141413]/10"
-      aria-label="Глава 03 — Управляемая галлюцинация"
+      aria-label={tr("Глава 03 — Управляемая галлюцинация")}
     >
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20">
         {/* Folio Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-          <span className="text-[#FC4109] font-semibold">АКТ II · ТЕАТР ВОСПРИЯТИЯ · ГЛАВА 03</span>
-          <span>УПРАВЛЯЕМАЯ ГАЛЛЮЦИНАЦИЯ · стр. 40</span>
+          <span className="text-[#FC4109] font-semibold">{tr('АКТ II · ТЕАТР ВОСПРИЯТИЯ · ГЛАВА 03')}</span>
+          <span>{tr('УПРАВЛЯЕМАЯ ГАЛЛЮЦИНАЦИЯ · стр. 40')}</span>
         </div>
 
         {/* Opening Editorial Prose */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(32px,4.5vw,58px)] leading-[1.06] tracking-[-0.03em]">
-              <span className="font-display font-bold block">Мозг не фотографирует мир —</span>
+              <span className="font-display font-bold block">{tr('Мозг не фотографирует мир —')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                он галлюцинирует его и правит ошибки.
-              </span>
+                {tr('он галлюцинирует его и правит ошибки.')}</span>
             </h2>
           </div>
           <div className="lg:col-span-5 space-y-3 text-[15px] leading-[1.64] text-[#353431]">
             <p>
               {ruTypo(
-                'Череп темен и глух. Чтобы не тратить энергию на каждый пиксель, мозг непрерывно строит ',
+                tr('Череп темен и глух. Чтобы не тратить энергию на каждый пиксель, мозг непрерывно строит '),
               )}
-              <strong className="font-semibold text-[#141413]">приор</strong>
+              <strong className="font-semibold text-[#141413]">{tr('приор')}</strong>
               {ruTypo(
-                ' — внутренний чертёж ожиданий (поэтому через минуту вы перестаёте чувствовать одежду на коже и не замечаете опечаток).',
+                tr(' — внутренний чертёж ожиданий (поэтому через минуту вы перестаёте чувствовать одежду на коже и не замечаете опечаток).'),
               )}
             </p>
             <p className="text-[#4F4E4A]">
               {ruTypo(
-                'Представьте разведчика в подвальном баре 1940-х: костюм и акцент идеальны на 99%. Но заказывая ',
+                tr('Представьте разведчика в подвальном баре 1940-х: костюм и акцент идеальны на 99%. Но заказывая '),
               )}
-              <span className="font-serif-editorial italic text-[#141413]">«три бокала» (Drei Gläser)</span>, он поднимает не те три пальца, какими считают в Европе — и 99%-ный прогноз собеседника мгновенно рушится.
-            </p>
+              <span className="font-serif-editorial italic text-[#141413]">{tr('«три бокала» (Drei Gläser)')}</span>{tr(', он поднимает не те три пальца, какими считают в Европе — и 99%-ный прогноз собеседника мгновенно рушится.')}</p>
           </div>
         </div>
 
@@ -207,9 +210,9 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
         <div ref={stageCardRef} className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-8 flex flex-col">
             <NoesisInstrumentFrame
-              code="ПРИБОР II.2 · «DREI GLÄSER»"
+              code={tr("ПРИБОР II.2 · «DREI GLÄSER»")}
               badge="reconstruction"
-              telemetry={`ПРИОР: ${priorWeight}%`}
+              telemetry={trf('ПРИОР: {pct}%', { pct: priorWeight })}
               surface="vellum"
               className="flex-1 flex flex-col"
               bodyClassName="flex-1 flex flex-col justify-between gap-5"
@@ -218,8 +221,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
               <div className="space-y-2 pb-4 border-b border-[#141413]/10">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-                    Шаг 1 · Закажите 3 бокала:
-                  </span>
+                    {tr('Шаг 1 · Закажите 3 бокала:')}</span>
                   {(isBritish || priorWeight !== 68) && (
                     <button
                       type="button"
@@ -230,7 +232,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                       className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5E5D59] hover:text-[#141413] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
-                      <span>Сброс</span>
+                      <span>{tr('Сброс')}</span>
                     </button>
                   )}
                 </div>
@@ -246,7 +248,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                     }`}
                   >
                     <CheckCircle2 className={`w-3.5 h-3.5 ${!isBritish ? 'text-[#34D399]' : 'text-[#0D7A5F]'}`} />
-                    <span>Жест A: Большой + 2 пальца</span>
+                    <span>{tr('Жест A: Большой + 2 пальца')}</span>
                   </button>
 
                   <button
@@ -259,14 +261,14 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                     }`}
                   >
                     <AlertTriangle className="w-3.5 h-3.5" />
-                    <span>Жест B: Три средних («Drei Gläser»)</span>
+                    <span>{tr('Жест B: Три средних («Drei Gläser»)')}</span>
                   </button>
                 </div>
               </div>
 
               {/* Mobile-only compact status bar OUTSIDE the 35mm photo so face & hand stay 100% unobstructed */}
               <div className="sm:hidden flex flex-wrap items-center justify-between gap-1.5 font-mono-tech text-[9.5px] uppercase tracking-[0.09em]">
-                <span className="text-[#5E5D59]">35ММ · POV КАДР</span>
+                <span className="text-[#5E5D59]">{tr('35ММ · POV КАДР')}</span>
                 <span className={`px-2 py-0.5 rounded font-semibold ${statusBadge.cls}`}>
                   {statusBadge.text}
                 </span>
@@ -280,7 +282,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                 {/* PLATE A: Continental 3 + Calm Observer */}
                 <img
                   src={plateASrc}
-                  alt="Чёрно-белый 35мм POV-кадр: ваша рука показывает большой, указательный и средний пальцы; собеседник напротив спокоен"
+                  alt={tr("Чёрно-белый 35мм POV-кадр: ваша рука показывает большой, указательный и средний пальцы; собеседник напротив спокоен")}
                   className="absolute inset-0 w-full h-full object-cover transition-all duration-300"
                   style={{ filter: photoFilter }}
                   draggable={false}
@@ -289,7 +291,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                 {/* PLATE B: British 3 (no thumb) + Narrowed Suspicious Eyes */}
                 <img
                   src={plateBSrc}
-                  alt="Чёрно-белый 35мм POV-кадр: три вертикальных пальца без большого; взгляд собеседника мгновенно сужается"
+                  alt={tr("Чёрно-белый 35мм POV-кадр: три вертикальных пальца без большого; взгляд собеседника мгновенно сужается")}
                   className="absolute inset-0 w-full h-full object-cover transition-opacity duration-220"
                   style={{
                     opacity: isBritish ? 1 : 0,
@@ -345,8 +347,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                 {/* Top telemetry inside frame (desktop/tablet only; mobile uses dedicated bar above photo) */}
                 <div className="pointer-events-none hidden sm:flex absolute top-3 inset-x-3.5 z-20 flex-wrap items-center justify-between gap-2 font-mono-tech text-[9.5px] uppercase tracking-[0.12em]">
                   <span className="px-2 py-0.5 rounded bg-[#141413]/78 text-[#FAF9F5]/90 backdrop-blur-xs">
-                    35ММ · POV КАДР · «DREI GLÄSER»
-                  </span>
+                    {tr('35ММ · POV КАДР · «DREI GLÄSER»')}</span>
                   <span className={`px-2 py-0.5 rounded font-semibold ${statusBadge.cls}`}>
                     {statusBadge.text}
                   </span>
@@ -365,8 +366,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                     }}
                   >
                     <span className="absolute left-[calc(100%+7px)] top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-xs bg-[#FC4109] text-[#FAF9F5] font-mono-tech text-[8.5px] uppercase tracking-[0.1em] whitespace-nowrap font-bold">
-                      ОШИБКА · 200 МС
-                    </span>
+                      {tr('ОШИБКА · 200 МС')}</span>
                   </div>
                 )}
 
@@ -424,7 +424,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                           fontWeight="700"
                           fontFamily="JetBrains Mono Variable, monospace"
                         >
-                          ⊕ ОЖИДАЛ ПРОГНОЗ
+                          {tr('⊕ ОЖИДАЛ ПРОГНОЗ')}
                         </text>
                         <text
                           x="46"
@@ -434,7 +434,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                           fontWeight="600"
                           fontFamily="Inter Variable, sans-serif"
                         >
-                          Большой палец здесь
+                          {tr('Большой палец здесь')}
                         </text>
                       </g>
                     )}
@@ -478,7 +478,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                           fontWeight="700"
                           fontFamily="JetBrains Mono Variable, monospace"
                         >
-                          ФАНТОМ ПРИОРА ({priorWeight}%)
+                          {trf('ФАНТОМ ПРИОРА ({pct}%)', { pct: priorWeight })}
                         </text>
                         <text
                           x="46"
@@ -488,7 +488,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                           fontWeight="600"
                           fontFamily="Inter Variable, sans-serif"
                         >
-                          Мозг дорисовал палец
+                          {tr('Мозг дорисовал палец')}
                         </text>
                       </g>
                     )}
@@ -518,14 +518,14 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px]">
                   <span className="uppercase tracking-[0.1em] text-[#141413] font-semibold inline-flex items-center gap-1.5">
                     <Sliders className="w-3.5 h-3.5 text-[#FC4109]" />
-                    <span>Шаг 2 · Сила внутренних прогнозов (Приор): {priorWeight}%</span>
+                    <span>{trf('Шаг 2 · Сила внутренних прогнозов (Приор): {pct}%', { pct: priorWeight })}</span>
                   </span>
                   <span className="text-[#FC4109] font-medium">
                     {isSensoryChaos
-                      ? '0–27% · Живой шум сетчатки'
+                      ? tr('0–27% · Живой шум сетчатки')
                       : isHyperPrior
-                        ? '83–100% · Галлюцинация (палец вклеен!)'
-                        : '28–82% · Норма (ошибка пробивается)'}
+                        ? tr('83–100% · Галлюцинация (палец вклеен!)')
+                        : tr('28–82% · Норма (ошибка пробивается)')}
                   </span>
                 </div>
                 <input
@@ -535,12 +535,12 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                   value={priorWeight}
                   onChange={(e) => setPriorWeight(Number(e.target.value))}
                   className="w-full accent-[#FC4109] cursor-pointer"
-                  aria-label="Сила внутренних прогнозов мозга (Приор) от 0 до 100 процентов"
+                  aria-label={tr("Сила внутренних прогнозов мозга (Приор) от 0 до 100 процентов")}
                 />
                 <div className="flex justify-between font-mono-tech text-[10px] text-[#5E5D59]">
-                  <span>0% · Сырой снег сетчатки</span>
-                  <span>68% · Обычное зрение</span>
-                  <span>100% · Фантомный палец</span>
+                  <span>{tr('0% · Сырой снег сетчатки')}</span>
+                  <span>{tr('68% · Обычное зрение')}</span>
+                  <span>{tr('100% · Фантомный палец')}</span>
                 </div>
               </div>
             </NoesisInstrumentFrame>
@@ -551,30 +551,26 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
             <ScholarMarginNote
               scholar="seth"
               tag="BEING YOU · 2021"
-              quote="Мы не воспринимаем мир таким, каков он есть. Мы воспринимаем лучший прогноз нашего мозга — просто в бодрствовании эта галлюцинация держится на коротком поводке органов чувств."
+              quote={tr("Мы не воспринимаем мир таким, каков он есть. Мы воспринимаем лучший прогноз нашего мозга — просто в бодрствовании эта галлюцинация держится на коротком поводке органов чувств.")}
             />
 
             <div className="rounded-2xl border border-[#141413]/12 bg-[#FAF9F5] p-5 space-y-2.5">
               <div className="font-mono-tech text-[10px] uppercase tracking-[0.13em] text-[#004EDF] font-semibold">
-                ПОПРОБУЙТЕ ДВА КРАЯ ПОЛЗУНКА ПРИОРА
-              </div>
+                {tr('ПОПРОБУЙТЕ ДВА КРАЯ ПОЛЗУНКА ПРИОРА')}</div>
               <ul className="text-[13.5px] leading-[1.58] text-[#3B3A37] space-y-2">
                 <li>
-                  <strong className="text-[#141413]">Уведите к 0%:</strong> без готовых шаблонов кадр рассыпается в живой «снег» сетчатки — ровно как клякса Муни на 1-й странице.
-                </li>
+                  <strong className="text-[#141413]">{tr('Уведите к 0%:')}</strong> {tr('без готовых шаблонов кадр рассыпается в живой «снег» сетчатки — ровно как клякса Муни на 1-й странице.')}</li>
                 <li>
-                  <strong className="text-[#141413]">Включите Жест B и уведите к 100%:</strong> картинка остаётся резкой, но мозг вклеивает фантомный большой палец и слепнет к чужаку.
-                </li>
+                  <strong className="text-[#141413]">{tr('Включите Жест B и уведите к 100%:')}</strong> {tr('картинка остаётся резкой, но мозг вклеивает фантомный большой палец и слепнет к чужаку.')}</li>
               </ul>
             </div>
 
             <div className="rounded-2xl border border-[#141413]/12 bg-[#F5F3EB] p-5 space-y-3">
               <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.13em] text-[#FC4109]">
-                ДАЛЬШЕ В ГЛАВЕ 03 · МОНТАЖ ВРЕМЕНИ
-              </div>
+                {tr('ДАЛЬШЕ В ГЛАВЕ 03 · МОНТАЖ ВРЕМЕНИ')}</div>
               <p className="font-serif-editorial italic text-[15.5px] leading-[1.55] text-[#282725]">
                 {ruTypo(
-                  'Если мозг дорисовывает картинку прямо перед глазами, не редактирует ли он и само «сейчас»? Проверим за 5 секунд на живой оптической вспышке.',
+                  tr('Если мозг дорисовывает картинку прямо перед глазами, не редактирует ли он и само «сейчас»? Проверим за 5 секунд на живой оптической вспышке.'),
                 )}
               </p>
               <button
@@ -582,7 +578,7 @@ export function Chapter3VellumError({ onNextChapter }: Chapter3VellumErrorProps)
                 onClick={onNextChapter}
                 className="pt-1 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#141413] hover:text-[#FC4109] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <span>К опыту Flash-Lag (80 мс)</span>
+                <span>{tr('К опыту Flash-Lag (80 мс)')}</span>
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
             </div>

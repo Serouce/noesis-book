@@ -6,6 +6,9 @@ import { LabHonestyBadge } from '../../v9/components/NoesisInstrumentFrame';
 import { useViewportRaf } from '../../v9/hooks/useViewportRaf';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr, trf } from '../../i18n/translate';
+
 interface Chapter5CajalTurntableProps {
   onNextChapter: () => void;
 }
@@ -24,7 +27,7 @@ interface ModeSpec {
   accent: string;
 }
 
-const MODES: ModeSpec[] = [
+const _RAW_MODES: ModeSpec[] = [
   {
     id: 'wake',
     label: 'Бодрствование',
@@ -103,6 +106,9 @@ const MODES: ModeSpec[] = [
  * 4. Level-2 Archival Dossier trigger ("larkum-dendrites").
  */
 export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapter5CajalTurntableProps) {
+  const { lang } = useI18n();
+  void lang;
+  const MODES = localizeDeep(_RAW_MODES);
   const { state, setTurntableMode } = useExplorer();
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [infusionStage, setInfusionStage] = useState<'idle' | 'infusing' | 'snapping' | 'settled'>('idle');
@@ -392,7 +398,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
       id="ch-5"
       ref={stageSectionRef}
       className="relative bg-[#FAF9F5] text-[#141413] pt-24 pb-0 md:pt-28"
-      aria-label="Глава 06 — Клеточный транзистор и тишина"
+      aria-label={tr("Глава 06 — Клеточный транзистор и тишина")}
     >
       {/* FULL-SCREEN HARD CUT-TO-BLACK (Muted-First dramatic choreography!) */}
       {cutBlackPhase !== 'none' && (
@@ -403,7 +409,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
           {cutBlackPhase === 'pulse' && (
             <div className="flex items-center gap-2.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#FC4109] animate-[fadeScaleIn_200ms_ease]">
               <span className="w-2 h-2 rounded-full bg-[#FC4109] animate-ping" />
-              <span>СТВОЛ РАЗОРВАН · НЕТ ИНТЕГРАЦИИ · ВНУТРИ ТЕМНО</span>
+              <span>{tr('СТВОЛ РАЗОРВАН · НЕТ ИНТЕГРАЦИИ · ВНУТРИ ТЕМНО')}</span>
             </div>
           )}
         </div>
@@ -412,28 +418,26 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
       <div className="max-w-[1240px] mx-auto px-5 md:px-12 lg:px-20">
         {/* Folio Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#141413]/12 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#5E5D59]">
-          <span className="text-[#FC4109] font-semibold">АКТ III · ПОД ЧЕРЕПОМ · ГЛАВА 06</span>
-          <span>КЛЕТОЧНЫЙ ТРАНЗИСТОР · ×1000 · стр. 90</span>
+          <span className="text-[#FC4109] font-semibold">{tr('АКТ III · ПОД ЧЕРЕПОМ · ГЛАВА 06')}</span>
+          <span>{tr('КЛЕТОЧНЫЙ ТРАНЗИСТОР · ×1000 · стр. 90')}</span>
         </div>
 
         {/* Opening Editorial Prose */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(32px,4.5vw,58px)] leading-[1.06] tracking-[-0.03em]">
-              <span className="font-display font-bold block">Выключатель сознания</span>
+              <span className="font-display font-bold block">{tr('Выключатель сознания')}</span>
               <span className="font-serif-display italic font-normal text-[#30302E] block mt-1">
-                внутри одной-единственной клетки.
-              </span>
+                {tr('внутри одной-единственной клетки.')}</span>
             </h2>
           </div>
           <div className="lg:col-span-5 text-[15.5px] leading-[1.62] text-[#353431]">
             <p>
               {ruTypo(
-                'Нейробиолог Мэтью Ларкум открыл поразительный клеточный переключатель: у ',
+                tr('Нейробиолог Мэтью Ларкум открыл поразительный клеточный переключатель: у '),
               )}
-              <strong className="font-semibold text-[#141413]">пирамидального нейрона 5-го слоя</strong> две антенны. Нижняя слушает сырой мир, а верхняя — те самые{' '}
-              <em>внутренние прогнозы из Акта II</em>. Пока ствол между ними цел — сознание горит.
-            </p>
+              <strong className="font-semibold text-[#141413]">{tr('пирамидального нейрона 5-го слоя')}</strong> {tr('две антенны. Нижняя слушает сырой мир, а верхняя — те самые')}{' '}
+              <em>{tr('внутренние прогнозы из Акта II')}</em>{tr('. Пока ствол между ними цел — сознание горит.')}</p>
           </div>
         </div>
 
@@ -442,9 +446,10 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
           <div className="text-[13.5px] text-[#2F2E2B] flex-1 min-w-0 flex flex-wrap items-center gap-2">
             <LabHonestyBadge badge="reconstruction" />
             <span>
-              <strong className="text-[#141413]">Как читать прибор:</strong>{' '}
-              <strong className="text-[#004EDF]">игла на диске</strong> = нижняя антенна (вход мира), а{' '}
-              <strong className="text-[#FC4109]">волна на осциллографе</strong> = внутренний опыт. Всё наглядно работает и без звука; при желании включите синтезатор.
+              <strong className="text-[#141413]">{tr('Как читать прибор:')}</strong>{' '}
+              <strong className="text-[#004EDF]">{tr('игла на диске')}</strong> {tr('= нижняя антенна (вход мира), а')}{' '}
+              <strong className="text-[#FC4109]">{tr('волна на осциллографе')}</strong>{' '}
+              {tr('= внутренний опыт. Всё наглядно работает и без звука; при желании включите синтезатор.')}
             </span>
           </div>
 
@@ -458,7 +463,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
             }`}
           >
             {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#34D399]" /> : <VolumeX className="w-3.5 h-3.5 text-[#FC4109]" />}
-            <span>{soundEnabled ? 'Звук включён' : 'Включить звук'}</span>
+            <span>{soundEnabled ? tr('Звук включён') : tr('Включить звук')}</span>
           </button>
         </div>
 
@@ -511,8 +516,8 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
               <span className="w-2.5 h-2.5 rounded-full bg-[#FC4109] animate-ping shrink-0" />
               <span>
                 {isPropofolSnapping
-                  ? 'РАЗРЫВ Ca²⁺-КАНАЛА — ОБРЫВ ПРЯМО ПОСРЕДИ НОТЫ!'
-                  : `ВВЕДЕНИЕ ПРОПОФОЛА · СЧИТАЙТЕ В ОБРАТНОМ ПОРЯДКЕ: ${infusionCountdown}`}
+                  ? tr('РАЗРЫВ Ca²⁺-КАНАЛА — ОБРЫВ ПРЯМО ПОСРЕДИ НОТЫ!')
+                  : trf('ВВЕДЕНИЕ ПРОПОФОЛА · СЧИТАЙТЕ В ОБРАТНОМ ПОРЯДКЕ: {n}', { n: infusionCountdown })}
               </span>
             </div>
             <div className="w-40 h-1.5 rounded-full bg-[#FAF9F5]/18 overflow-hidden">
@@ -529,19 +534,19 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
           {/* LEFT PAGE: Cajal Pyramidal Neuron */}
           <div className="lg:col-span-6 rounded-2xl border border-[#141413]/14 bg-[#F5F3EC] p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-              <span className="whitespace-nowrap">РИС. III.1 · НЕЙРОН СЛОЯ V</span>
+              <span className="whitespace-nowrap">{tr('РИС. III.1 · НЕЙРОН СЛОЯ V')}</span>
               <span
                 className={`whitespace-nowrap ${
                   effectiveShaftIntact ? 'text-[#0D7A5F] font-semibold' : 'text-[#FC4109] font-semibold'
                 }`}
               >
                 {isPropofolInfusing
-                  ? '● АНЕСТЕТИК ИДЁТ…'
+                  ? tr('● АНЕСТЕТИК ИДЁТ…')
                   : mode.id === 'nrem'
-                    ? '● УНИСОН 1 ГЦ'
+                    ? tr('● УНИСОН 1 ГЦ')
                     : effectiveShaftIntact
-                      ? '● СТВОЛ СВЯЗАН'
-                      : '✕ РАЗРЫВ СТВОЛА'}
+                      ? tr('● СТВОЛ СВЯЗАН')
+                      : tr('✕ РАЗРЫВ СТВОЛА')}
               </span>
             </div>
 
@@ -551,15 +556,12 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
                 <line x1="12" y1="226" x2="408" y2="226" stroke="rgba(20,20,19,0.10)" strokeDasharray="3 4" />
 
                 <text x="14" y="34" fill="#5E5D59" fontSize="11" fontFamily="JetBrains Mono Variable, monospace">
-                  СЛОЙ I · ВЕРХНЯЯ АНТЕННА
-                </text>
+                  {tr('СЛОЙ I · ВЕРХНЯЯ АНТЕННА')}</text>
                 <text x="14" y="52" fill="#004EDF" fontSize="11.5" fontWeight="600" fontFamily="JetBrains Mono Variable, monospace">
-                  ПРОГНОЗЫ МОЗГА (АКТ II)
-                </text>
+                  {tr('ПРОГНОЗЫ МОЗГА (АКТ II)')}</text>
 
                 <text x="14" y="286" fill="#5E5D59" fontSize="11" fontFamily="JetBrains Mono Variable, monospace">
-                  СЛОЙ V · НИЖНЯЯ АНТЕННА
-                </text>
+                  {tr('СЛОЙ V · НИЖНЯЯ АНТЕННА')}</text>
                 <text
                   x="14"
                   y="304"
@@ -568,7 +570,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
                   fontWeight="600"
                   fontFamily="JetBrains Mono Variable, monospace"
                 >
-                  {effectiveNeedleDown ? 'СЫРОЙ СИГНАЛ МИРА (ВКЛ)' : 'ВНЕШНИЙ МИР ОТКЛЮЧЁН'}
+                  {effectiveNeedleDown ? tr('СЫРОЙ СИГНАЛ МИРА (ВКЛ)') : tr('ВНЕШНИЙ МИР ОТКЛЮЧЁН')}
                 </text>
 
                 {mode.id === 'psilocybin' && (
@@ -658,7 +660,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
                           fontWeight="700"
                           fontFamily="JetBrains Mono Variable, monospace"
                         >
-                          ТОРМОЗ ГАМК-А →
+                          {tr('ТОРМОЗ ГАМК-А →')}
                         </text>
                       </g>
                     )}
@@ -679,7 +681,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
                       fontWeight="600"
                       fontFamily="JetBrains Mono Variable, monospace"
                     >
-                      Ca²⁺ РАЗРЫВ
+                      {tr('Ca²⁺ РАЗРЫВ')}
                     </text>
                   </g>
                 )}
@@ -725,16 +727,16 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
 
             <div className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10.5px] text-[#5E5D59]">
               <span>Suzuki &amp; Larkum · Cell (2020)</span>
-              <span>Стиль туши: С. Рамон-и-Кахаль</span>
+              <span>{tr('Стиль туши: С. Рамон-и-Кахаль')}</span>
             </div>
           </div>
 
           {/* RIGHT PAGE: Dieter Rams Laboratory Turntable-Oscilloscope */}
           <div className="lg:col-span-6 rounded-2xl border border-[#141413]/14 bg-[#EFECE3] p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#5E5D59]">
-              <span className="whitespace-nowrap">ПРИБОР III.2 · DIETER RAMS</span>
+              <span className="whitespace-nowrap">{tr('ПРИБОР III.2 · DIETER RAMS')}</span>
               <span className="font-semibold whitespace-nowrap" style={{ color: activeAccent }}>
-                {isPropofolInfusing ? 'ИНФУЗИЯ · 10… 9… 8…' : mode.complexityLabel}
+                {isPropofolInfusing ? tr('ИНФУЗИЯ · 10… 9… 8…') : mode.complexityLabel}
               </span>
             </div>
 
@@ -774,7 +776,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
 
                   <circle cx="208" cy="191" r="4.2" fill={effectiveNeedleDown ? '#0D7A5F' : '#FC4109'} />
                   <text x="196" y="195" textAnchor="end" fill="#4A4945" fontSize="10.5" fontWeight="500" fontFamily="JetBrains Mono Variable, monospace">
-                    {effectiveNeedleDown ? 'ИГЛА НА ДИСКЕ' : 'ИГЛА ПОДНЯТА'}
+                    {effectiveNeedleDown ? tr('ИГЛА НА ДИСКЕ') : tr('ИГЛА ПОДНЯТА')}
                   </text>
                 </svg>
               </div>
@@ -784,7 +786,7 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono-tech text-[10px] uppercase tracking-[0.12em] font-semibold text-[#FAF9F5]"
                   style={{ backgroundColor: activeAccent }}
                 >
-                  <span>{isPropofolInfusing ? `НАРКОЗ · ${infusionCountdown}` : mode.badge}</span>
+                  <span>{isPropofolInfusing ? trf('НАРКОЗ · {n}', { n: infusionCountdown }) : mode.badge}</span>
                 </div>
 
                 <h3 className="font-display font-bold text-[19px] leading-snug text-[#141413]">
@@ -804,13 +806,13 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
             {/* Live Oscilloscope Strip (Zero React Re-Renders!) */}
             <div className="rounded-xl bg-[#FAF9F5] border border-[#141413]/12 px-4 py-3">
               <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#5E5D59] mb-1">
-                <span>СИГНАЛ КОРЫ · СЛОЖНОСТЬ ВОЛНЫ</span>
+                <span>{tr('СИГНАЛ КОРЫ · СЛОЖНОСТЬ ВОЛНЫ')}</span>
                 <span style={{ color: activeAccent }} className="font-semibold">
                   {mode.id === 'nrem'
-                    ? 'МЕДЛЕННЫЙ КОЛОКОЛ (БЕЗ СНОВ)'
+                    ? tr('МЕДЛЕННЫЙ КОЛОКОЛ (БЕЗ СНОВ)')
                     : effectiveShaftIntact
-                      ? 'СОЗНАНИЕ ГОРИТ (БОГАТАЯ ВОЛНА)'
-                      : 'ТИШИНА · ВОЛНА СХЛОПНУЛАСЬ'}
+                      ? tr('СОЗНАНИЕ ГОРИТ (БОГАТАЯ ВОЛНА)')
+                      : tr('ТИШИНА · ВОЛНА СХЛОПНУЛАСЬ')}
                 </span>
               </div>
               <svg viewBox="0 0 320 68" className="w-full h-14 block">
@@ -832,8 +834,8 @@ export function Chapter5CajalTurntable({ onNextChapter: _onNextChapter }: Chapte
         <div className="mt-6 flex justify-end">
           <DossierTrigger
             dossier="larkum-dendrites"
-            label="Как общие анестетики обрывают кальциевый спайк (Suzuki & Larkum, Cell 2020)"
-            meta="Архивное досье III.3 · Уровень 2"
+            label={tr("Как общие анестетики обрывают кальциевый спайк (Suzuki & Larkum, Cell 2020)")}
+            meta={tr("Архивное досье III.3 · Уровень 2")}
           />
         </div>
       </div>

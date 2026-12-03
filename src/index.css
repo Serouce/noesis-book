@@ -379,6 +379,39 @@ input[type='range'].v6-wavelength-slider::-webkit-slider-thumb:hover {
   animation: noesisDotPulse 3.2s ease-in-out infinite;
 }
 
+/* === SIMPLIFIED CHINESE (zh-Hans) EDITORIAL TYPOGRAPHY REFINEMENTS === */
+html[lang='zh-Hans'] {
+  --font-display: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei UI', 'Inter Variable', sans-serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei UI', 'Inter Variable', sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
+}
+
+html[lang='zh-Hans'] .font-display {
+  letter-spacing: 0.015em;
+}
+
+html[lang='zh-Hans'] h1,
+html[lang='zh-Hans'] h2,
+html[lang='zh-Hans'] h3 {
+  line-height: 1.22 !important;
+}
+
+html[lang='zh-Hans'] .font-serif-editorial,
+html[lang='zh-Hans'] .font-serif-display {
+  letter-spacing: 0.015em;
+  font-style: normal !important;
+}
+
+html[lang='zh-Hans'] .font-mono-tech {
+  font-family: 'JetBrains Mono Variable', 'PingFang SC', 'Microsoft YaHei UI', ui-monospace, sans-serif;
+  letter-spacing: 0.05em;
+}
+
+html[lang='zh-Hans'] p,
+html[lang='zh-Hans'] blockquote {
+  line-height: 1.76;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v6-grain,
   .v7-brow-raise,

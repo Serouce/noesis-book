@@ -20,7 +20,7 @@ export default function Act2View({
 }: ActViewProps) {
   return (
     <div data-act-root="act-2">
-      <ActTopAnchor actId="act-2" visitedActs={visitedActs} onSwitchAct={onSwitchAct} />
+      <ActTopAnchor actId="act-2" visitedActs={visitedActs} onSwitchAct={onSwitchAct} compact />
 
       <BookInterlude
         id="act-2-interlude"

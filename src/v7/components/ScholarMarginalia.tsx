@@ -1,4 +1,23 @@
 import type { ReactNode } from 'react';
+import { useI18n } from '../../i18n/I18nContext';
+import type { Lang } from '../../i18n/translate';
+
+function openQuote(lang: Lang): string {
+  if (lang === 'en') return '“';
+  if (lang === 'zh') return '「';
+  return '«';
+}
+
+function closeQuote(lang: Lang): string {
+  if (lang === 'en') return '”';
+  if (lang === 'zh') return '」';
+  return '»';
+}
+
+function surnameOf(localizedFullName: string): string {
+  const parts = localizedFullName.split(/[\s·]/).filter(Boolean);
+  return parts[parts.length - 1] ?? localizedFullName;
+}
 
 export type ScholarId = 'chalmers' | 'dennett' | 'koch' | 'seth' | 'dehaene';
 
@@ -227,6 +246,7 @@ export function ScholarMarginNote({
   className?: string;
   children?: ReactNode;
 }) {
+  const { lang, t } = useI18n();
   const profile = SCHOLARS[scholar];
 
   return (
@@ -242,11 +262,11 @@ export function ScholarMarginNote({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-display font-semibold text-[13.5px] leading-tight">
-              {profile.name}
+              {t(profile.name)}
             </span>
             {tag && (
               <span className="font-mono-tech text-[10px] uppercase tracking-[0.11em] text-[#FC4109]">
-                {tag}
+                {t(tag)}
               </span>
             )}
           </div>
@@ -255,14 +275,16 @@ export function ScholarMarginNote({
               dark ? 'text-[#FAF9F5]/55' : 'text-[#5E5D59]'
             }`}
           >
-            {profile.role}
+            {t(profile.role)}
           </div>
           <blockquote
             className={`font-serif-editorial italic text-[14px] md:text-[14.5px] leading-[1.55] mt-2.5 ${
               dark ? 'text-[#E6EAF2]' : 'text-[#282725]'
             }`}
           >
-            «{quote}»
+            {openQuote(lang)}
+            {t(quote)}
+            {closeQuote(lang)}
           </blockquote>
           {children}
         </div>
@@ -285,22 +307,37 @@ export function ScholarMarginDuel({
   struckWord?: string;
   dark?: boolean;
 }) {
+  const { lang, t } = useI18n();
+  const q1 = t(first.quote);
+  const q2 = t(second.quote);
+  const locStruck = struckWord ? t(struckWord) : undefined;
+  const oq = openQuote(lang);
+  const cq = closeQuote(lang);
+
   const renderFirstQuote = () => {
-    if (!struckWord || !first.quote.includes(struckWord)) {
-      return <>«{first.quote}»</>;
+    if (!locStruck || !q1.includes(locStruck)) {
+      return (
+        <>
+          {oq}
+          {q1}
+          {cq}
+        </>
+      );
     }
-    const [before, after] = first.quote.split(struckWord);
+    const [before, after] = q1.split(locStruck);
     return (
       <>
-        «{before}
+        {oq}
+        {before}
         <span className="relative inline-block pr-0.5">
-          <span>{struckWord}</span>
+          <span>{locStruck}</span>
           <span
             aria-hidden="true"
             className="absolute -left-[2px] -right-[2px] top-[53%] h-[2px] bg-[#FC4109] origin-left v7-strike-line"
           />
         </span>
-        {after}»
+        {after}
+        {cq}
       </>
     );
   };
@@ -314,9 +351,9 @@ export function ScholarMarginDuel({
       }`}
     >
       <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.13em]">
-        <span className="text-[#FC4109]">СПОР НА ПОЛЯХ КНИГИ</span>
+        <span className="text-[#FC4109]">{t('СПОР НА ПОЛЯХ КНИГИ')}</span>
         <span className={dark ? 'text-[#FAF9F5]/55' : 'text-[#5E5D59]'}>
-          {SCHOLARS[first.scholar].name.split(' ')[1]} × {SCHOLARS[second.scholar].name.split(' ')[1]}
+          {surnameOf(t(SCHOLARS[first.scholar].name))} × {surnameOf(t(SCHOLARS[second.scholar].name))}
         </span>
       </div>
 
@@ -325,7 +362,7 @@ export function ScholarMarginDuel({
         <ScholarPortraitSvg id={first.scholar} size={46} gesture={first.gesture ?? 'eyebrow'} dark={dark} />
         <div className="min-w-0 flex-1">
           <div className="font-display font-semibold text-[13px]">
-            {SCHOLARS[first.scholar].name}
+            {t(SCHOLARS[first.scholar].name)}
           </div>
           <p
             className={`font-serif-editorial italic text-[13.5px] leading-[1.52] mt-1 ${
@@ -345,10 +382,10 @@ export function ScholarMarginDuel({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="font-display font-semibold text-[13px]">
-              {SCHOLARS[second.scholar].name}
+              {t(SCHOLARS[second.scholar].name)}
             </span>
             <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.1em] text-[#FC4109]">
-              ответ
+              {t('ответ')}
             </span>
           </div>
           <p
@@ -356,7 +393,9 @@ export function ScholarMarginDuel({
               dark ? 'text-[#FFE4D6]' : 'text-[#141413]'
             }`}
           >
-            «{second.quote}»
+            {oq}
+            {q2}
+            {cq}
           </p>
         </div>
       </div>

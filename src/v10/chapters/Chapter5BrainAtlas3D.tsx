@@ -7,9 +7,12 @@ import { NoesisBrainStage3D } from '../webgl/NoesisBrainStage3D';
 import { DossierTrigger } from '../../v9/components/NoesisDossierSheet';
 import { ruTypo } from '../../v9/utils/ruTypo';
 
+import { useI18n } from '../../i18n/I18nContext';
+import { localizeDeep, tr, trf } from '../../i18n/translate';
+
 gsap.registerPlugin(ScrollTrigger);
 
-const ATLAS_STAGES = [
+const _RAW_ATLAS_STAGES = [
   {
     id: 1,
     kicker: '3D-ПОЛЁТ · ГЛАВА 05 · КАДР 1/4 · ПАРАДОКС 69 МИЛЛИАРДОВ',
@@ -46,6 +49,9 @@ const ATLAS_STAGES = [
  * using true 2-pass Depth Pre-Pass crystal glass (ZERO z-fighting!) and spoiler-free COGITATE bet!
  */
 export function Chapter5BrainAtlas3D() {
+  const { lang } = useI18n();
+  void lang;
+  const ATLAS_STAGES = localizeDeep(_RAW_ATLAS_STAGES);
   const { state, setCogitateBet, setCerebellumTested } = useExplorer();
   const runwayRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -101,7 +107,7 @@ export function Chapter5BrainAtlas3D() {
       id="ch-4"
       className="relative bg-[#0E1117] text-[#FAF9F5] border-b border-[#FAF9F5]/10"
       data-hud-theme="dark"
-      aria-label="Глава 05 — 3D-полёт вокруг мозга: 69 миллиардов, SCAN, COGITATE 2025 и Высший Таламус"
+      aria-label={tr("Глава 05 — 3D-полёт вокруг мозга: 69 миллиардов, SCAN, COGITATE 2025 и Высший Таламус")}
     >
       {/* FULL-SCREEN 320vh CONTINUOUS 3D PBR CHOREOGRAPHY (100% phone-viewport safe!) */}
       <div ref={runwayRef} className="relative h-[320vh]">
@@ -110,10 +116,10 @@ export function Chapter5BrainAtlas3D() {
           <div className="max-w-[1240px] mx-auto w-full flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#9EA6B6]">
             <span className="text-[#FC4109] font-semibold">
               {effectiveIdx === 3 && !betMade
-                ? '3D-ПОЛЁТ · ГЛАВА 05 · КАДР 4/4 · ЗАПЕЧАТАННЫЙ ВЕРДИКТ'
+                ? tr('3D-ПОЛЁТ · ГЛАВА 05 · КАДР 4/4 · ЗАПЕЧАТАННЫЙ ВЕРДИКТ')
                 : activeStage.kicker}
             </span>
-            <span className="hidden sm:inline">АКТ III · ВСКРЫТИЕ · стр. 72</span>
+            <span className="hidden sm:inline">{tr('АКТ III · ВСКРЫТИЕ · стр. 72')}</span>
           </div>
 
           <div className="max-w-[1240px] mx-auto w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-7 content-center lg:items-center my-1.5 lg:my-2">
@@ -123,7 +129,7 @@ export function Chapter5BrainAtlas3D() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FC4109]" />
                 <span>
                   {effectiveIdx === 3 && !betMade
-                    ? 'КОНВЕРТ NATURE & SCIENCE 2025 ЗАКРЫТ'
+                    ? tr('КОНВЕРТ NATURE & SCIENCE 2025 ЗАКРЫТ')
                     : activeStage.badge}
                 </span>
               </div>
@@ -131,7 +137,7 @@ export function Chapter5BrainAtlas3D() {
               <h2 className="text-[19px] sm:text-[26px] lg:text-[clamp(24px,3.2vw,42px)] leading-[1.08] lg:leading-[1.06] tracking-[-0.03em] text-[#FAF9F5]">
                 <span className="font-display font-bold block">
                   {effectiveIdx === 3 && !betMade
-                    ? 'Сделайте ставку — кто победил в дуэли 2025 года?'
+                    ? tr('Сделайте ставку — кто победил в дуэли 2025 года?')
                     : ruTypo(activeStage.title)}
                 </span>
               </h2>
@@ -139,7 +145,7 @@ export function Chapter5BrainAtlas3D() {
               <p className="font-serif-editorial italic text-[13.5px] sm:text-[15.5px] lg:text-[17px] leading-[1.45] lg:leading-[1.54] text-[#D0D7E3]">
                 {effectiveIdx === 3 && !betMade
                   ? ruTypo(
-                      'Перед тем как вскрыть результаты Nature и Science (апрель 2025), зафиксируйте вашу интуицию: где прячется главный субстрат сознания?',
+                      tr('Перед тем как вскрыть результаты Nature и Science (апрель 2025), зафиксируйте вашу интуицию: где прячется главный субстрат сознания?'),
                     )
                   : ruTypo(activeStage.body)}
               </p>
@@ -150,9 +156,9 @@ export function Chapter5BrainAtlas3D() {
                   <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                     {(
                       [
-                        { id: 'iit', label: 'Затылок (IIT)' },
-                        { id: 'gnwt', label: 'Лоб (GNWT)' },
-                        { id: 'draw', label: 'Обе ошибутся' },
+                        { id: 'iit', label: tr('Затылок (IIT)') },
+                        { id: 'gnwt', label: tr('Лоб (GNWT)') },
+                        { id: 'draw', label: tr('Обе ошибутся') },
                       ] as const
                     ).map((opt) => {
                       const chosen = state.cogitateBet === opt.id;
@@ -175,8 +181,7 @@ export function Chapter5BrainAtlas3D() {
                   </div>
                   {betMade && (
                     <div className="text-[10.5px] sm:text-[11.5px] font-mono-tech text-[#E5C67A]">
-                      ● Ставка в Паспорте · Вердикт 2025 открыт
-                    </div>
+                      {tr('● Ставка в Паспорте · Вердикт 2025 открыт')}</div>
                   )}
                 </div>
               )}
@@ -193,23 +198,23 @@ export function Chapter5BrainAtlas3D() {
                   </div>
                   <span className="font-mono-tech text-[9.5px] sm:text-[10px] uppercase tracking-[0.11em] text-[#9EA6B6]">
                     {effectiveIdx === 3 && betMade
-                      ? 'Кадр 4 / 4 · финал'
-                      : `Кадр ${effectiveIdx + 1} / 4`}
+                      ? tr('Кадр 4 / 4 · финал')
+                      : trf('Кадр {n} / 4', { n: effectiveIdx + 1 })}
                   </span>
                 </div>
                 <div className="hidden sm:block">
                   {betMade ? (
                     <DossierTrigger
                       dossier="cogitate-2025"
-                      label="Досье COGITATE + Таламус (2025)"
-                      meta="Досье III.2 · Уровень 2"
+                      label={tr("Досье COGITATE + Таламус (2025)")}
+                      meta={tr("Досье III.2 · Уровень 2")}
                       dark
                     />
                   ) : effectiveIdx === 1 ? (
                     <DossierTrigger
                       dossier="scan-parkinson-2026"
-                      label="Сеть SCAN и Паркинсон (Nature 2023/2026)"
-                      meta="Досье III.1б · Уровень 2"
+                      label={tr("Сеть SCAN и Паркинсон (Nature 2023/2026)")}
+                      meta={tr("Досье III.1б · Уровень 2")}
                       dark
                     />
                   ) : null}
@@ -226,19 +231,19 @@ export function Chapter5BrainAtlas3D() {
                   progress={effectiveIdx === 3 && !betMade ? 0.68 : progress}
                   focusMode={manualFocus}
                   className="w-full h-[268px] sm:h-[330px] lg:h-[480px]"
-                  caption="МРТ ICBM152 · SUIT · CIT168"
+                  caption={tr("МРТ ICBM152 · SUIT · CIT168")}
                 />
               </div>
 
               {/* Single-row horizontally scrollable Quick-Camera Pills on phone, full row on desktop */}
               <div className="flex flex-nowrap overflow-x-auto no-scrollbar lg:overflow-visible items-center gap-1.5 font-mono-tech text-[9.5px] uppercase pb-0.5">
                 {[
-                  { id: 0, lbl: 'Авто' },
-                  { id: 1, lbl: '1. Мозжечок' },
+                  { id: 0, lbl: tr('Авто') },
+                  { id: 1, lbl: tr('1. Мозжечок') },
                   { id: 2, lbl: '2. SCAN' },
-                  { id: 3, lbl: '3. Затылок IIT' },
-                  { id: 4, lbl: '4. Лоб GNWT' },
-                  ...(betMade ? [{ id: 5, lbl: '5. Таламус' }] : []),
+                  { id: 3, lbl: tr('3. Затылок IIT') },
+                  { id: 4, lbl: tr('4. Лоб GNWT') },
+                  ...(betMade ? [{ id: 5, lbl: tr('5. Таламус') }] : []),
                 ].map((b) => (
                   <button
                     key={b.id}
@@ -261,9 +266,9 @@ export function Chapter5BrainAtlas3D() {
             <span>
               {betMade
                 ? 'AZEVEDO 2009 · GORDON & DOSENBACH 2023 · COGITATE NATURE 2025 · FANG SCIENCE 2025'
-                : 'AZEVEDO 2009 · GORDON & DOSENBACH 2023 · ПРОТОКОЛ COGITATE (N = 256)'}
+                : tr('AZEVEDO 2009 · GORDON & DOSENBACH 2023 · ПРОТОКОЛ COGITATE (N = 256)')}
             </span>
-            <span>ДАЛЕЕ: СПУСК ×1000 В ОДНУ КЛЕТКУ ↓</span>
+            <span>{tr('ДАЛЕЕ: СПУСК ×1000 В ОДНУ КЛЕТКУ ↓')}</span>
           </div>
         </div>
       </div>
